@@ -366,7 +366,8 @@ blockquote cite{display:block;margin-top:8px;font-size:15px;font-style:normal;co
   .rc{width:260px}
 }
 @media (min-width:1140px){
-  .wall{max-width:calc(1040px + 2*var(--pad))}
+  /* on a desktop the wall takes two-thirds of the screen, as his Lab does, and its heading lines up with its tiles */
+  .wall,.wallh{max-width:calc(clamp(820px,66.7vw,1200px) + 2*var(--pad))}
 }
 
 /* index (after human-md's index): one small pill; it opens the page as a spread of tilted cards, tap one to go there */
@@ -428,6 +429,8 @@ html.js .ec.sn{animation:drop .7s cubic-bezier(.2,.8,.2,1) both}
 .gbtn[hidden]{display:none}
 #gator{position:absolute;left:0;top:0;z-index:55;pointer-events:none;display:none;will-change:transform}
 #gator.on{display:block}
+/* over the dark band: a thin pale edge, so it reads by brightness and not by colour */
+#gator.dk{filter:drop-shadow(0 0 .7px #ece7cc) drop-shadow(0 0 .7px #ece7cc)}
 
 
 /* "Anatomy of a Reel" sits on the dark band between the reels and the graphics, in the story's own colours,
@@ -1067,23 +1070,17 @@ const Focus = (() => {
   const wio = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ vis.add(e.target); playIn(e.target); } else { vis.delete(e.target); $('video', e.target).pause(); } }), {threshold: .5});
   tiles.forEach(t => { wio.observe(t); t.onclick = () => Focus.open(ITEMS, +t.dataset.i, $('.wm', t)); });
   addEventListener('focusclosed', () => vis.forEach(playIn));
-  /* set the tiles into columns. Tiles of one shape are interchangeable, so every way of sharing out each shape among
-     the columns is tried, and the one whose columns end closest together wins (with a small pull toward giving every
-     column a like mix). Then each column runs wide tiles first, then square, then tall. A very large set falls back
-     to dealing the tallest tiles to the shortest column */
-  const H = {wd: 9 / 16, w4: 410 / 540, sq: 1, tl: 5 / 4}, GAP = .05; let nc = 0;
-  const splits = (c, n) => n === 1 ? [[c]] : [...Array(c + 1).keys()].flatMap(i => splits(c - i, n - 1).map(r => [i, ...r]));
+  /* set the tiles into columns, staggered as in his Lab: every tile has its own height (within what its picture can take), the
+     columns end on the same line, and the joins of neighbouring columns do not line up. The arrangement is worked out ahead of time
+     (a search over which column, what order and which height; see the pass 4 round 15 notes) and kept here as a table, one per
+     number of columns: [tile, height as a share of its width] */
+  const STAG = {2: [[["g00",0.5624],["g57",0.5624],["s4d",0.9998],["b1a",1.2497],["g78",0.9998],["obc",1.2497],["g79",0.8998],["r1a",1.1497]],[["gm1",0.7592],["q5a",1.0002],["g06",0.5626],["q3a",1.2503],["q1s",1.0002],["g30",0.9002],["s4c",1.2003],["oba",1.0002]]],
+    3: [[["g00",0.5622],["g06",0.5622],["q3a",1.2492],["g78",0.9244],["g57",0.5622],["q5a",0.9994]],[["s4d",0.7499],["obc",1.1999],["q1s",0.9999],["s4c",0.7499],["r1a",1.1999]],[["g79",0.9001],["b1a",1.2001],["g30",1.0001],["gm1",0.7591],["oba",1.0401]]],
+    4: [[["g00",0.5625],["s4c",0.75],["q3a",1.2001],["r1a",1.1501]],[["g06",0.666],["q5a",0.9989],["s4d",0.9989],["oba",0.9989]],[["g30",0.8008],["b1a",1.2012],["g79",0.9009],["gm1",0.7598]],[["g57",0.5625],["g78",0.85],["q1s",1.0],["obc",1.2501]]]};
+  let nc = 0;
   const lay = () => { const n = innerWidth >= 1000 ? 4 : innerWidth >= 700 ? 3 : 2; if(n === nc) return; nc = n;
-    const by = {}; tiles.forEach(t => (by[t.dataset.k] = by[t.dataset.k] || []).push(t));
-    const ks = Object.keys(by).sort((a, b) => H[a] - H[b]), S = ks.map(k => splits(by[k].length, n)), cols = [...Array(n)].map(() => []);
-    if(S.reduce((m, x) => m * x.length, 1) < 2e6){ let best = null; const cur = [];
-      const go = (i, hs, even) => { if(i === ks.length){ const sc = Math.max(...hs) - Math.min(...hs) + even * .02; if(!best || sc < best.sc) best = {sc, cur: cur.slice()}; return; }
-        for(const sp of S[i]){ cur[i] = sp; go(i + 1, hs.map((h, c) => h + sp[c] * (H[ks[i]] + GAP)), even + Math.max(...sp) - Math.min(...sp)); } };
-      go(0, Array(n).fill(0), 0);
-      ks.forEach((k, i) => { let j = 0; best.cur[i].forEach((m, c) => { while(m--) cols[c].push(by[k][j++]); }); }); }
-    else { const hs = Array(n).fill(0); [...tiles].sort((a, b) => H[b.dataset.k] - H[a.dataset.k]).forEach(t => { const k = hs.indexOf(Math.min(...hs)); cols[k].push(t); hs[k] += H[t.dataset.k] + GAP; });
-      cols.forEach(c => c.sort((a, b) => H[a.dataset.k] - H[b.dataset.k] || a.dataset.i - b.dataset.i)); }
-    wall.replaceChildren(...cols.map(c => { const el = mk('wc', wall); c.forEach(t => el.appendChild(t)); return el; })); };
+    const byId = {}; tiles.forEach(t => byId[t.dataset.id] = t);
+    wall.replaceChildren(...STAG[n].map(c => { const el = mk('wc', wall); c.forEach(([id, h]) => { const t = byId[id]; $('.wm', t).style.aspectRatio = String(1 / h); el.appendChild(t); }); return el; })); };
   lay(); addEventListener('resize', lay);
   tiles.forEach(t => { const y = POS[t.dataset.id]; if(y != null) $$('img,video', t).forEach(m => m.style.objectPosition = `50% ${y}%`); });
   tiles.forEach(t => { const w = WIN[t.dataset.id], v = $('video', t); if(!w) return; v.loop = false;
@@ -1657,7 +1654,9 @@ function drawGator(g, pose) {
         if(f.u >= 1){ f.sw = false; f.lift = 0; } } }); }
 
   let pose = null; const steps = {};
-  function paint(){ const c = sp[8], ox = Math.round(Math.min(c.x - BOX / 2, document.documentElement.clientWidth - BOX) * DPR) / DPR, oy = Math.round(Math.min(c.y - BOX / 2, document.body.offsetHeight - BOX) * DPR) / DPR;
+  const DARK = $$('.reels'); let dk = false;
+  function paint(){ const c = sp[8], vy = c.y - scrollY, d = DARK.some(el => { const r = el.getBoundingClientRect(); return vy > r.top && vy < r.bottom; }); if(d !== dk){ dk = d; cv.classList.toggle('dk', d); }
+    const ox = Math.round(Math.min(c.x - BOX / 2, document.documentElement.clientWidth - BOX) * DPR) / DPR, oy = Math.round(Math.min(c.y - BOX / 2, document.body.offsetHeight - BOX) * DPR) / DPR;
     cv.style.transform = `translate3d(${ox}px, ${oy}px, 0)`; if(oy + BOX < scrollY - 40 || oy > scrollY + innerHeight + 40) return;   /* off screen: nothing to draw */
     g.clearRect(0, 0, BOX, BOX); g.save(); g.translate(-ox, -oy);
     pose = {sp, feet, t: last, spd, lift, gait: GATOR.gait}; drawGator(g, pose); g.restore(); }
