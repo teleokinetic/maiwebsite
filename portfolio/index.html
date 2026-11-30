@@ -418,11 +418,26 @@ body.ix-open{overflow:hidden}
 /* the ending: the page closes with the same floating card it opens with; the address is on it, tap copies it */
 .contact{padding-top:96px}
 blockquote{margin-bottom:34px}
-.ec.nums{margin:0;max-width:380px}
-.ec .n1 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html.js .ec{opacity:0}
-html.js .ec.sn{animation:drop .7s cubic-bezier(.2,.8,.2,1) both}
-.endl{margin:30px 0 0}
+/* the ending: a plain sentence; the address is a quiet button that copies itself */
+.endp{position:relative;margin:0;font-size:19px;line-height:1.5;max-width:26em}
+.endp button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:4px}
+.endp a{color:inherit;text-decoration-color:var(--soft);text-underline-offset:4px}
+.endp i{font-style:normal;color:var(--grey);margin-left:8px;opacity:0;transition:opacity .25s}
+.endp i.on{opacity:1}
+/* an instant print of me comes out beside it when the ending scrolls into view. It arrives the way his hover preview does:
+   a 1.2 s spring that swings past and settles at -4.9 degrees, growing from 95%, the picture inside from 97% */
+.hi{display:block;position:absolute;left:calc(100% - 26px);bottom:-14px;width:164px;aspect-ratio:164/232;pointer-events:none;z-index:3}
+.hip{position:absolute;inset:0;border-radius:4px;background:#fff;padding:7px 7px 30px;box-shadow:0 34px 50px -20px rgba(0,0,0,.4),0 4px 12px rgba(0,0,0,.14);transform-origin:50% 50%;transform:rotate(0deg) scale(.95);opacity:0;transition:transform 1.2s linear(0.0000, 0.1402, 0.4477, 0.7771, 1.0345, 1.1817, 1.2240, 1.1917, 1.1225, 1.0489, 0.9915, 0.9590, 0.9498, 0.9573, 0.9728, 0.9893, 1.0021, 1.0093, 1.0112, 1.0095, 1.0060, 1.0023, 0.9995, 0.9979, 1),opacity .2s cubic-bezier(.215,.61,.355,1)}
+.hi.on .hip{transform:rotate(-4.9deg) scale(1);opacity:1}
+.hip .pfr{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:#222}
+.hip img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(.97);transition:transform 1s cubic-bezier(.215,.61,.355,1)}
+.hi.on .hip img{transform:scale(1)}
+/* "me" in the middle of the white foot, and a white line from it to me (it runs over my dark shirt and stops short of my face) */
+.hip svg{position:absolute;left:7px;top:7px;width:calc(100% - 14px);height:calc(100% - 37px);overflow:visible}
+.hip text{font:600 13.5px Inter,system-ui,sans-serif;letter-spacing:-.02em;fill:#1c1c1e;opacity:0;transition:opacity .3s ease-out}
+.hip path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;stroke-dashoffset:90;transition:stroke-dashoffset .4s ease-out}
+.hi.on text{opacity:1;transition-delay:.45s}.hi.on path{stroke-dashoffset:0;transition-delay:.85s}
+@media (max-width:760px){.hi{left:auto;right:2px;bottom:64px;width:132px}}
 .upd{margin:56px 0 0;color:var(--soft)}
 /* the alligator: a quiet text button under the contact lines, and the small canvas that travels with the animal */
 .gbtn{display:inline-block;margin:14px 0 0;padding:6px 0;min-height:44px;border:0;background:none;font:inherit;font-size:15px;color:var(--grey);text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:4px;cursor:pointer}
@@ -619,11 +634,8 @@ body.preview #pv{display:block}
  <section class="contact wrap" id="contact" aria-label="Contact">
   <blockquote><span class="tbd">“[Elwyn's quote]”</span><cite>Elwyn Foote, producer</cite></blockquote>
   <div class="endc">
-   <div class="nums ec" id="mailc">
-    <a class="nc n2" href="mailto:tannerholman97@gmail.com" tabindex="-1"><b>Write to me <span class="arr">↗</span></b><span>Opens your mail app</span></a>
-    <button class="nc n1" id="mailb" aria-expanded="false" aria-label="Copy my email address: tannerholman97@gmail.com"><b>tannerholman97@gmail.com</b><span id="mails" aria-live="polite">Tap to copy · References on request</span></button>
-   </div>
-   <p class="endl g">Or visit my <a class="mail" href="/">main site</a>.</p>
+   <p class="endp">Write to me at <button type="button" id="mailb" aria-label="Copy my email address: tannerholman97@gmail.com">tannerholman97@gmail.com</button><i id="mails" aria-live="polite">Copied</i><br>or visit my <a href="/">main site</a>.
+    <span class="hi" aria-hidden="true"><span class="hip"><span class="pfr"><img src="media/me.jpg" alt="" loading="lazy"></span><svg viewBox="0 0 100 133" preserveAspectRatio="none"><text x="50" y="147.4" text-anchor="middle">me</text><path d="M42 132C42 123 38 113 31 106M31 106l1.4 6.2M31 106l6.2 1.4"/></svg></span></span></p>
    <p class="upd mono">Updated Nov 25, 2026</p>
   </div>
  </section>
@@ -1151,13 +1163,13 @@ setInk(INK);
     b.classList.toggle('away', small.matches && d > 0 && y > 240 && !ix.classList.contains('open')); }, {passive: true});
 }
 
-/* ---------- the ending: the address card drops in as the page's first card did; tap copies the address and offers the mail link ---------- */
+/* ---------- the ending: tapping the address copies it (or opens the mail app where copying is not allowed). The photo comes
+   out when the ending scrolls into view and tucks back when it leaves, so it greets you each time ---------- */
 {
-  const n = $('#mailc'), b = $('#mailb'), a = $('.n2', n), st = $('#mails'), ADDR = 'tannerholman97@gmail.com'; let REST = st.textContent, busy = false;
-  if(RM) n.classList.add('sn'); else onView(n, () => n.classList.add('sn'), null, .6);
-  let tm; const said = t => { if(!busy) REST = st.textContent; busy = true; st.textContent = t; clearTimeout(tm); tm = setTimeout(() => { st.textContent = REST; busy = false; }, 2600); };
-  b.onclick = () => { n.classList.add('fan'); b.setAttribute('aria-expanded', true); a.tabIndex = 0;
-    try{ navigator.clipboard.writeText(ADDR).then(() => said('Copied'), () => said('Press and hold to copy')); }catch(e){ said('Press and hold to copy'); } };
+  const p = $('.endp'), st = $('#mails'), hi = $('.hi', p), ADDR = 'tannerholman97@gmail.com'; let tm, th;
+  $('#mailb').onclick = () => { const done = () => { st.classList.add('on'); clearTimeout(tm); tm = setTimeout(() => st.classList.remove('on'), 1800); };
+    (navigator.clipboard ? navigator.clipboard.writeText(ADDR) : Promise.reject()).then(done, () => { location.href = 'mailto:' + ADDR; }); };
+  new IntersectionObserver(es => es.forEach(e => { clearTimeout(th); if(e.isIntersecting) th = setTimeout(() => hi.classList.add('on'), RM ? 0 : 350); else hi.classList.remove('on'); }), {threshold: .9}).observe(p);
 }
 
 /* ---------- preview notes (not shown on tannerholman.space) ---------- */
@@ -1175,7 +1187,7 @@ if(PREVIEW){
     {id: 'taste', t: 'Taste paragraph', pick: 'Still my draft from your Dec 2024 notes. Paste your own words if you have better ones.'},
     {id: 'quote', t: 'Elwyn’s quote', pick: 'Still to come; the space is held at the bottom.'},
     {id: 'index', t: 'Index cards: titles, order, pictures', pick: 'Yours to edit. Open the index, tap Comment, then tap a title to change its words in place. For order or a different picture, pin a note on the card.'},
-    {id: 'ending', t: 'Ending card wording', pick: '“Tap to copy”, “Write to me” and “Updated Nov 25, 2026” are my words. Tap Comment, then tap any of them to edit in place.'},
+    {id: 'ending', t: 'Ending card wording', pick: '“Write to me at”, “or visit my main site” and “Updated Nov 25, 2026” are my words. Tap Comment, then tap any of them to edit in place.'},
     {id: 'numbers', t: 'Numbers card', pick: 'Your read of YouTube on Nov 25: 135K views, 523 comments, eight days in. Refresh before going live.'}
   ];
   const btn = $('#pvb'), pane = $('#pvp'), list = $('#pvlist');
