@@ -148,7 +148,7 @@ html.js body.in .ar.dr{animation-name:drop;animation-duration:.7s}
 .crows .g{font-size:inherit}
 .srcrow button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;cursor:pointer}
 .srcrow button > .g{grid-column:1;font-size:14px;color:#b0b0b4}
-.srcrow button i{grid-row:1/span 2;grid-column:2;align-self:center;font-style:normal;font-size:20px;color:var(--grey);transition:transform .3s}
+.srcrow button i{grid-row:1;grid-column:2;align-self:center;font-style:normal;font-size:20px;color:var(--grey);transition:transform .3s}
 .srcrow button[aria-expanded=true] i{transform:rotate(45deg)}
 .badge{display:inline-block;font:600 10px/1 -apple-system,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:4px;padding:3px 5px;margin-right:8px;vertical-align:2px}
 .srcl{list-style:none;margin:8px 0 0;padding:0}
@@ -493,7 +493,7 @@ body.preview #pv{display:block}
   </div>
 
   <ul class="crows">
-   <li class="srcrow"><button id="srcb" aria-expanded="false" aria-controls="srcl"><span><span class="badge">3 credits</span>Who made it</span><span class="g">From the film's YouTube description</span><i aria-hidden="true">+</i></button>
+   <li class="srcrow"><button id="srcb" aria-expanded="false" aria-controls="srcl"><span>Credits</span><i aria-hidden="true">+</i></button>
     <ul class="srcl" id="srcl" hidden>
      <li><span>Produced by</span><span class="g">Elwyn Foote</span></li>
      <li><span>Edited by</span><span class="g">Elwyn Foote and Tanner Holman</span></li>
