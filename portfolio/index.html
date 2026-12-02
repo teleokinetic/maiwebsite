@@ -157,61 +157,9 @@ html.js body.in .ar.dr{animation-name:drop;animation-duration:.7s}
 .srcl a .g{grid-column:1;font-size:13px;color:#b0b0b4}
 .srcl a i{grid-row:1/span 2;grid-column:2;align-self:center;font-style:normal;color:var(--grey)}
 
-/* how it's made: a sticky picture, steps scroll past it */
-.how{margin:88px 0 0}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;max-width:calc(1040px + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
-.viz{position:sticky;top:10vh;height:80vh;align-self:start;display:grid;align-items:center}
-.vbox{position:relative;width:100%;height:min(100%,560px)}
-.va,.vb{position:absolute;inset:0;transition:opacity .5s}
-.va{display:grid;align-content:center;gap:16px}
-.vb{opacity:0;pointer-events:none}
-.how.b .va{opacity:0;pointer-events:none}.how.b .vb{opacity:1;pointer-events:auto}
-.vbin{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:10px;justify-items:center}
-.bst{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;border-radius:12px;overflow:hidden;background:#000;transition:aspect-ratio .6s}
-.bst.wide{aspect-ratio:16/9;height:auto;width:100%;align-self:center}
-.bst video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
-.bst video.on{opacity:1}
-.bov{position:absolute;inset:0;pointer-events:none;z-index:2}
-.note{position:absolute;left:7%;right:7%;bottom:7%;background:#fff6b8;color:#2b2610;border-radius:10px;padding:9px 11px;box-shadow:0 8px 20px rgba(0,0,0,.25);transform:rotate(-1.2deg);font-size:13px;line-height:1.35;animation:pop .35s both}
-.note b{display:block;font:500 11px "Geist Mono",monospace;margin-bottom:2px}
-.note .q{margin-top:5px;font-style:italic;color:#6b6230}
-.card{position:absolute;left:6%;right:6%;bottom:7%;background:rgba(255,255,255,.97);border-radius:12px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.3);display:grid;grid-template-columns:58px 1fr;gap:3px 9px;font-size:12px;line-height:1.35;animation:pop .35s both}
-.card img{grid-row:span 2;width:58px;height:58px;object-fit:cover;border-radius:6px}
-.card b{font-weight:600;font-size:13px}.card p{margin:0;color:#4a4a4e}
-@keyframes pop{from{opacity:0;transform:translateY(8px)}}
-.bcap{color:var(--grey);min-height:16px;text-align:center}
-.bcap.out{color:var(--red)}
-.lanes{--lab:96px;position:relative;width:100%;display:grid;gap:5px}
-.ln{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;opacity:.15;transition:opacity .4s}
-.ln.on{opacity:1}
-.ln span{font-size:12px;color:var(--grey);line-height:1.1}
-.lt{position:relative;height:11px;border-radius:2px;background:#f0f0f2}
-.lt .bg{position:absolute;inset:0;background:#dcdce0;border-radius:2px}
-.lk{position:absolute;top:0;bottom:0;background:var(--ink);z-index:1}
-.lk.c{background:var(--q0)}.lk.i{background:transparent;border:1px dashed var(--grey)}
-.lm{position:absolute;top:-2px;bottom:-2px;width:7px;margin-left:-3px;border-radius:2px;background:var(--mark)}
-.lr{position:absolute;top:0;bottom:0;border-radius:2px;background:var(--res)}
-.lf{position:absolute;height:3px;border-radius:1px}
-.lf.g{top:0;background:var(--gfx)}.lf.m{top:4px;background:var(--mot)}.lf.s{top:8px;background:var(--snd)}
-.lph{position:absolute;width:2px;background:var(--red);pointer-events:none;z-index:3}
-.vctl{position:absolute;right:0;top:0;z-index:3}
-.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
-.steps{list-style:none;margin:0;padding:12vh 0 30vh}
-.how .steps{padding:6vh 0 18vh}
-.how .step{min-height:42vh}
-.step{min-height:78vh;display:flex;align-items:center}
-.step > div{max-width:24em}
-.step h3{margin:0 0 6px;font-size:21px;line-height:1.3;font-weight:400}
-.step p{color:#9a9a9f;margin:0;font-size:17px}
-.step .k{display:block;color:var(--soft);margin-bottom:8px}
-.step.part{min-height:60vh}
-.step.part h3{font-size:22px;line-height:1.25;font-weight:500}
 
-/* the write-up: a card that opens as a sheet */
-.acard{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;margin:14px 0 0;padding:10px 16px 10px 10px;border:0;border-radius:22px;background:#f4f4f5;text-align:left;cursor:pointer}
-.acard .ai{width:96px;aspect-ratio:16/10;border-radius:14px;background:center/cover}
-.acard .at{display:grid}
-.acard .aa{color:var(--grey);font-size:18px}
+
+
 /* cover cards (after his Writing cards): the cover is the thing itself, moving; title inside over a fade; ↗ top right */
 .cv{position:relative;display:block;width:100%;aspect-ratio:16/10;margin:16px 0 0;padding:0;border:0;border-radius:20px;overflow:hidden;background:#eeeef0;text-align:left;cursor:pointer;color:#fff;isolation:isolate;transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
 .cv:active{transform:scale(.985)}
@@ -226,28 +174,10 @@ html.js body.in .ar.dr{animation-name:drop;animation-duration:.7s}
 .hfc{padding:0;overflow:hidden;cursor:default}
 .hfc .hb{display:block}
 .hfc canvas{display:block;width:100%;height:76px}
-.sheetv{position:fixed;inset:0;z-index:60;visibility:hidden}
-.sheetv.open{visibility:visible}
-.sheetv .scrim{position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:0;transition:opacity .35s}
-.sheetv.open .scrim{opacity:1}
-.sheetv .panel{position:absolute;left:0;right:0;bottom:0;top:max(28px,env(safe-area-inset-top));background:#fff;border-radius:16px 16px 0 0;transform:translateY(102%);transition:transform .5s cubic-bezier(.2,.9,.2,1);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.sheetv.open .panel{transform:none}
-.sheetv .grab{position:sticky;top:0;z-index:5;display:flex;justify-content:flex-end;padding:12px 14px 6px;background:#fff}
-.sheetv .x{width:36px;height:36px;border-radius:50%;border:0;background:#f1f1f2;font-size:16px;cursor:pointer}
-.art{max-width:560px;margin:0 auto;padding:8px 26px calc(80px + env(safe-area-inset-bottom));font:400 18px/1.62 Georgia,"Times New Roman",serif;color:#707070}
-.art h3,.art .ttl{color:#333;font-weight:400;font-size:18px;margin:0}
-.art .ttl{margin-top:22px}
-.art .sub{margin:0 0 4px}
-.art .date{margin:18px 0 26px;padding-bottom:26px;border-bottom:1px solid #eee}
-.art h3{margin:34px 0 10px}
-.art p{margin:0 0 1em}
-/* figures as in his articles: a soft grey panel with 18px corners, the media inset and centred */
-.art figure{margin:26px 0;padding:18px;border-radius:18px;background:#f2f2f2;display:grid;place-items:center}
-.art figure video,.art figure img{display:block;width:100%;border-radius:10px}
-.art figure.tall video{width:auto;height:min(64svh,520px);max-width:100%;aspect-ratio:9/16;object-fit:cover}
-.art .tbdnote{font:13px/1.4 -apple-system,system-ui,sans-serif}
+
+
 body.sheet-open{overflow:hidden}
-@media (min-width:900px){.sheetv .panel{left:calc(50% - 380px);right:calc(50% - 380px);top:40px}}
+
 /* reels: the dark band */
 .reels{background:var(--dark);color:#ececec;padding:86px 0 110px;position:relative;z-index:1;margin-top:-1px}
 .reels .g{color:#8e8e93}
@@ -298,7 +228,7 @@ body.sheet-open{overflow:hidden}
 
 /* about */
 .about{padding-top:80px}
-.sheet.two .how{margin-top:0;padding-top:72px}
+
 .story p{color:var(--grey)}
 .story .em{color:var(--ink)}
 .story.scrollink .em{color:inherit}
@@ -329,22 +259,13 @@ blockquote cite{display:block;margin-top:8px;font-size:15px;font-style:normal;co
 /* phone */
 @media (max-width:760px){
   :root{--pad:18px}
-  .hgrid{grid-template-columns:minmax(0,1fr);gap:0;padding:0}
-  .viz{top:0;height:62svh;z-index:3;background:#fff;padding:14px var(--pad) 10px;box-shadow:0 10px 16px -14px rgba(0,0,0,.2)}
-  .vbox{height:100%}
-  .steps{padding:4svh var(--pad) 26svh}
-  .step{min-height:56svh;align-items:flex-start}
-  .how .viz{height:54svh}
-  .how .steps{padding:3svh var(--pad) 20svh}
-  .how .step{min-height:34svh}
-  .step.part{min-height:44svh}
-  .lanes{display:none}
+
   .dlist{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
 
 /* ===== pass 4 ===== */
-#player,#role,#nums,#reels,#reelsh,#ana,#gfx,#about,#contact{scroll-margin-top:72px}
+#player,#role,#nums,#reels,#sift,#reelsh,#ana,#gfx,#about,#contact{scroll-margin-top:72px}
 
 /* the hour card gets room before the dark band */
 .sheet.one{padding-bottom:64px}
@@ -413,7 +334,10 @@ body.ix-open{overflow:hidden}
   .ixc .im{border-radius:9px}
   .ixc b{font-size:16px}
 }
-@media (max-height:520px) and (min-width:760px){.ixg{grid-template-columns:repeat(8,minmax(0,1fr));gap:14px}}
+/* nine cards: three rows of three on mid widths, five and four on wide ones, so the last row is never one card alone */
+@media (min-width:760px) and (max-width:999px){.ixg{grid-template-columns:repeat(3,minmax(0,1fr));max-width:820px}}
+@media (min-width:1000px){.ixg{grid-template-columns:repeat(5,minmax(0,1fr));max-width:1240px;gap:34px 24px}}
+@media (max-height:520px) and (min-width:760px){.ixg{grid-template-columns:repeat(9,minmax(0,1fr));gap:14px;max-width:none}}
 
 /* the ending: the page closes with the same floating card it opens with; the address is on it, tap copies it */
 .contact{padding-top:96px}
@@ -448,10 +372,28 @@ blockquote{margin-bottom:34px}
 /* over the dark band: a thin pale edge, so it reads by brightness and not by colour */
 #gator.dk{filter:drop-shadow(0 0 .7px #ece7cc) drop-shadow(0 0 .7px #ece7cc)}
 
-
 /* "Anatomy of a Reel" sits on the dark band between the reels and the graphics, in the story's own colours,
    so the card growing into the story is one continuous move */
 .ana{margin-top:72px}
+/* Take Sifter: a light card on the dark band; its cover is the idea itself, moving: takes as recorded, then grouped by idea.
+   It sits after My role; the Reels heading keeps the space it had (104px) below it */
+.sift{margin-bottom:104px}
+.cv.ts{margin:0;background:#f5f5f6;color:#1c1c1e;aspect-ratio:16/10;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.cv.ts::after{display:none}
+.cv.ts .tt{left:20px;right:56px;top:20px;bottom:auto;gap:12px;z-index:3}
+.cv.ts .tt b{font-weight:800;font-size:clamp(44px,13.5vw,60px);line-height:.9;letter-spacing:-.055em}
+.cv.ts .tt .mono{color:#6b6b70;font-size:11px;line-height:1.5;max-width:19em}
+.cv.ts .ca{color:rgba(28,28,30,.7)}
+.cv.ts .tsv{position:absolute;left:20px;right:20px;bottom:18px;height:44px;z-index:2;pointer-events:none}
+@media (hover:hover){.cv.ts:hover{transform:scale(1.035)}.cv.ts:hover .e1{transform:translate(1.5px,-1.5px)}.cv.ts:hover .e2{transform:translate(-1.5px,1.5px)}}
+.cv.ts:active{transform:scale(.985)}
+@media (min-width:1000px){
+  .cv.ts{aspect-ratio:820/330}
+  .cv.ts .tt{left:34px;top:30px;gap:16px}
+  .cv.ts .tt b{font-size:100px}
+  .cv.ts .tt .mono{font-size:12px;max-width:none}
+  .cv.ts .tsv{left:34px;right:34px;bottom:30px;height:48px}
+}
 .cv.an{margin:0;background:#cf6a32;color:#f6efe4;aspect-ratio:16/10}
 .cv.an::after{display:none}
 .cv.an .tt{left:20px;right:auto;top:20px;bottom:auto;gap:12px;z-index:3}
@@ -474,8 +416,7 @@ blockquote{margin-bottom:34px}
   .cv.an .tt .mono{font-size:12px;max-width:none}
   .cv.an .anp{right:5%;height:100%}
 }
-/* the "20 seconds, layer by layer" section is off the page: the story behind the Anatomy card tells it now */
-#how{display:none}
+
 .sheet.two > .about{padding-top:44px}
 
 /* preview only: comment mode */
@@ -485,7 +426,7 @@ blockquote{margin-bottom:34px}
 body.cmode .cmb{background:#2b7a3d}
 .cbanner{position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:55;max-width:520px;margin:0 auto;background:#1c1c1e;color:#fff;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.35;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none}
 body.cmode .cbanner{display:block}
-body.cmode .sheet,body.cmode .reels,body.cmode .sheetv{cursor:crosshair}
+body.cmode .sheet,body.cmode .reels{cursor:crosshair}
 body.cmode .hov{outline:2px dashed #2b7a3d;outline-offset:2px}
 .pin{position:fixed;z-index:51;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50% 50% 50% 4px;background:#2b7a3d;color:#fff;font:600 12px/26px -apple-system,system-ui,sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.3);cursor:pointer;padding:0}
 .pin.done{background:#9a9a9f}
@@ -578,7 +519,7 @@ body.preview #pv{display:block}
    </div>
    <ol class="rlist">
     <li>Footage of Nate <span class="g">the team</span></li>
-    <li>Editing and pacing on <span class="tbd">[two or three]</span> sections <span class="g">me</span></li>
+    <li>Editing and pacing on three sections <span class="g">me</span></li>
     <li>Supporting research <span class="g">me</span></li>
     <li>All graphics <span class="g">me</span></li>
     <li>All motion <span class="g">me</span></li>
@@ -586,6 +527,7 @@ body.preview #pv{display:block}
    <p class="g rpm">And project manager for parts of the production.</p>
   </div>
  </div>
+ <div class="wide sift" id="sift"><button class="cv ts" id="tcard" aria-haspopup="dialog" aria-label="Take Sifter. Edit raw footage by idea, not on a timeline. Try it!"><span class="ca ex" aria-hidden="true"><svg viewBox="0 0 18 18"><path class="e1" d="M10.5 3h4.5v4.5"/><path class="e2" d="M7.5 15H3v-4.5"/></svg></span><span class="tt"><b>Take Sifter</b><span class="mono">Edit raw footage by idea, not on a timeline. Try it!</span></span><span class="tsv" aria-hidden="true"></span></button></div>
  <div class="wide" id="reelsh"><h2 style="margin-bottom:0">Reels</h2></div>
  <div class="rail" id="rail">
   <button class="rc" data-q="1"><span class="rv"><img src="media/q1-poster.jpg" alt=""><video data-src="media/q1-loop.mp4" muted loop playsinline preload="none"></video><span class="rt"><b>How can something so error-prone be so dangerous?</b></span><span class="chip"><i></i>Watch</span></span></button>
@@ -599,26 +541,6 @@ body.preview #pv{display:block}
 <div class="fv" id="fv" role="dialog" aria-modal="true" aria-label="Focus view"><div class="fs"></div><div class="fct"></div><div class="fb"><div class="fm"></div><p class="fc"></p></div><button class="fx" aria-label="Close">✕</button><button class="fp" aria-label="Previous">←</button><button class="fn" aria-label="Next">→</button></div>
 
 <div class="sheet two">
- <section class="how b" id="how" aria-label="20 seconds, layer by layer">
-  <div class="wrap" style="margin-bottom:8px"><h2>20 seconds, layer by layer</h2><p class="g">From raw footage to finished cut: one stretch of Question 9, as it became a reel.</p></div>
-  <div class="hgrid">
-   <div class="viz"><div class="vbox">
-    <div class="vb" id="vb"><div class="vbin">
-     <div class="bst" id="bst"><div class="bov" id="bov"></div></div>
-     <div class="bcap mono" id="bcap"></div>
-     <div class="lanes" id="lanes"></div>
-     <div class="vctl"><button class="pill" id="snd" aria-pressed="false">Sound off</button></div>
-    </div></div>
-   </div></div>
-   <ol class="steps" id="steps">
-    <li class="step" data-s="0"><div><h3>Raw footage</h3><p>26 seconds of the camera file, as recorded.</p></div></li>
-    <li class="step" data-s="1"><div><h3>Cuts</h3><p>Pauses, ums and a restart taken out: 26 seconds becomes 16.9 seconds of Nate, with a gap left for a clip.</p></div></li>
-    <li class="step" data-s="2"><div><h3>Mark up for graphics</h3><p>The cut, marked beat by beat for possible graphics, with my notes.</p></div></li>
-    <li class="step" data-s="3"><div><h3>Research</h3><p>Finding and checking what goes on screen: his own footage, TIME's figure, the host's exact words.</p></div></li>
-    <li class="step" data-s="4"><div><h3>Graphics, motion and sound</h3><p>The finished reel: footage, the TIME page and its highlights, punch-ins, captions, flicks and brushes.</p></div></li>
-   </ol>
-  </div>
- </section>
  <section class="about wrap" id="about" aria-label="About">
   <h2 style="margin-bottom:12px">About</h2>
   <div class="story" id="story">
@@ -642,30 +564,6 @@ body.preview #pv{display:block}
  </section>
 </div>
 
-<div class="sheetv" id="sheetv" role="dialog" aria-modal="true" aria-label="Twenty seconds, layer by layer">
- <div class="scrim"></div>
- <div class="panel" id="panel"><div class="grab"><button class="x" aria-label="Close">✕</button></div>
-  <article class="art">
-   <p class="ttl">Twenty seconds, layer by layer</p>
-   <p class="sub">How one stretch of the Question 9 reel was made</p>
-   <p class="date">November 2026</p>
-   <p class="tbdnote tbd">Draft from your notes and the reel's records. Rewrite it in your voice.</p>
-   <h3>The stretch</h3>
-   <p>Nate tells the story of Daniel Kokotajlo, who left OpenAI and refused to sign a non-disparagement agreement that would have cost him about $2 million in equity. In the camera file the story takes 26 seconds. In the reel it takes 20.</p>
-   <figure><video src="media/raw.mp4" poster="media/raw-still.jpg" muted loop playsinline preload="none" data-auto></video></figure>
-   <h3>Cuts</h3>
-   <p>First I took out the pauses, the ums and a restart. Twenty-six seconds became 16.9 seconds of Nate, with a three-second gap held open at the end for a clip I didn't have yet.</p>
-   <h3>Markup</h3>
-   <p>Before making anything, I marked the cut beat by beat: where a new person comes in, where a number needs to land, where Nate should carry it alone. Two of the five beats ended up with nothing on screen, on purpose.</p>
-   <h3>Research</h3>
-   <p>Every graphic needed a source. Kokotajlo's own footage came from The Diary Of A CEO's official upload, after the first copy I found was too poor in picture and sound. The $2 million comes from his TIME100 profile. When Elwyn questioned the host's line, I checked the exact words against the captions and the waveform.</p>
-   <h3>Graphics, motion and sound</h3>
-   <p>Then the layers went on: TIME's page full screen with two highlight strokes, his name beside his head, punch-ins that move closer as Nate gets to "go away", and small sounds that land with each move: a flick on each new face, a click as the page arrives, a brush under each highlight.</p>
-   <figure class="tall"><video src="media/final.mp4" poster="media/q9-poster.jpg" muted loop playsinline preload="none" data-auto></video></figure>
-  </article>
- </div>
-</div>
-
 <button class="ixb" id="ixb" aria-expanded="false" aria-controls="ix"><span id="ixl">Index</span><i aria-hidden="true"></i></button>
 <div class="ix" id="ix" role="dialog" aria-modal="true" aria-label="Index"><div class="ixg" id="ixg"></div></div>
 
@@ -687,7 +585,6 @@ body.preview #pv{display:block}
 </div>
 
 <script type="application/json" id="hourdata">{"raw":4184.9,"film":953.536,"used":918.58,"files":[{"id":1,"label":"Recording 1","a":0,"d":2341.91},{"id":2,"label":"Recording 2","a":2341.91,"d":1830.4},{"id":3,"label":"Recording 3","a":4172.31,"d":12.59}],"qs":[[0,"intro (title)",0.0,6.34],[1,"How can something so error-prone be so dangerous?",6.34,114.28],[2,"Don't AIs just do what they're told?",114.28,264.6],[3,"Do AIs need consciousness to be dangerous?",264.6,318.4],[4,"How does AI kill us if it's an online thing?",318.4,426.72],[5,"How could an AI wind up affecting the physical world?",426.72,475.31],[6,"Why can't we just unplug it?",475.31,541.08],[7,"Where do the probability estimates come from?",541.08,643.6],[8,"Why keep building it if it is dangerous?",643.6,734.78],[9,"Who can we trust about AI?",734.78,878.42],[10,"Is AI doom a warning or a sales pitch?",878.42,946.61],[0,"outro",946.61,953.54]],"segs":[[3482.3,0.0,6.34,1,0],[1340.55,6.34,3.21,2,1],[1344.55,9.55,0.33,3,1],[1360.48,9.88,2.25,4,1],[1363.07,12.14,2.21,5,1],[1365.7,14.35,2.08,6,1],[1368.53,16.43,2.46,7,1],[1372.7,18.89,1.08,8,1],[1374.58,19.98,3.84,9,1],[1378.84,23.82,1.88,10,1],[1381.01,25.69,1.67,11,1],[1382.96,27.36,1.59,12,1],[1385.72,28.95,1.63,13,1],[1388.85,30.57,3.8,14,1],[1392.97,34.37,5.38,15,1],[1399.44,39.75,3.38,16,1],[1402.98,43.13,0.38,17,1],[1403.69,43.5,2.09,18,1],[1406.65,45.59,0.46,19,1],[1408.57,46.05,2.96,20,1],[1435.31,49.01,2.88,21,1],[1438.44,51.88,0.88,22,1],[1440.48,52.76,1.25,23,1],[1441.98,54.01,0.5,24,1],[1444.65,54.51,4.59,25,1],[1451.16,59.1,5.05,26,1],[1456.87,64.15,6.05,27,1],[1465.21,70.19,1.96,28,1],[1467.84,72.16,1.79,29,1],[1470.51,73.95,0.92,30,1],[1473.81,74.87,1.84,31,1],[1476.27,76.7,0.88,32,1],[1477.43,77.58,1.0,33,1],[1478.73,78.58,2.92,34,1],[1502.17,81.5,3.84,35,1],[1506.51,85.33,2.42,36,1],[1509.34,87.75,0.83,37,1],[1510.63,88.59,0.71,38,1],[1512.05,89.3,2.42,39,1],[1515.43,91.72,1.29,40,1],[1517.31,93.01,0.96,41,1],[1518.52,93.97,2.17,42,1],[1575.87,96.14,0.96,43,1],[1577.74,97.1,1.59,44,1],[1579.7,98.68,2.0,45,1],[1583.41,100.68,1.88,46,1],[1585.88,102.56,3.0,47,1],[1590.63,105.56,1.25,48,1],[1592.8,106.81,3.42,49,1],[1596.8,110.23,4.05,50,1],[1667.0,114.28,2.96,51,2],[1670.21,117.24,5.8,52,2],[1678.13,123.04,0.5,53,2],[1681.18,123.54,2.92,54,2],[1685.52,126.46,0.58,55,2],[1686.68,127.04,1.54,56,2],[1689.35,128.59,0.54,57,2],[1692.61,129.13,2.54,58,2],[1696.03,131.67,6.63,59,2],[1707.41,138.31,5.38,60,2],[1717.76,143.69,4.21,61,2],[1722.26,147.9,1.71,62,2],[1724.18,149.61,1.0,63,2],[1725.43,150.61,2.08,64,2],[1737.28,152.69,4.25,65,2],[1741.95,156.95,2.0,66,2],[1758.21,158.95,1.38,67,2],[1761.38,160.33,2.04,68,2],[1764.39,162.37,4.13,69,2],[1769.35,166.5,4.71,70,2],[1774.23,171.21,0.79,71,2],[1776.65,172.0,1.79,72,2],[1779.15,173.8,1.96,73,2],[1781.45,175.76,3.17,74,2],[1785.37,178.93,2.38,75,2],[1788.08,181.31,0.38,76,2],[1788.66,181.68,1.0,77,2],[1818.36,182.68,3.04,78,2],[1821.82,185.73,2.38,79,2],[1824.87,188.1,1.75,80,2],[1827.37,189.86,1.25,81,2],[1831.58,191.11,1.75,82,2],[1834.62,192.86,1.25,83,2],[1841.09,194.11,1.96,84,2],[1843.84,196.07,0.75,85,2],[1844.8,196.82,1.59,86,2],[1846.76,198.41,3.17,87,2],[1850.39,201.58,2.29,88,2],[1853.98,203.87,2.79,89,2],[1857.06,206.66,0.79,90,2],[1858.65,207.46,0.79,91,2],[1859.78,208.25,1.04,92,2],[1861.15,209.29,1.42,93,2],[1862.78,210.71,0.83,94,2],[1863.86,211.54,1.54,95,2],[1865.65,213.09,3.71,96,2],[1873.79,216.8,2.34,97,2],[1876.83,219.14,3.42,98,2],[1881.21,222.56,0.54,99,2],[1882.05,223.1,1.58,100,2],[1884.17,224.68,0.46,101,2],[1885.3,225.14,1.58,102,2],[1887.47,226.73,4.3,103,2],[1892.22,231.02,0.58,104,2],[1892.97,231.61,1.09,105,2],[1894.43,232.69,1.33,106,2],[1896.19,234.03,3.71,107,2],[1901.86,237.74,1.92,108,2],[1904.11,239.66,4.42,109,2],[1909.45,244.08,3.05,110,2],[1923.76,247.12,3.79,111,2],[1929.09,250.92,3.0,112,2],[1932.56,253.92,5.46,113,2],[1981.56,259.38,2.88,114,2],[1985.65,262.26,2.34,115,2],[2769.96,264.6,4.0,116,3],[2774.17,268.6,1.67,117,3],[2786.81,270.27,1.67,118,3],[2791.82,271.94,1.5,119,3],[2812.21,273.44,0.75,120,3],[2813.3,274.19,3.55,121,3],[2817.3,277.74,1.79,122,3],[2820.22,279.53,1.0,123,3],[2821.35,280.53,0.83,124,3],[2823.06,281.36,1.21,125,3],[2824.81,282.57,1.13,126,3],[2829.65,283.7,1.71,127,3],[2832.9,285.41,3.54,128,3],[2840.37,288.95,2.63,129,3],[2849.37,291.58,3.09,130,3],[2859.05,294.67,3.05,131,3],[2964.53,297.71,3.67,132,3],[2968.37,301.38,1.33,133,3],[2982.67,302.72,2.17,134,3],[3009.12,304.89,4.09,135,3],[3013.41,308.98,1.5,136,3],[3015.37,310.48,3.13,137,3],[3019.17,313.61,3.67,138,3],[3052.49,317.27,1.13,139,3],[805.68,318.4,3.09,140,4],[812.56,321.49,1.25,141,4],[814.86,322.74,1.63,142,4],[817.57,324.37,0.88,143,4],[825.24,329.58,2.5,144,4],[828.12,332.08,2.88,145,4],[878.04,334.96,2.38,146,4],[880.63,337.34,0.12,147,4],[871.33,349.39,1.5,148,4],[873.16,350.89,2.63,149,4],[906.2,354.98,2.08,150,4],[909.24,357.06,2.63,151,4],[912.37,359.69,1.04,152,4],[913.83,360.74,0.38,153,4],[914.54,361.11,1.88,154,4],[917.29,362.99,1.29,155,4],[919.21,364.28,3.42,156,4],[923.17,367.7,3.5,157,4],[980.1,371.2,3.38,158,4],[983.61,374.58,1.75,159,4],[943.99,376.33,3.55,160,4],[1035.66,379.88,0.33,161,4],[1036.58,380.21,0.75,162,4],[1040.87,380.96,4.84,163,4],[1047.38,385.8,0.88,164,4],[1050.8,386.68,3.09,165,4],[1055.6,389.76,3.34,166,4],[1247.62,393.1,2.84,167,4],[1255.34,395.94,3.05,168,4],[1251.92,398.98,2.25,169,4],[1159.37,401.23,1.96,170,4],[1161.62,403.19,0.54,171,4],[1162.49,403.74,2.67,172,4],[1166.25,406.41,3.63,173,4],[1170.29,410.04,4.59,174,4],[1175.3,414.62,2.63,175,4],[1183.89,417.25,0.83,176,4],[1185.6,418.08,1.96,177,4],[1218.47,420.05,1.88,178,4],[1220.68,421.92,1.67,179,4],[1223.01,423.59,3.13,180,4],[3101.54,426.72,5.0,181,5],[3107.01,431.72,4.34,182,5],[3250.57,436.06,1.75,183,5],[3254.07,437.81,1.5,184,5],[3256.16,439.31,1.88,185,5],[3259.74,441.19,1.21,186,5],[3269.92,442.4,2.5,187,5],[3272.59,444.9,2.08,188,5],[3278.93,446.99,1.25,189,5],[3291.82,448.24,0.58,190,5],[3293.28,448.82,5.26,191,5],[3422.41,454.08,2.21,192,5],[3425.57,456.29,2.13,193,5],[3431.5,462.21,2.09,194,5],[3434.67,464.3,4.09,195,5],[3439.05,468.38,1.75,196,5],[3441.59,470.14,1.04,197,5],[3443.59,471.18,1.42,198,5],[3447.26,472.6,2.71,199,5],[148.69,475.31,2.09,200,6],[288.08,477.39,2.5,201,6],[291.21,479.9,1.67,202,6],[296.71,484.02,8.38,203,6],[306.56,492.41,0.79,204,6],[308.48,493.2,0.54,205,6],[309.43,493.74,6.01,206,6],[315.94,499.75,0.5,207,6],[317.57,500.25,0.88,208,6],[318.74,501.13,1.75,209,6],[320.9,502.88,3.67,210,6],[325.28,506.55,0.46,211,6],[326.2,507.01,4.09,212,6],[348.06,511.09,0.71,213,6],[350.89,511.8,2.13,214,6],[353.64,513.93,3.63,215,6],[358.77,517.56,5.5,216,6],[364.7,523.06,3.88,217,6],[368.87,526.94,1.17,218,6],[370.37,528.11,3.29,219,6],[374.88,531.41,1.25,220,6],[377.17,532.66,3.54,221,6],[381.63,536.2,4.88,222,6],[2012.05,541.08,4.17,223,7],[2046.54,545.25,0.88,224,7],[2047.8,546.13,6.21,225,7],[2054.97,552.34,0.54,226,7],[2056.26,552.89,0.92,227,7],[2057.3,553.8,0.75,228,7],[2058.56,554.55,1.54,229,7],[2060.43,556.1,1.5,230,7],[2562.76,557.6,2.17,231,7],[2566.97,559.77,3.42,232,7],[2576.35,563.19,2.46,233,7],[2064.23,565.65,2.09,234,7],[2066.65,567.73,2.29,235,7],[2070.28,570.03,4.71,236,7],[2075.49,574.74,1.17,237,7],[2077.32,575.91,0.58,238,7],[2078.2,576.49,1.92,239,7],[2084.29,578.41,0.58,240,7],[2086.46,579.0,2.42,241,7],[2099.22,581.41,2.92,242,7],[2102.47,584.33,2.79,243,7],[2106.48,587.13,3.96,244,7],[2110.73,591.09,2.46,245,7],[2113.53,593.55,1.96,246,7],[2117.41,595.51,3.04,247,7],[2127.42,598.56,1.44,248,7],[2128.86,600.0,0.1,248,7],[2129.71,600.1,5.96,249,7],[2137.26,606.06,2.34,250,7],[2139.89,608.4,0.84,251,7],[2141.43,609.23,4.34,252,7],[2146.19,613.57,1.71,253,7],[2149.94,615.28,1.42,254,7],[2153.03,616.7,0.71,255,7],[2155.03,617.41,1.96,256,7],[2162.12,619.37,3.96,257,7],[2166.5,623.33,3.34,258,7],[2214.71,626.67,0.5,259,7],[2230.81,627.17,7.01,260,7],[2240.07,634.17,1.67,261,7],[2242.61,635.84,1.17,262,7],[2256.88,637.01,6.59,263,7],[399.06,643.6,2.25,264,8],[401.86,645.85,1.88,265,8],[404.49,647.73,4.13,266,8],[432.72,651.86,3.75,267,8],[436.81,655.61,5.21,268,8],[442.52,660.83,5.67,269,8],[449.24,666.5,3.75,270,8],[453.29,670.25,1.0,271,8],[455.25,671.25,3.84,272,8],[459.63,679.1,1.67,273,8],[462.0,680.76,1.67,274,8],[463.92,682.43,2.46,275,8],[553.55,684.89,2.63,276,8],[557.22,687.52,4.38,277,8],[563.15,691.9,1.21,278,8],[565.57,693.11,4.13,279,8],[674.22,697.24,1.71,280,8],[676.22,698.95,6.05,281,8],[781.07,705.0,4.71,282,8],[786.41,709.71,0.92,283,8],[642.27,710.63,3.96,284,8],[646.73,714.59,5.42,285,8],[652.61,720.01,10.3,286,8],[663.66,730.31,4.46,287,8],[3745.1,734.78,2.09,288,9],[3750.9,736.86,3.13,289,9],[3778.14,739.99,0.88,290,9],[3779.35,740.87,0.83,291,9],[3780.68,741.7,1.67,292,9],[3782.85,743.37,0.58,293,9],[3783.77,743.95,1.17,294,9],[3785.73,745.12,1.5,295,9],[3789.02,746.62,2.25,296,9],[3794.44,748.87,0.04,297,9],[3801.16,748.91,3.46,298,9],[3805.33,752.38,1.75,299,9],[3807.37,754.13,5.8,300,9],[3822.05,759.93,4.09,301,9],[3826.48,764.01,2.0,302,9],[3829.77,766.01,2.34,303,9],[3838.74,768.35,2.13,304,9],[3841.16,770.48,3.25,305,9],[3867.18,773.73,4.05,306,9],[3872.61,777.78,0.92,307,9],[3874.32,778.7,1.5,308,9],[3876.32,780.2,3.8,309,9],[3880.45,783.99,1.38,310,9],[3882.11,785.37,1.63,311,9],[3884.45,787.0,1.63,312,9],[3886.33,788.62,0.79,313,9],[3887.62,789.41,1.67,314,9],[3890.25,791.08,1.04,315,9],[3891.62,792.12,2.09,316,9],[3895.75,794.21,1.79,317,9],[3897.8,796.0,1.88,318,9],[3900.63,797.88,2.34,319,9],[3903.26,800.22,3.46,320,9],[3907.01,803.68,0.88,321,9],[3915.98,807.35,1.79,322,9],[3952.56,809.14,1.29,323,9],[3954.44,810.43,1.25,324,9],[3956.15,811.69,2.34,325,9],[3960.36,814.02,4.17,326,9],[3967.99,818.19,1.21,327,9],[3969.62,819.4,3.04,328,9],[3976.33,822.45,0.96,329,9],[3979.25,823.41,3.46,330,9],[3984.22,826.87,4.71,331,9],[3989.26,831.58,2.09,332,9],[4044.44,833.67,2.0,333,9],[4046.65,835.67,2.25,334,9],[4051.57,837.92,2.46,335,9],[4055.5,840.38,2.8,336,9],[4059.58,843.18,1.46,337,9],[4062.21,844.63,2.63,338,9],[4065.17,847.26,5.25,339,9],[4070.89,852.52,1.38,340,9],[4079.6,853.89,1.71,341,9],[4083.61,855.61,1.59,342,9],[4086.07,857.19,1.04,343,9],[4088.45,858.23,1.38,344,9],[4090.45,859.61,1.08,345,9],[4091.87,860.69,1.67,346,9],[4093.95,862.36,2.09,347,9],[4096.95,864.45,2.88,348,9],[4100.16,867.33,6.42,349,9],[3794.49,873.75,1.38,350,9],[3796.36,875.12,3.29,351,9],[3495.44,878.42,2.75,352,10],[3500.15,881.17,4.3,353,10],[3505.2,885.47,0.71,354,10],[3506.2,886.18,0.92,355,10],[3507.61,887.1,0.92,356,10],[3522.05,888.01,0.67,357,10],[3524.55,888.68,1.25,358,10],[3526.26,889.93,1.46,359,10],[3528.14,891.39,1.21,360,10],[3530.64,892.6,2.59,361,10],[3546.28,895.19,2.25,362,10],[3549.95,897.44,2.25,363,10],[3553.04,899.69,3.21,364,10],[3567.63,902.9,2.71,365,10],[3571.01,905.61,0.96,366,10],[3572.31,906.57,1.04,367,10],[3574.18,907.62,0.5,368,10],[3581.94,908.12,1.42,369,10],[3584.86,909.53,1.42,370,10],[3586.49,910.95,1.21,371,10],[3608.59,913.37,3.13,372,10],[3612.01,916.5,3.42,373,10],[3675.2,919.92,2.63,374,10],[3680.95,922.55,0.96,375,10],[3684.17,923.51,1.38,376,10],[3685.79,924.88,0.71,377,10],[3686.84,925.59,3.55,378,10],[3700.64,929.14,3.13,379,10],[3705.19,932.26,0.96,380,10],[3708.57,933.22,1.08,381,10],[3711.11,934.31,5.38,382,10],[3717.91,939.69,1.88,383,10],[3720.49,941.57,2.29,384,10],[3724.16,943.86,0.62,385,10],[4173.39,946.61,6.09,386,0]],"gfx":[[0.21,6.34],[6.34,18.89],[12.97,16.35],[19.44,29.15],[29.07,34.37],[37.16,42.33],[46.34,49.01],[54.47,71.78],[81.37,89.3],[97.06,105.56],[114.28,120.87],[120.87,123.04],[120.87,131.63],[133.13,138.31],[160.66,166.96],[168.42,182.68],[238.28,243.74],[260.01,264.6],[264.6,279.53],[279.61,284.49],[294.67,298.55],[301.51,304.93],[317.19,318.4],[318.4,325.28],[325.24,329.58],[329.58,334.96],[337.46,349.39],[353.52,354.98],[371.2,376.33],[386.68,393.1],[393.18,395.94],[395.35,395.94],[395.94,398.98],[426.72,433.81],[433.81,436.06],[433.81,436.06],[436.06,440.4],[440.4,456.29],[458.42,462.21],[462.25,464.25],[464.25,475.14],[475.31,477.39],[477.48,506.55],[481.56,484.02],[490.07,493.62],[506.96,512.18],[521.6,532.87],[541.08,545.25],[545.25,557.6],[557.56,565.23],[557.56,565.23],[571.65,581.29],[593.59,598.97],[619.41,626.67],[627.25,636.89],[639.97,643.6],[643.6,655.95],[655.95,666.5],[671.25,675.09],[675.09,679.1],[675.09,679.1],[681.76,687.48],[693.82,698.36],[711.21,714.67],[714.67,718.55],[730.27,734.78],[734.78,748.87],[738.28,739.95],[769.39,776.73],[786.12,792.67],[793.17,804.55],[826.78,833.67],[840.51,852.77],[840.51,855.44],[855.61,865.7],[875.17,878.42],[878.42,884.13],[882.97,886.55],[888.72,898.02],[892.89,896.31],[946.61,950.78]]}</script>
-<script type="application/json" id="lywords">[[0.02, 0.04, "Or"], [0.04, 0.1, "you"], [0.1, 0.14, "could"], [0.14, 0.3, "look"], [0.3, 0.4, "at"], [0.4, 0.92, "whistleblowers"], [0.92, 1.13, "like"], [1.13, 1.39, "Daniel"], [1.39, 1.88, "Kokotajlo"], [2.44, 2.76, "[uh]"], [2.76, 3.0, "who"], [3.78, 4.16, "[um]"], [4.56, 4.68, "left"], [5.02, 5.32, "OpenAI"], [5.32, 5.72, "and"], [6.18, 6.56, "they"], [6.56, 6.86, "said"], [6.86, 6.96, "that"], [6.96, 7.1, "they"], [7.1, 7.22, "were"], [7.22, 7.48, "going"], [7.6, 7.86, "to"], [8.16, 8.5, "[uh]"], [9.0, 9.16, "take"], [9.16, 9.48, "away"], [9.48, 9.72, "his"], [9.72, 10.18, "millions"], [10.18, 10.26, "of"], [10.26, 10.48, "dollars"], [10.48, 10.68, "worth"], [10.68, 10.74, "of"], [10.74, 11.16, "equity"], [11.62, 11.78, "if"], [11.78, 11.94, "he"], [11.94, 12.22, "didn't"], [12.42, 12.82, "sign"], [12.82, 12.92, "a"], [12.92, 13.46, "non-disparagement"], [13.46, 13.84, "agreement"], [13.84, 13.92, "that"], [13.92, 14.04, "said"], [14.06, 14.12, "he"], [14.12, 14.35, "couldn't"], [14.35, 14.73, "criticize"], [14.73, 15.06, "them."], [15.4, 15.54, "And"], [15.54, 15.68, "he"], [15.68, 16.08, "said"], [16.56, 16.96, "[uh]"], [17.58, 17.88, "like,"], [18.64, 18.74, "wh-"], [18.74, 18.8, "how"], [18.8, 18.94, "do"], [18.94, 19.06, "I"], [19.06, 19.14, "say"], [19.14, 19.26, "it"], [19.26, 19.3, "on"], [19.3, 19.36, "this"], [19.36, 19.62, "platform?"], [21.04, 21.42, "[uh]"], [21.94, 22.28, "Go"], [23.52, 23.72, "away."], [23.82, 23.82, "Is"], [24.84, 24.98, "what"], [24.98, 25.2, "he"], [25.2, 25.58, "said."], [25.92, 26.14, "[laughter]"]]</script>
 <script type="application/json" id="glow">[["#b77c4d", "#bc8f6c"], ["#b77c4d", "#bc8f6c"], ["#b77c4d", "#bc916e"], ["#b77c4d", "#bc916e"], ["#b77c4d", "#bc8f6c"], ["#b77c4d", "#bc8f6c"], ["#b77c4d", "#bc8f6c"], ["#b77c4d", "#bc8f6c"], ["#b77c4d", "#bc8f6c"], ["#b77c4d", "#bb8b69"], ["#b67d53", "#bc8f6c"], ["#b77c4d", "#bc916e"], ["#7e5142", "#7d5244"], ["#7e5142", "#7d5244"], ["#7e5142", "#7d5244"], ["#7e5142", "#7d5244"], ["#7e5142", "#7d5244"], ["#84593d", "#835a3e"], ["#84593d", "#835a3e"], ["#84593d", "#84593d"], ["#84593d", "#84593d"], ["#84593d", "#84593d"], ["#84593d", "#84593d"], ["#835a3e", "#835a3e"], ["#835a3e", "#835a3e"], ["#835a3e", "#835a3e"], ["#835a3e", "#835a3e"], ["#835a3e", "#835a3e"], ["#835a3e", "#835a3e"], ["#835a3e", "#835a3e"], ["#835a3e", "#835a3e"], ["#835a3e", "#835a3e"], ["#835a3e", "#835a3e"], ["#835a3e", "#835a3e"], ["#835a3e", "#835a3e"], ["#835a3e", "#835a3e"], ["#82603f", "#835a3e"], ["#82603f", "#835a3e"], ["#82603f", "#835a3e"], ["#82603f", "#835a3e"], ["#82603f", "#835a3e"], ["#82603f", "#835a3e"], ["#82603f", "#835a3e"], ["#82603f", "#835a3e"], ["#82603f", "#835a3e"], ["#82603f", "#835a3e"]]</script>
 <script>
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -715,19 +612,6 @@ if(PREVIEW) document.body.classList.add('preview');
 }
 /* sources: a row that opens in place */
 { const b = $('#srcb'), l = $('#srcl'); b.onclick = () => { const o = l.hidden; l.hidden = !o; b.setAttribute('aria-expanded', o); }; }
-/* cards that open as sheets: the hour, and the write-up */
-function sheet(sv, btn, onOpen){
-  const panel = $('.panel', sv), x = $('.x', sv); let last = null;
-  const vids = $$('video[data-auto]', sv);
-  const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if(e.isIntersecting && sv.classList.contains('open')){ if(v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), {root: panel, threshold: .3});
-  vids.forEach(v => vio.observe(v));
-  const open = () => { last = document.activeElement; sv.classList.add('open'); document.body.classList.add('sheet-open'); panel.scrollTop = 0; setTimeout(() => x.focus(), 50); onOpen && onOpen(); };
-  const close = () => { sv.classList.remove('open'); document.body.classList.remove('sheet-open'); vids.forEach(v => v.pause()); last && last.focus(); };
-  btn.onclick = open; x.onclick = close; $('.scrim', sv).onclick = close;
-  addEventListener('keydown', e => { if(e.key === 'Escape' && sv.classList.contains('open')) close(); });
-  return panel;
-}
-sheet($('#sheetv'), $('#acard'));
 /* numbers card: tap fans the stack, and the card behind plays how the hour became the film (HOUR, below) */
 { const n = $('#nums'), b = $('#numsb'); let tm = 0; b.onclick = () => { const on = n.classList.toggle('fan'); b.setAttribute('aria-expanded', on); clearTimeout(tm);
     if(on){ HOUR.reset(); tm = setTimeout(HOUR.replay, 420); } else tm = setTimeout(HOUR.reset, 550); }; }
@@ -754,7 +638,7 @@ sheet($('#sheetv'), $('#acard'));
      On the preview only, switches under the card flip these (PREVIEW; never on the live site).
      The hour figure above used to wait for this block to finish. It comes first on the page now, so it is told straight away. */
   const box = $('#role'); box.dataset.filled = 1; dispatchEvent(new Event('rolefilled'));
-  const LINES = [['Footage of Nate', '', 'the team'], ['Editing and pacing on <span class="tbd">[two or three]</span> sections', '', 'me'], ['Supporting research', 'sources for the cards', 'me'],
+  const LINES = [['Footage of Nate', '', 'the team'], ['Editing and pacing on three sections', '', 'me'], ['Supporting research', 'sources for the cards', 'me'],
     ['All graphics', 'the title, ten cards', 'me'], ['All motion', 'each lands on its beat', 'me']];
   const HOLD = [1000, 1400, 1400, 1300, 2300], OPEN = 1000, SHUT = 850, CLIP_AT = {film5: 420, after: 800}, BLUR = 2.5, LANDED = 2.7, REST = 1400, TICK = 1000 / 60;
   /* [damping, speed] of the spring. Damping 1 stops dead on the mark; .7 goes about 5% past, .75 about 3% */
@@ -842,83 +726,8 @@ sheet($('#sheetv'), $('#acard'));
   }
 }
 
-/* ---------- how it's made ---------- */
+/* the hour's numbers: lengths, the pieces of raw the film uses, and where the graphics sit */
 const HD = JSON.parse($('#hourdata').textContent);
-const LY = {
-  dur: 19.98, rawDur: 26.04,
-  segs: [[0,1.91,0.000],[1.91,2.29,2.703],[2.29,3.81,4.292],[3.81,5.66,6.104],[5.66,8.01,8.914],[8.01,11.54,11.555],[11.54,12.31,15.377],[12.31,13.55,18.692],[13.55,14.35,21.934],[14.35,16.89,23.484]],
-  insert: [16.89, 19.98],
-  words: JSON.parse($('#lywords').textContent),
-  marks: [
-    {t: 1.10, end: 3.77, beat: 'Beat 6', idea: 'Real footage of Kokotajlo, silent, under Nate’s voice, with his name on it.', note: 'not sure what the best way to intro a new character would be. will want to look at a ref i think.'},
-    {t: 5.70, end: 9.98, beat: 'Beat 7', idea: 'One thing on screen: TIME’s own line, “$2 million in equity”.', note: 'how have other references shown this kind of info?'},
-    {t: 12.31, end: 13.55, beat: 'Beat 8', idea: 'Keep the film’s punch-in on “how do I say it”.', note: 'leaning toward bare'},
-    {t: 13.55, end: 16.89, beat: 'Beat 9', idea: 'Hold the close shot through the silence after “away”.', note: 'likely bare'},
-    {t: 16.89, end: 19.98, beat: 'Beat 10', idea: 'After “said.”, let the people in the story speak for themselves.', note: 'nice to have the host say something about the $2 million'}
-  ],
-  research: [
-    {a: 1.10, b: 3.77, img: 'media/doac_daniel.jpg', title: 'Kokotajlo’s own footage', line: 'The Diary Of A CEO’s official upload, found after the first copy’s picture and sound proved too poor.'},
-    {a: 6.48, b: 9.98, img: 'media/film_time.jpg', title: 'TIME100 AI 2024', line: 'His profile: refusing to sign would have cost him about $2 million in equity. Rebuilt full screen.'},
-    {a: 12.31, b: 16.89, img: 'media/dwarkesh.jpg', title: 'Two tellings in the raw', line: 'Nate tells it twice. Kept “go away”, as in the film.'},
-    {a: 16.89, b: 19.98, img: 'media/doac_host.jpg', title: 'The host’s line, checked', line: 'Steven Bartlett’s words checked against the captions and the waveform.'}
-  ],
-  fin: [
-    ['g',0,19.98,'Captions'],['g',1.10,3.77,'Kokotajlo footage, name beside his head'],['g',6.48,9.98,'TIME page, full screen'],['g',6.55,7.88,'Highlight: “$2 million in equity”'],['g',8.80,9.97,'Highlight: “refusing to sign”'],['g',16.89,19.98,'Host clip, name tag'],
-    ['m',1.10,1.35,'Quick push on the cut'],['m',6.48,9.98,'Slow push on the page'],['m',12.36,13.53,'Punch-in'],['m',13.53,14.32,'Closer'],['m',14.32,15.20,'Closer still'],['m',16.89,17.14,'Quick push on the host'],
-    ['s',1.10,1.30,'Flick'],['s',6.48,6.68,'Web click'],['s',6.51,7.84,'Brush with the stroke'],['s',8.80,9.93,'Brush with the stroke'],['s',16.89,17.09,'Flick']
-  ]
-};
-{
-  const how = $('#how'), steps = $$('.step', how);
-  /* part B: the 20 seconds */
-  const rawToS = r => { for(const [a, b, ra] of LY.segs) if(r >= ra && r < ra + (b - a)) return a + (r - ra); return null; };
-  const sToRaw = t => { for(const [a, b, ra] of LY.segs) if(t >= a && t < b) return ra + (t - a); return null; };
-  const fmt = s => { s = Math.max(0, s); const m = Math.floor(s / 60); return m + ':' + (s - m * 60).toFixed(1).padStart(4, '0'); };
-  const bst = $('#bst'), bov = $('#bov'), bcap = $('#bcap'), lanes = $('#lanes');
-  const vid = src => { const v = document.createElement('video'); v.src = src; v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none'; bst.insertBefore(v, bov); return v; };
-  const vRaw = vid('media/raw.mp4'), vCut = vid('media/cuts.mp4'), vFin = vid('media/final.mp4'), VS = [vRaw, vCut, vFin];
-  const lane = label => { const r = mk('ln', lanes); const s = mk('', r, 'span'); s.textContent = label; return mk('lt', r); };
-  const lRaw = lane('Raw'), lCut = lane('Cuts'), lMark = lane('Markup'), lRes = lane('Research'), lFin = lane('Graphics, motion, sound');
-  const L = $$('.ln', lanes), rS = 100 / LY.rawDur, sS = 100 / LY.dur;
-  mk('bg', lRaw); LY.segs.forEach(([a, b, ra]) => { const k = mk('lk', lRaw); k.style.left = ra * rS + '%'; k.style.width = (b - a) * rS + '%'; });
-  LY.segs.forEach(([a, b]) => { const k = mk('lk c', lCut); k.style.left = a * sS + '%'; k.style.width = (b - a) * sS + '%'; });
-  { const k = mk('lk i', lCut); k.style.left = LY.insert[0] * sS + '%'; k.style.width = (LY.insert[1] - LY.insert[0]) * sS + '%'; }
-  LY.marks.forEach(m => { const k = mk('lm', lMark); k.style.left = m.t * sS + '%'; });
-  LY.research.forEach(r => { const k = mk('lr', lRes); k.style.left = r.a * sS + '%'; k.style.width = (r.b - r.a) * sS + '%'; });
-  LY.fin.forEach(([k, a, b]) => { const e = mk('lf ' + k, lFin); e.style.left = a * sS + '%'; e.style.width = Math.max(.8, (b - a) * sS) + '%'; });
-  const ph = mk('lph', lanes);
-  let B = -1, inB = false, raf = 0, lastKey = '';
-  const active = () => B === 0 ? vRaw : B === 4 ? vFin : vCut;
-  function setB(n){ if(n === B) return; B = n; lastKey = ''; bov.innerHTML = '';
-    L.forEach((r, i) => r.classList.toggle('on', i <= n));
-    const a = active(); VS.forEach(v => { const on = v === a; v.classList.toggle('on', on); if(on){ if(v.preload === 'none') v.preload = 'auto'; v.currentTime = 0; if(inB && !RM) v.play().catch(() => {}); } else v.pause(); });
-    bst.classList.toggle('wide', n === 0); }
-  function tick(){ const v = active(), t = v.currentTime || 0, n = B; const lw = parseFloat(getComputedStyle(lanes).getPropertyValue('--lab')) || 0;
-    const row = n === 0 ? L[0] : L[1], rowN = n === 0 ? L[0] : L[n];
-    ph.style.top = row.offsetTop - 2 + 'px'; ph.style.height = (rowN.offsetTop + rowN.offsetHeight - row.offsetTop + 4) + 'px';
-    ph.style.left = `calc(${lw}px + (100% - ${lw}px) * ${clamp(t / (n === 0 ? LY.rawDur : LY.dur))})`;
-    let key = '';
-    if(n === 0){ const st = rawToS(t); bcap.textContent = st == null ? `raw ${fmt(t)} · cut` : `raw ${fmt(t)} · kept`; bcap.classList.toggle('out', st == null); }
-    else { bcap.classList.remove('out');
-      if(n === 1){ const i = LY.segs.findIndex(([a, b]) => t >= a && t < b); bcap.textContent = t >= LY.insert[0] ? 'gap left for a clip' : `piece ${i + 1} of ${LY.segs.length} · from raw ${fmt(sToRaw(t) || 0)}`; }
-      else if(n === 2){ const m = LY.marks.find(m => t >= m.t && t < m.end); key = 'm' + (m ? m.t : ''); if(key !== lastKey){ bov.innerHTML = ''; if(m){ const d = mk('note', bov); mk('', d, 'b').textContent = m.beat; mk('', d, 'div').textContent = m.idea; mk('q', d, 'div').textContent = '“' + m.note + '”'; } } bcap.textContent = m ? m.beat.toLowerCase() + ' · marked for a graphic' : 'unmarked: Nate carries it'; }
-      else if(n === 3){ const r = LY.research.find(r => t >= r.a && t < r.b); key = 'r' + (r ? r.a : ''); if(key !== lastKey){ bov.innerHTML = ''; if(r){ const d = mk('card', bov); const im = mk('', d, 'img'); im.src = r.img; im.alt = ''; mk('', d, 'b').textContent = r.title; mk('', d, 'p').textContent = r.line; } } bcap.textContent = r ? 'source · ' + r.title : 'nothing to source here'; }
-      else { const on = LY.fin.filter(f => t >= f[1] && t < f[2] && f[1] > .01).map(f => f[3]); bcap.textContent = on.length ? on.join(' · ') : 'captions'; } }
-    lastKey = key; window.HOW = {step: cur, t: t}; raf = requestAnimationFrame(tick); }
-  /* sound */
-  { const b = $('#snd'); let on = false; b.onclick = () => { on = !on; VS.forEach(v => v.muted = !on); b.textContent = on ? 'Sound on' : 'Sound off'; b.setAttribute('aria-pressed', on); }; }
-  /* which step is under the reading line */
-  const phone = matchMedia('(max-width:760px)');
-  /* the 20 seconds, on the page */
-  let cur = -1;
-  function pick(){ const r = how.getBoundingClientRect(); const near = r.top < innerHeight && r.bottom > 0;
-    if(!near){ if(inB){ inB = false; VS.forEach(v => v.pause()); cancelAnimationFrame(raf); } return; }
-    const line = innerHeight * (phone.matches ? .74 : .55); let s = 0; steps.forEach((el, i) => { if(el.getBoundingClientRect().top < line) s = i; });
-    if(!inB){ inB = true; raf = requestAnimationFrame(tick); active().play().catch(() => {}); }
-    if(s === cur) return; cur = s; window.HOW = {step: s}; setB(s); active().play().catch(() => {}); }
-  addEventListener('scroll', () => requestAnimationFrame(pick), {passive: true}); addEventListener('resize', pick);
-  pick();
-}
 
 /* ---------- the hour, on the card behind the views button: an hour of raw footage becomes the film, on one row.
    One canvas, and every frame is a pure function of time. It plays each time the button fans the cards, then rests on
@@ -1139,13 +948,14 @@ setInk(INK);
     ['The film', '#player', im('film-poster.jpg')],
     ['An hour into 16 minutes', '#nums', im('ix-hour.jpg')],
     ['My role, layer by layer', '#role', im('ix-role.jpg')],
+    ['Take Sifter', '#sift', im('ix-sift.jpg')],
     ['Reels', '#reelsh', sp(['q1-poster.jpg', 'q4-poster.jpg', 'q9-poster.jpg'])],
     ['Anatomy of a Reel', '#ana', `<span class="im" style="background:#cf6a32 url(write-up/media/nate_a.webp) 130% 100%/72% no-repeat"></span>`],
     ['Graphics and motion', '#gfx', sp(['gfx/g79.jpg', 'gfx/g06.jpg', 'gfx/g30.jpg', 'gfx/g78.jpg'], 1)],
     ['About', '#about', `<span class="im tx"><span>Day 1 → Day 84<span class="dbar"><u style="flex:38;background:#cfcfd3"></u><u style="flex:17;background:var(--qb)"></u><u style="flex:28;background:var(--q0)"></u></span></span></span>`],
     ['Contact', '#contact', `<span class="im tx"><span class="mc">Email ↗</span></span>`]
   ];
-  const tilt = [-2.2, 1.6, 1.1, -1.5, -1.2, 2.1, 1.7, -1.9];
+  const tilt = [-2.2, 1.6, 1.1, -1.5, -1.2, 2.1, 1.7, -1.9, 1.3];
   g.innerHTML = C.map(([t, , pic], i) => `<button class="ixc" data-i="${i}" style="--r:${tilt[i]}deg;--dl:${(.05 + i * .045).toFixed(3)}s">${pic}<span class="n"><span>${String(i + 1).padStart(2, '0')}</span><em>You are here</em></span><b>${t}</b></button>`).join('');
   const cards = $$('.ixc', g), tg = C.map(c => $(c[1]));
   const here = () => { let k = 0; tg.forEach((el, i) => { if(el && el.getBoundingClientRect().top < innerHeight * .5) k = i; }); return k; };
@@ -1173,6 +983,11 @@ setInk(INK);
   new IntersectionObserver(es => es.forEach(e => { clearTimeout(th); if(e.isIntersecting) th = setTimeout(() => hi.classList.add('on'), RM ? 0 : 350); else hi.classList.remove('on'); }), {threshold: .9}).observe(p);
 }
 
+/* the Take Sifter demo opens in a frame that takes the keyboard, and a key pressed in a frame never reaches this page:
+   pass Escape back out, so demo/open.js hears it and closes the demo */
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if(n.tagName !== 'IFRAME' || n.title !== 'Take Sifter') return;
+  n.addEventListener('load', () => { try{ n.contentWindow.addEventListener('keydown', e => { if(e.key === 'Escape') dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape'})); }); }catch(e){} }); }))).observe(document.body, {childList: true});
+
 /* ---------- preview notes (not shown on tannerholman.space) ---------- */
 if(PREVIEW){
   const Q = [
@@ -1180,11 +995,9 @@ if(PREVIEW){
     {id: 'poster', t: 'What the film poster shows', pick: 'Done: the loop opens on Nate for 3 seconds (1:34 in the film), then the forecast chart builds.'},
     {id: 'ftitle', t: 'Film title: YouTube’s title or “Most Asked Questions”', pick: 'YouTube’s title, so it matches what a hirer sees when they tap.'},
     {id: 'font', t: 'Type', pick: 'Apple’s system font, as you noted; Inter stands in on Windows and Android. Weights, greys and margins unchanged, since you picked Keep.'},
-    {id: 'sections', t: 'Editing and pacing on how many sections', pick: 'Waiting on your check. My guess from your meeting notes: “two, and two more with Elwyn” (two pace cuts of your own, two cut together on Oct 7).'},
-    {id: 'raw', t: 'Raw footage on the page', pick: 'The 26-second camera clip in How it’s made is raw. You said you’d clear it with Elwyn and Nate before this goes live.'},
-    {id: 'notes', t: 'Your beat-board notes, shown in Markup', pick: 'Waiting on your wording. Write each note here (Beat 6 to Beat 10) and I’ll put them in.'},
+    {id: 'sections', t: 'Editing and pacing on how many sections', pick: 'Done: “three sections”, your word on Dec 2.'},
+    {id: 'raw', t: 'Raw footage on the page', pick: 'The Take Sifter demo plays 12 raw camera clips of Nate. You have Elwyn and Nate’s OK (Dec 2).'},
     {id: 'reels', t: 'Tapping a reel', pick: 'Plays the full reel here, with sound. Add links to Nate’s posts once you have them.'},
-    {id: 'article', t: 'The write-up that opens from How it’s made', pick: 'My draft, built from your beat-board notes and the reel’s records, in Marvin’s article style. Rewrite it in your voice.'},
     {id: 'taste', t: 'Taste paragraph', pick: 'Still my draft from your Dec 2024 notes. Paste your own words if you have better ones.'},
     {id: 'quote', t: 'Elwyn’s quote', pick: 'Still to come; the space is held at the bottom.'},
     {id: 'index', t: 'Index cards: titles, order, pictures', pick: 'Yours to edit. Open the index, tap Comment, then tap a title to change its words in place. For order or a different picture, pin a note on the card.'},
@@ -1221,13 +1034,10 @@ if(PREVIEW){
   const find = s => { try{ return document.querySelector(s); }catch(e){ return null; } };
   const TEXT = 'P,H1,H2,H3,LI,BLOCKQUOTE,CITE,B,SPAN,A,DIV';
   const textEl = el => { let e = el; while(e && e !== document.body){ if(e.matches && e.matches(TEXT) && e.innerText && e.innerText.trim() && !e.querySelector('video,img,svg,canvas,button') && e.children.length <= 3 && e.innerText.length < 700) return e; e = e.parentElement; } return null; };
-  const where = el => { const sec = el.closest('header,section,.sheetv'); const name = !sec ? '' : sec.tagName === 'HEADER' ? 'First screen' : (sec.getAttribute('aria-label') || sec.id || '');
+  const where = el => { const sec = el.closest('header,section'); const name = !sec ? '' : sec.tagName === 'HEADER' ? 'First screen' : (sec.getAttribute('aria-label') || sec.id || '');
     const ctx = {section: name, scrollY: Math.round(scrollY), width: innerWidth};
-    if(el.closest('#sheeth')) ctx.inHourSheet = true;
-    if(el.closest('#how')){ ctx.howStep = (window.HOW || {}).step; if(window.HOW && window.HOW.t != null) ctx.videoTime = +window.HOW.t.toFixed(2); const st = $$('#steps .step')[ctx.howStep]; if(st) ctx.stepTitle = $('h3', st).textContent; }
     if(el.closest('#player')) ctx.loopTime = +($('#floop').currentTime || 0).toFixed(2);
     const rc = el.closest('.rc'); if(rc){ ctx.reel = 'Question ' + rc.dataset.q; const v = $('video', rc); ctx.loopTime = +(v.currentTime || 0).toFixed(2); }
-    if(el.closest('#sheetv')) ctx.inWriteup = true;
     return ctx; };
   const snip = el => (el.tagName === 'VIDEO' ? 'the video' : el.tagName === 'IMG' ? (el.alt || 'the picture') : (el.innerText || el.getAttribute('aria-label') || el.tagName).trim().replace(/\s+/g, ' ')).slice(0, 90);
   addEventListener('mousemove', e => { if(!cm || pvui.contains(e.target)) return; if(hov) hov.classList.remove('hov'); hov = e.target.closest('.pin') ? null : e.target; if(hov) hov.classList.add('hov'); }, {passive: true});
@@ -1258,7 +1068,7 @@ if(PREVIEW){
       dots[p.id].textContent = p.n; dots[p.id].classList.toggle('done', !!p.done); });
     const ul = $('#pinlist'); ul.innerHTML = ''; $('#pinsub').textContent = live.length ? live.length + ' saved. Tap one to go to it.' : 'None yet. Tap Comment, then tap anything on the page.';
     live.forEach(p => { const li = mk('', ul, 'li'); mk('n', li).textContent = p.n; const t = mk('', li); t.textContent = p.note || (p.edit ? 'Edited text' : ''); const sm = mk('', t, 'small'); sm.textContent = (p.ctx && p.ctx.section ? p.ctx.section + ' · ' : '') + '“' + (p.edit ? p.edit.to : p.snippet || '').slice(0, 60) + '”';
-      li.onclick = () => { const el = find(p.sel); if(p.ctx && p.ctx.scrollY != null && (!el || el.closest('#how'))) scrollTo({top: p.ctx.scrollY, behavior: 'smooth'}); else if(el) el.scrollIntoView({behavior: 'smooth', block: 'center'}); }; });
+      li.onclick = () => { const el = find(p.sel); if(p.ctx && p.ctx.scrollY != null && !el) scrollTo({top: p.ctx.scrollY, behavior: 'smooth'}); else if(el) el.scrollIntoView({behavior: 'smooth', block: 'center'}); }; });
     place(); }
   function place(){ Object.values(PINS).forEach(p => { const d = dots[p.id]; if(!d) return; const el = find(p.sel); if(!el){ d.style.display = 'none'; return; } const r = el.getBoundingClientRect(); const vis = r.width || r.height;
     d.style.display = vis && r.bottom > -20 && r.top < innerHeight + 20 && getComputedStyle(el).visibility !== 'hidden' ? '' : 'none'; d.style.left = (r.left + r.width * p.fx) + 'px'; d.style.top = (r.top + r.height * p.fy) + 'px'; }); }
@@ -1688,6 +1498,7 @@ function drawGator(g, pose) {
 }
 </script>
 <script src="write-up/open.js" defer></script>
+<script src="demo/open.js" defer></script>
 <script data-goatcounter="https://tannerholman.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
