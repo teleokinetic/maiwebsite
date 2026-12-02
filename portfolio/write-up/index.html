@@ -7,11 +7,10 @@
 <meta name="description" content="Anatomy of a Reel: 20 seconds of the Question 9 reel, taken apart layer by layer.">
 <meta name="theme-color" content="#cf6a32">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffd633'/%3E%3Crect x='30' y='12' width='5' height='40' rx='2' fill='%23e5322d'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:"Inter";src:url(../fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Geist Mono";src:url(../fonts/geist-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-italic.woff2) format("woff2");font-style:italic;font-weight:400 500;font-display:swap}
 :root{
   --terra:#cf6a32; --walnut:#21150d; --blue:#3457d5; --hl:#ffd633; --paper:#f2f1ec; --red:#e5322d; --ink:#1c1c1e; --cream:#f6efe4;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",sans-serif; --serif:"Newsreader",Georgia,"Times New Roman",serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
@@ -645,6 +644,8 @@ $('#back').onclick = () => { if(FRAMED){ try{ parent.postMessage({story: 'close'
 $('#home').onclick = e => { if(FRAMED){ e.preventDefault(); try{ parent.postMessage({story: 'close'}, '*'); }catch(e){} } };
 
 addEventListener('resize', size); size();
+/* widths are measured from the real fonts: measure again once they have loaded */
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => { TW.w = -1; size(); });
 /* start somewhere: #at-820 = 8.2 screens in, #index opens the index */
 function fromHash(){ const h = location.hash.slice(1); const m = /^at-(\d+)$/.exec(h); if(m) go(+m[1] / 100); if(h === 'index') setTimeout(openIndex, 500); }
 fromHash(); addEventListener('hashchange', fromHash);
