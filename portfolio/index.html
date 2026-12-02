@@ -363,6 +363,8 @@ blockquote{margin-bottom:34px}
 .hi.on text{opacity:1;transition-delay:.45s}.hi.on path{stroke-dashoffset:0;transition-delay:.85s}
 @media (max-width:760px){.hi{left:auto;right:6px;bottom:auto;top:calc(100% + 2px);width:124px}}
 @media (min-width:761px){.contact blockquote{max-width:26em}}
+/* while the quote is hidden the photo hangs from the address line, clear of the dates above it */
+@media (min-width:761px){.contact blockquote[hidden] + .endc .hi{bottom:auto;top:-44px}}
 @media (max-width:340px){.hi{width:104px}}
 .upd{margin:56px 0 0;color:var(--grey)}
 /* the alligator: a quiet text button under the contact lines, and the small canvas that travels with the animal */
@@ -558,7 +560,7 @@ body.preview #pv{display:block}
   </div>
  </section>
  <section class="contact wrap" id="contact" aria-label="Contact">
-  <blockquote><span class="tbd">“[Elwyn's quote]”</span><cite>Elwyn Foote, producer at MIRI</cite></blockquote>
+  <blockquote hidden><span class="tbd">“[Elwyn's quote]”</span><cite>Elwyn Foote, producer at MIRI</cite></blockquote>
   <div class="endc">
    <p class="endp">Write to me at <button type="button" id="mailb" aria-label="Copy my email address: tannerholman97@gmail.com">tannerholman97@gmail.com</button><i id="mails" aria-live="polite">Copied</i>
     <span class="hi" aria-hidden="true"><span class="hip"><span class="pfr"><img src="media/me.jpg" alt="" loading="lazy"></span><svg viewBox="0 0 100 133" preserveAspectRatio="none"><text x="0.6" y="147.4">me</text><path d="M19.5 131.5A19 19 0 0 0 29.5 105M29.5 105l-.5 6.4M29.5 105l5.5 3.2"/></svg></span></span></p>
@@ -987,7 +989,7 @@ setInk(INK);
 }
 
 /* the Take Sifter demo opens in a frame that takes the keyboard, and a key pressed in a frame never reaches this page:
-   pass Escape back out, so demo/open.js hears it and closes the demo */
+   pass Escape back out, so take-sifter/open.js hears it and closes the demo */
 new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if(n.tagName !== 'IFRAME' || n.title !== 'Take Sifter') return;
   n.addEventListener('load', () => { try{ n.contentWindow.addEventListener('keydown', e => { if(e.key === 'Escape') dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape'})); }); }catch(e){} }); }))).observe(document.body, {childList: true});
 
@@ -1002,7 +1004,7 @@ if(PREVIEW){
     {id: 'raw', t: 'Raw footage on the page', pick: 'The Take Sifter demo plays 12 raw camera clips of Nate. You have Elwyn and Nate’s OK (Dec 2).'},
     {id: 'reels', t: 'Tapping a reel', pick: 'Plays the full reel here, with sound. Add links to Nate’s posts once you have them.'},
     {id: 'taste', t: 'Last About paragraph', pick: 'Your words from your grant notes, whole (Dec 2).'},
-    {id: 'quote', t: 'Elwyn’s quote', pick: 'Still to come; the space is held at the bottom.'},
+    {id: 'quote', t: 'Elwyn’s quote', pick: 'Hidden until you send it (Dec 2). The block is still in the page, above “Write to me”.'},
     {id: 'index', t: 'Index cards: titles, order, pictures', pick: 'Yours to edit. Open the index, tap Comment, then tap a title to change its words in place. For order or a different picture, pin a note on the card.'},
     {id: 'ending', t: 'Ending wording', pick: '“Write to me at” with your email, and “Updated Dec 2, 2026”. Tap Comment, then tap either to edit in place.'},
     {id: 'numbers', t: 'Numbers card', pick: 'Your read of YouTube on Nov 25: 135K views, 523 comments, eight days in. Refresh before going live.'}
@@ -1501,7 +1503,7 @@ function drawGator(g, pose) {
 }
 </script>
 <script src="write-up/open.js" defer></script>
-<script src="demo/open.js" defer></script>
+<script src="take-sifter/open.js" defer></script>
 <script data-goatcounter="https://tannerholman.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

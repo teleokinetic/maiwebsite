@@ -1,9 +1,10 @@
 /* The Take Sifter card on the portfolio page: draws its small moving figure, and opens the page full screen from the card,
    the way "Anatomy of a Reel" opens. The card grows to fill the screen, then the page loads in place; its back
-   button (or the browser's) returns you to where you were. The page also works on its own at /portfolio/demo/. */
+   button (or the browser's) returns you to where you were. The page also works on its own at /portfolio/take-sifter/,
+   and that is what the address bar shows while it is open, so a link copied then is the one to share. */
 (() => {
   const card = document.getElementById('tcard'); if(!card) return;
-  const here = document.currentScript ? document.currentScript.src.replace(/open\.js.*$/, '') : 'demo/';
+  const here = document.currentScript ? document.currentScript.src.replace(/open\.js.*$/, '') : 'take-sifter/';
   const RM = matchMedia('(prefers-reduced-motion:reduce)').matches, ease = 'cubic-bezier(.3,.9,.2,1)', D = RM ? 0 : 480, BG = '#ffffff';
 
   /* the figure: the takes where they sit in the recording, then stacked under the 8 ideas of the cut.
@@ -24,7 +25,7 @@
   }
 
   let flood, frame, open = false, pushed = false;
-  function show(){
+  function show(fromPop){
     if(open) return; open = true;
     const r = card.getBoundingClientRect(), radius = getComputedStyle(card).borderRadius;
     flood = document.createElement('div');
@@ -36,7 +37,12 @@
     frame.src = here + 'index.html';
     setTimeout(() => { if(frame){ frame.style.opacity = 1; frame.focus(); } }, D * .85);
     document.documentElement.style.overflow = 'hidden';
-    try{ history.pushState({sift: 1}, ''); pushed = true; }catch(e){ pushed = false; }
+    if(fromPop){ pushed = true; return; }   /* the browser's Forward brought us here: the entry is already there */
+    /* the address bar takes the page's own address. Relative addresses on this page follow the address bar, so this page's
+       address is pinned as its base first: what it loads later still comes from where it always did */
+    try{ if(!document.querySelector('base')){ const b = document.createElement('base'); b.href = location.href.split('#')[0]; document.head.prepend(b); }
+      history.pushState({sift: 1}, '', new URL(here, document.baseURI).href); pushed = true; }
+    catch(e){ try{ history.pushState({sift: 1}, ''); pushed = true; }catch(e2){ pushed = false; } }   /* where the address cannot change (a preview frame), only the back button is wired */
   }
   function hide(fromPop){
     if(!open) return; open = false;
@@ -50,6 +56,6 @@
   document.addEventListener('click', e => { if(!e.target.closest || !e.target.closest('#tcard')) return; if(document.body.classList.contains('cmode')) return; e.preventDefault(); e.stopPropagation(); show(); }, true);
   /* the page asks to be closed; only listen to the page this card opened */
   addEventListener('message', e => { if(open && frame && e.source === frame.contentWindow && e.data && e.data.story === 'close') hide(); });
-  addEventListener('popstate', () => { if(open){ pushed = false; hide(true); } });
+  addEventListener('popstate', e => { const on = !!(e.state && e.state.sift); if(on && !open) show(true); else if(!on && open){ pushed = false; hide(true); } });
   addEventListener('keydown', e => { if(e.key === 'Escape' && open) hide(); });
 })();
