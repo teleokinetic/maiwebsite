@@ -250,8 +250,8 @@ body.sheet-open{overflow:hidden}
 .dlist b{display:block;font:500 12px "Geist Mono",monospace;margin-bottom:2px}
 .dlist i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
 .contact{padding-top:84px;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
-blockquote{margin:0 0 26px;font-size:20px;line-height:1.4}
-blockquote cite{display:block;margin-top:8px;font-size:15px;font-style:normal;color:var(--grey)}
+blockquote{margin:0 0 26px}
+blockquote cite{display:block;margin-top:4px;font-style:normal;color:var(--grey)}
 .mail{font-weight:500;text-decoration-color:var(--soft);text-underline-offset:4px}
 .foot{margin-top:56px;font-size:14px;color:var(--grey)}
 .foot a{text-decoration:none}
@@ -343,9 +343,8 @@ body.ix-open{overflow:hidden}
 .contact{padding-top:96px}
 blockquote{margin-bottom:34px}
 /* the ending: a plain sentence; the address is a quiet button that copies itself */
-.endp{position:relative;margin:0;font-size:19px;line-height:1.5;max-width:26em}
+.endp{position:relative;margin:0;max-width:29em}
 .endp button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:4px}
-.endp a{color:inherit;text-decoration-color:var(--soft);text-underline-offset:4px}
 .endp i{font-style:normal;color:var(--grey);margin-left:8px;opacity:0;transition:opacity .25s}
 .endp i.on{opacity:1}
 /* an instant print of me comes out beside it when the ending scrolls into view. It arrives the way his hover preview does:
@@ -362,8 +361,10 @@ blockquote{margin-bottom:34px}
 .hip text{font:600 13.5px Inter,system-ui,sans-serif;letter-spacing:-.02em;fill:#1c1c1e;opacity:0;transition:opacity .3s ease-out}
 .hip path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;stroke-dashoffset:90;transition:stroke-dashoffset .4s ease-out}
 .hi.on text{opacity:1;transition-delay:.45s}.hi.on path{stroke-dashoffset:0;transition-delay:.85s}
-@media (max-width:760px){.hi{left:auto;right:2px;bottom:64px;width:132px}}
-.upd{margin:56px 0 0;color:var(--soft)}
+@media (max-width:760px){.hi{left:auto;right:6px;bottom:auto;top:calc(100% + 2px);width:124px}}
+@media (min-width:761px){.contact blockquote{max-width:26em}}
+@media (max-width:340px){.hi{width:104px}}
+.upd{margin:56px 0 0;color:var(--grey)}
 /* the alligator: a quiet text button under the contact lines, and the small canvas that travels with the animal */
 .gbtn{display:inline-block;margin:14px 0 0;padding:6px 0;min-height:44px;border:0;background:none;font:inherit;font-size:15px;color:var(--grey);text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:4px;cursor:pointer}
 .gbtn[hidden]{display:none}
@@ -387,6 +388,8 @@ blockquote{margin-bottom:34px}
 .cv.ts .tsv{position:absolute;left:20px;right:20px;bottom:18px;height:44px;z-index:2;pointer-events:none}
 @media (hover:hover){.cv.ts:hover{transform:scale(1.035)}.cv.ts:hover .e1{transform:translate(1.5px,-1.5px)}.cv.ts:hover .e2{transform:translate(-1.5px,1.5px)}}
 .cv.ts:active{transform:scale(.985)}
+@media (max-width:360px){.cv.ts{aspect-ratio:16/11}}
+@media (min-width:600px){.cv.ts .tt .mono{max-width:none}}
 @media (min-width:1000px){
   .cv.ts{aspect-ratio:820/330}
   .cv.ts .tt{left:34px;top:30px;gap:16px}
@@ -471,7 +474,7 @@ body.preview #pv{display:block}
 <div class="sheet one" id="sheet1">
  <header class="top wrap">
   <h1 class="ar">Tanner Holman</h1>
-  <p class="ar" style="--d:.12s">Editing, motion graphics and research for AI-safety video. Helping with Nate Soares's videos since October 2026.</p>
+  <p class="ar" style="--d:.12s">Editing, research, graphics, and motion.</p>
  </header>
 
  <section class="wrap" aria-label="The long-form film">
@@ -483,7 +486,7 @@ body.preview #pv{display:block}
     <span class="chip"><i></i>Watch · 15:53</span>
    </button>
   </div>
-  <a class="fcap ar" style="--d:.45s" href="https://www.youtube.com/watch?v=9U-FdOWTxPw" target="_blank" rel="noopener"><b>Unfortunately, We Can't Just Unplug It</b><i aria-hidden="true">↗</i><span class="g">Nate Soares answers the ten most common questions about AI risk.</span></a>
+  <a class="fcap ar" style="--d:.45s" href="https://www.youtube.com/watch?v=9U-FdOWTxPw" target="_blank" rel="noopener"><b>Unfortunately, We Can't Just Unplug It</b><i aria-hidden="true">↗</i><span class="g">Nate Soares answers some of the most common questions about AI risk.</span></a>
   <div class="nums ar dr" style="--d:.9s" id="nums">
    <div class="nc n2 hfc" role="img" aria-label="An hour into 16 minutes: 1 hour 9 minutes 45 seconds of raw footage was edited down to a final video of 15 minutes 53 seconds, with 81 graphics"><span class="hb" id="hb" aria-hidden="true"></span></div>
    <button class="nc n1" id="numsb" aria-expanded="false" aria-label="135K views, 523 comments in the first 8 days. Tap to see how an hour of raw footage became the film"><b>135K views · 523 comments</b><span>in the first 8d</span></button>
@@ -527,7 +530,7 @@ body.preview #pv{display:block}
    <p class="g rpm">And project manager for parts of the production.</p>
   </div>
  </div>
- <div class="wide sift" id="sift"><button class="cv ts" id="tcard" aria-haspopup="dialog" aria-label="Take Sifter. Edit raw footage by idea, not on a timeline. Try it!"><span class="ca ex" aria-hidden="true"><svg viewBox="0 0 18 18"><path class="e1" d="M10.5 3h4.5v4.5"/><path class="e2" d="M7.5 15H3v-4.5"/></svg></span><span class="tt"><b>Take Sifter</b><span class="mono">Edit raw footage by idea, not on a timeline. Try it!</span></span><span class="tsv" aria-hidden="true"></span></button></div>
+ <div class="wide sift" id="sift"><button class="cv ts" id="tcard" aria-haspopup="dialog" aria-label="Take Sifter. Structure the footage in the order of the argument, not the order it was recorded. Try it!"><span class="ca ex" aria-hidden="true"><svg viewBox="0 0 18 18"><path class="e1" d="M10.5 3h4.5v4.5"/><path class="e2" d="M7.5 15H3v-4.5"/></svg></span><span class="tt"><b>Take Sifter</b><span class="mono">Structure the footage in the order of the argument, not the order it was recorded. Try it!</span></span><span class="tsv" aria-hidden="true"></span></button></div>
  <div class="wide" id="reelsh"><h2 style="margin-bottom:0">Reels</h2></div>
  <div class="rail" id="rail">
   <button class="rc" data-q="1"><span class="rv"><img src="media/q1-poster.jpg" alt=""><video data-src="media/q1-loop.mp4" muted loop playsinline preload="none"></video><span class="rt"><b>How can something so error-prone be so dangerous?</b></span><span class="chip"><i></i>Watch</span></span></button>
@@ -546,7 +549,7 @@ body.preview #pv{display:block}
   <div class="story" id="story">
    <p>I trained as an actor at Florida State and spent my spare time working on film-school sets. Then I spent years teaching movement, a job that is mostly about noticing small things.</p>
    <p>In August 2026 I started weekly calls with my friend Elwyn to learn how to make good videos. I had never opened DaVinci Resolve. <span class="em">I learned editing, graphics and motion from zero</span>, delivered my first paid edit in October, and my first long-form project in November.</p>
-   <p>Taste, for me, grows out of appreciation: curiosity and interest that make the invisible visible, through distinctions and felt resonance. It isn't inherited; it's cultivated through engagement. My habit is simple: notice when I like something, then make it explicit. Why does this cut land? Why does that graphic feel right?</p>
+   <p>Something I've learned that I love about this work is that it's deeply rooted in perception. When I'm choosing between two graphics or two pieces of research, often what I'm doing feels more like sampling two different foods to see which one I like better. Conceptual clarity plays a part. My sense of the whole argumentative thrust plays a part, but so does a sense of feeling: getting really sensitive to when something doesn't “feel right.” And then making sure I articulate that as clearly as possible and make a change.</p>
   </div>
   <div class="dates" id="dates">
    <div class="dhead"><span id="ddate">Aug 25, 2026</span><span class="dday" id="dday">Day 1</span></div>
@@ -555,11 +558,11 @@ body.preview #pv{display:block}
   </div>
  </section>
  <section class="contact wrap" id="contact" aria-label="Contact">
-  <blockquote><span class="tbd">“[Elwyn's quote]”</span><cite>Elwyn Foote, producer</cite></blockquote>
+  <blockquote><span class="tbd">“[Elwyn's quote]”</span><cite>Elwyn Foote, producer at MIRI</cite></blockquote>
   <div class="endc">
-   <p class="endp">Write to me at <button type="button" id="mailb" aria-label="Copy my email address: tannerholman97@gmail.com">tannerholman97@gmail.com</button><i id="mails" aria-live="polite">Copied</i><br>or visit my <a href="/">main site</a>.
+   <p class="endp">Write to me at <button type="button" id="mailb" aria-label="Copy my email address: tannerholman97@gmail.com">tannerholman97@gmail.com</button><i id="mails" aria-live="polite">Copied</i>
     <span class="hi" aria-hidden="true"><span class="hip"><span class="pfr"><img src="media/me.jpg" alt="" loading="lazy"></span><svg viewBox="0 0 100 133" preserveAspectRatio="none"><text x="0.6" y="147.4">me</text><path d="M19.5 131.5A19 19 0 0 0 29.5 105M29.5 105l-.5 6.4M29.5 105l5.5 3.2"/></svg></span></span></p>
-   <p class="upd mono">Updated Nov 25, 2026</p>
+   <p class="upd">Updated Dec 2, 2026</p>
   </div>
  </section>
 </div>
@@ -998,10 +1001,10 @@ if(PREVIEW){
     {id: 'sections', t: 'Editing and pacing on how many sections', pick: 'Done: “three sections”, your word on Dec 2.'},
     {id: 'raw', t: 'Raw footage on the page', pick: 'The Take Sifter demo plays 12 raw camera clips of Nate. You have Elwyn and Nate’s OK (Dec 2).'},
     {id: 'reels', t: 'Tapping a reel', pick: 'Plays the full reel here, with sound. Add links to Nate’s posts once you have them.'},
-    {id: 'taste', t: 'Taste paragraph', pick: 'Still my draft from your Dec 2024 notes. Paste your own words if you have better ones.'},
+    {id: 'taste', t: 'Last About paragraph', pick: 'Your words from your grant notes, whole (Dec 2).'},
     {id: 'quote', t: 'Elwyn’s quote', pick: 'Still to come; the space is held at the bottom.'},
     {id: 'index', t: 'Index cards: titles, order, pictures', pick: 'Yours to edit. Open the index, tap Comment, then tap a title to change its words in place. For order or a different picture, pin a note on the card.'},
-    {id: 'ending', t: 'Ending card wording', pick: '“Write to me at”, “or visit my main site” and “Updated Nov 25, 2026” are my words. Tap Comment, then tap any of them to edit in place.'},
+    {id: 'ending', t: 'Ending wording', pick: '“Write to me at” with your email, and “Updated Dec 2, 2026”. Tap Comment, then tap either to edit in place.'},
     {id: 'numbers', t: 'Numbers card', pick: 'Your read of YouTube on Nov 25: 135K views, 523 comments, eight days in. Refresh before going live.'}
   ];
   const btn = $('#pvb'), pane = $('#pvp'), list = $('#pvlist');
