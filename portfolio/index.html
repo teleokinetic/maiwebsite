@@ -21,6 +21,7 @@
 <style>
 @font-face{font-family:Inter;src:url(fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:"Geist Mono";src:url(fonts/geist-mono-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Newsreader;src:url(fonts/newsreader-italic.woff2) format('woff2');font-style:italic;font-weight:200 800;font-display:swap}
 :root{color-scheme:light;--ink:#1c1c1e;--grey:#8b8b8f;--soft:#b9b9bd;--line:#ececee;--wash:#f5f5f6;--dark:#050505;
   --q0:#1f47e0;--qb:#6f8cf2;--gfx:#ff7a2f;--mot:#7b6cf6;--snd:#c8407a;--res:#2bb3a3;--mark:#e8c93a;--red:#e5322d;
   --col:640px;--wide:820px;--band:var(--wide);--pad:22px}
@@ -46,6 +47,11 @@ button{font:inherit;color:inherit}
 .reels.two{margin-top:-14px;padding-top:100px}
 .reels.two::before{display:none}   /* it tucks 14px under the About sheet itself; the tall dark backing would cover the band above */
 .sheet.end > .contact{padding-top:64px}
+/* preview only, a trial: a narrow white strip between the reels and the wall, with a dry little caption */
+.sheet.strip{padding:46px var(--pad) 50px;text-align:center}
+.sow{margin:0;font:italic 400 25px/1.2 Newsreader,"Iowan Old Style",Georgia,serif;letter-spacing:-.005em;color:var(--ink)}
+.reels.b3 .wallh{margin-top:0}
+@media (max-width:760px){.sheet.strip{padding:38px var(--pad) 42px}.sow{font-size:22px}}
 /* the first dark band holds only Recent, so the row needs no room under it beyond the band's own */
 #reels .rec{margin-bottom:0}
 
@@ -255,6 +261,25 @@ body.sheet-open{overflow:hidden}
 .story p{color:var(--grey)}
 .story .em{color:var(--ink)}
 .story a{text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:4px}
+/* "I'm Tanner" is a quiet link: it brings out an instant print of me, the way the one by the address used to arrive (a 1.2 s spring
+   that swings past and settles at -4.9 degrees, growing from 95%, the picture inside from 97%). A white arc points at me.
+   On a wide screen it sits in the margin beside the line; on a narrow one it comes out under the line, over the words, until dismissed */
+.story{position:relative}
+.meb{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:4px;-webkit-tap-highlight-color:transparent}
+.meb:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:3px}
+.hi{display:block;position:absolute;right:calc(100% + 30px);top:-34px;width:164px;aspect-ratio:164/232;pointer-events:none;z-index:3}
+.hip{position:absolute;inset:0;border-radius:4px;background:#fff;padding:7px 7px 30px;box-shadow:0 34px 50px -20px rgba(0,0,0,.4),0 4px 12px rgba(0,0,0,.14);transform-origin:50% 50%;transform:rotate(0deg) scale(.95);opacity:0;transition:transform 1.2s linear(0.0000, 0.1402, 0.4477, 0.7771, 1.0345, 1.1817, 1.2240, 1.1917, 1.1225, 1.0489, 0.9915, 0.9590, 0.9498, 0.9573, 0.9728, 0.9893, 1.0021, 1.0093, 1.0112, 1.0095, 1.0060, 1.0023, 0.9995, 0.9979, 1),opacity .2s cubic-bezier(.215,.61,.355,1)}
+.hi.on .hip{transform:rotate(-4.9deg) scale(1);opacity:1}
+.hip .pfr{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:#222}
+.hip img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(.97);transition:transform 1s cubic-bezier(.215,.61,.355,1)}
+.hi.on .hip img{transform:scale(1)}
+.hip svg{position:absolute;left:7px;top:7px;width:calc(100% - 14px);height:calc(100% - 37px);overflow:visible}
+.hip path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;stroke-dashoffset:90;transition:stroke-dashoffset .4s ease-out}
+.hi.on path{stroke-dashoffset:0;transition-delay:.6s}
+@media (max-width:1040px){.hi{right:0;top:34px;width:140px}}
+@media (max-width:760px){.hi{right:6px;width:112px}}
+@media (max-width:340px){.hi{width:92px}}
+@media (prefers-reduced-motion:reduce){.hip{transition:opacity .2s}.hip img,.hip path{transition:none}}
 .story.scrollink .em{color:inherit}
 .story.scrollink span{transition:color .25s,font-weight .25s}
 .contact{padding-top:84px;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
@@ -445,7 +470,8 @@ body.preview #pv{display:block}
  <section class="about wrap" id="about" aria-label="About">
   <h2 style="margin-bottom:12px">About</h2>
   <div class="story" id="story">
-   <p>Hi, I’m Tanner.</p>
+   <span class="hi" id="mepic" aria-hidden="true"><span class="hip"><span class="pfr"><img src="media/me.jpg" alt="" loading="lazy"></span><svg viewBox="0 0 100 133" preserveAspectRatio="none"><path d="M19.5 131.5A19 19 0 0 0 29.5 105M29.5 105l-.5 6.4M29.5 105l5.5 3.2"/></svg></span></span>
+   <p>Hi, <button type="button" class="meb" id="meb" aria-expanded="false" aria-label="I’m Tanner. Show a photo of me">I’m Tanner</button>.</p>
    <p>I like history podcasts, movement, meditation, and (you guessed it) making videos.</p>
    <p>I wanted to make good videos largely because I wanted to be useful. I think AI safety may be one of the most important projects of our time, so I started to ask: How can I contribute?</p>
    <p>Video is a powerful medium for social change. I knew I had rough but good instincts for video editing. I knew I had a lot of training in theatre and film. And I knew I loved paying attention to small details in my work as an educator and movement teacher.</p>
@@ -787,6 +813,13 @@ function inkScroll(){ const ws = $$('#story .w'); const line = innerHeight * .62
 addEventListener('scroll', () => { if(INK === 'scroll') requestAnimationFrame(inkScroll); }, {passive: true});
 setInk(INK);
 
+/* ---------- about: "I'm Tanner" brings out the photo; pressed again, a click anywhere else, or Escape tucks it back ---------- */
+{ const b = $('#meb'), hi = $('#mepic'), set = on => { hi.classList.toggle('on', on); b.setAttribute('aria-expanded', on); };
+  /* a trial, on the preview only for now: on the live site the words stay plain words and there is no photo */
+  if(!PREVIEW){ b.replaceWith(...b.childNodes); hi.remove(); }
+  else { b.addEventListener('click', e => { e.stopPropagation(); set(!hi.classList.contains('on')); });
+    addEventListener('click', () => set(false)); addEventListener('keydown', e => { if(e.key === 'Escape') set(false); }); } }
+
 /* ---------- the ending: tapping the address copies it (or opens the mail app where copying is not allowed) ---------- */
 {
   const st = $('#mails'), ADDR = 'tannerholman97@gmail.com'; let tm;
@@ -885,6 +918,13 @@ if(PREVIEW){
   const loopPlace = () => { place(); requestAnimationFrame(loopPlace); }; requestAnimationFrame(loopPlace);
   renderPins();
 }
+
+/* preview only, a trial (never on the live site): a narrow white strip between the reels and the wall. The wall's heading and
+   tiles move into a third dark band under it */
+if(PREVIEW && !/[?&]strip=off/.test(location.search)){ const b2 = $('#work2'), strip = document.createElement('div'), b3 = document.createElement('section');
+  strip.className = 'sheet two mid strip'; strip.id = 'strip'; strip.innerHTML = '<p class="sow">a strip of white</p>';
+  b3.className = 'reels two b3'; b3.id = 'work3'; b3.setAttribute('aria-label', 'Graphics and motion'); b2.setAttribute('aria-label', 'Reels');
+  b3.append($('#gfx'), $('#wall')); b2.after(strip, b3); }
 
 /* ---------- the alligator. Seen from above, drawn in flat shapes. It moves the way the spider on Marvin's page was
    found to move: in bursts whose length and speed depend on how far away the pointer is; it stops short, turns to face
