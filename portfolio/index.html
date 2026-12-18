@@ -23,7 +23,7 @@
 @font-face{font-family:"Geist Mono";src:url(fonts/geist-mono-500.woff2) format('woff2');font-weight:500;font-display:swap}
 :root{color-scheme:light;--ink:#1c1c1e;--grey:#8b8b8f;--soft:#b9b9bd;--line:#ececee;--wash:#f5f5f6;--dark:#050505;
   --q0:#1f47e0;--qb:#6f8cf2;--gfx:#ff7a2f;--mot:#7b6cf6;--snd:#c8407a;--res:#2bb3a3;--mark:#e8c93a;--red:#e5322d;
-  --col:640px;--wide:820px;--pad:22px}
+  --col:640px;--wide:820px;--band:var(--wide);--pad:22px}
 *{box-sizing:border-box}
 html{background:#fff;-webkit-text-size-adjust:100%;overflow-x:clip}
 body{overflow-x:clip}
@@ -41,6 +41,12 @@ button{font:inherit;color:inherit}
 /* sheets: the page is a white sheet that lifts off the dark Reels band */
 .sheet{position:relative;z-index:2;background:#fff}
 .sheet.two{border-radius:14px 14px 0 0;margin-top:-14px}
+/* About sits between the two dark bands: a white sheet with all four corners round, the dark showing behind them */
+.sheet.mid{border-radius:14px;padding-bottom:84px}
+.reels.two{margin-top:-14px;padding-top:100px}
+.reels.two::before{display:none}   /* it tucks 14px under the About sheet itself; the tall dark backing would cover the band above */
+.reels.two .wallh{margin-top:0}
+.sheet.end > .contact{padding-top:64px}
 
 /* arrival: name and line fade up, the film rises, the numbers card drops in last */
 @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -136,7 +142,7 @@ html.js body.in .ar.dr{animation-name:drop;animation-duration:.7s}
 .rcd[data-open]:active .th{scale:.99}
 .rec .recsw{margin:4px auto 0}
 @media (min-width:600px){
-  .recrow{--cw:min(var(--col),73vw);--edge:max(var(--pad),calc((100% - var(--col))/2));gap:16px;padding-top:26px;padding-bottom:16px}
+  .recrow{--cw:min(var(--col),73vw);--edge:max(var(--pad),calc((100% - var(--band))/2));gap:16px;padding-top:26px;padding-bottom:16px}
   .rcd{aspect-ratio:3/2}
   .rcc{border-radius:20px;clip-path:inset(0 round 20px)}
   .rcd .th{left:13%;width:74%;top:calc(50% - 30px);border-radius:10px}
@@ -205,12 +211,13 @@ body.sheet-open{overflow:hidden}
 .rt .mono{color:rgba(255,255,255,.7)}.rt b{font-weight:400;font-size:17px;line-height:1.3;color:#fff}
 /* graphics wall (after his Experiments & Lab): two columns of short loops on the dark band */
 .wallh{margin-top:84px}
-/* every heading starts on the copy's left edge; the reels step out to its left, as his cards do under "Latest Work" */
-@media (min-width:761px){#reelsh{max-width:calc(var(--col) + 2*var(--pad))}}
+/* the dark bands keep one left edge and one width: headings, the Recent row's first card, the two story cards, the reels and
+   the wall all start on it (the white sheets keep the narrower reading column) */
+.reels .wide,.reels .rec > .wrap{max-width:calc(var(--band) + 2*var(--pad))}
 /* the wall: equal columns, one gap in both directions, 12px corners, each next tile set under the shortest column so the
    columns end together, wide tiles first and tall ones after (the rules measured on Marvin's Lab). One rule of ours:
    nothing taller than 4:5, so a reel tile shows its graphic and not a full phone screen */
-.wall{display:flex;align-items:flex-start;gap:10px;max-width:calc(var(--wide) + 2*var(--pad));margin:22px auto 0;padding:0 var(--pad)}
+.wall{display:flex;align-items:flex-start;gap:10px;max-width:calc(var(--band) + 2*var(--pad));margin:22px auto 0;padding:0 var(--pad)}
 .wc{flex:1 1 0;min-width:0;display:grid;gap:10px}
 .wt{display:block;width:100%;margin:0;padding:0;border:0;background:none;cursor:pointer}
 .wm{position:relative;display:block;border-radius:12px;overflow:hidden;background:#2c2c2c;transition:transform .25s cubic-bezier(.2,.9,.3,1.2)}
@@ -268,7 +275,7 @@ blockquote cite{display:block;margin-top:4px;font-style:normal;color:var(--grey)
 @media (max-width:760px){.sheet.one{padding-bottom:44px}}
 /* the reels line up with their heading on wide screens */
 /* from 780px the three reels fit side by side across the pictures' width, and the row starts on the pictures' left edge */
-@media (min-width:780px){.rail{padding-left:max(var(--pad),calc(50% - 410px));padding-right:max(var(--pad),calc(50% - 410px))}.rc{flex:1 1 0;width:auto;min-width:0}}
+@media (min-width:780px){.rail{padding-left:max(var(--pad),calc(50% - var(--band)/2));padding-right:max(var(--pad),calc(50% - var(--band)/2))}.rc{flex:1 1 0;width:auto;min-width:0}}
 
 /* desktop: three widths, as on Marvin's and Molly's desktop pages. Text keeps its narrow column,
    pictures step outside it, and the wall runs wider still */
@@ -282,8 +289,8 @@ blockquote cite{display:block;margin-top:4px;font-style:normal;color:var(--grey)
   .top{padding-top:44px}
 }
 @media (min-width:1140px){
-  /* on a desktop the wall takes two-thirds of the screen, as his Lab does, and its heading lines up with its tiles */
-  .wall,.wallh{max-width:calc(clamp(820px,66.7vw,1200px) + 2*var(--pad))}
+  /* on a desktop the wall takes two-thirds of the screen, as his Lab does; everything on the dark bands takes that same measure */
+  :root{--band:clamp(820px,66.7vw,1200px)}
 }
 
 /* index (after human-md's index): one small pill; it opens the page as a spread of tilted cards, tap one to go there */
@@ -504,12 +511,10 @@ body.preview #pv{display:block}
   <button class="rc" data-q="9"><span class="rv"><img src="media/q9-poster.jpg" alt=""><video data-src="media/q9-loop.mp4" muted loop playsinline preload="none"></video><span class="rt"><b>Who can we trust about AI?</b></span><span class="chip"><i></i>Watch</span></span></button>
  </div>
  <div class="wide ana" id="ana"><button class="cv an" id="acard" aria-haspopup="dialog" aria-label="Anatomy of a Reel. 20 seconds can take a lot of work. Take a look!"><span class="ca ex" aria-hidden="true"><svg viewBox="0 0 18 18"><path class="e1" d="M10.5 3h4.5v4.5"/><path class="e2" d="M7.5 15H3v-4.5"/></svg></span><span class="tt"><b>Anatomy<em>of a reel</em></b><span class="mono">20 seconds can take a lot of work. Take a look!</span></span><img class="anp" src="write-up/media/nate_a.webp" alt=""></button></div>
- <div class="wide wallh" id="gfx"><h2>Graphics and motion</h2><p class="g" style="margin:0">From the film and the reels. Tap one to see it larger.</p></div>
- <div class="wall" id="wall"></div>
 </section>
 <div class="fv" id="fv" role="dialog" aria-modal="true" aria-label="Focus view"><div class="fs"></div><div class="fct"></div><div class="fb"><div class="fm"></div><p class="fc"></p></div><button class="fx" aria-label="Close">✕</button><button class="fp" aria-label="Previous">←</button><button class="fn" aria-label="Next">→</button></div>
 
-<div class="sheet two">
+<div class="sheet two mid">
  <section class="about wrap" id="about" aria-label="About">
   <h2 style="margin-bottom:12px">About</h2>
   <div class="story" id="story">
@@ -518,6 +523,14 @@ body.preview #pv{display:block}
    <p>Something I've learned that I love about this work is that it's deeply rooted in perception. When I'm choosing between two graphics or two pieces of research, often what I'm doing feels more like sampling two different foods to see which one I like better. Conceptual clarity plays a part. My sense of the whole argumentative thrust plays a part, but so does a sense of feeling: getting really sensitive to when something doesn't “feel right.” And then making sure I articulate that as clearly as possible and make a change.</p>
   </div>
  </section>
+</div>
+
+<section class="reels two" id="work2" aria-label="Graphics and motion">
+ <div class="wide wallh" id="gfx"><h2>Graphics and motion</h2><p class="g" style="margin:0">From the film and the reels. Tap one to see it larger.</p></div>
+ <div class="wall" id="wall"></div>
+</section>
+
+<div class="sheet two end">
  <section class="contact wrap" id="contact" aria-label="Contact">
   <blockquote hidden><span class="tbd">“[Elwyn's quote]”</span><cite>Elwyn Foote, producer at MIRI</cite></blockquote>
   <div class="endc">
@@ -857,8 +870,8 @@ setInk(INK);
     ['Take Sifter', '#sift', im('ix-sift.jpg')],
     ['Reels', '#reelsh', sp(['q1-poster.jpg', 'q4-poster.jpg', 'q9-poster.jpg'])],
     ['Anatomy of a Reel', '#ana', `<span class="im" style="background:#cf6a32 url(write-up/media/nate_a.webp) 130% 100%/72% no-repeat"></span>`],
-    ['Graphics and motion', '#gfx', sp(['gfx/g79.jpg', 'gfx/g06.jpg', 'gfx/g30.jpg', 'gfx/g78.jpg'], 1)],
     ['About', '#about', `<span class="im tx"><span>About</span></span>`],
+    ['Graphics and motion', '#gfx', sp(['gfx/g79.jpg', 'gfx/g06.jpg', 'gfx/g30.jpg', 'gfx/g78.jpg'], 1)],
     ['Contact', '#contact', `<span class="im tx"><span class="mc">Email ↗</span></span>`]
   ];
   const tilt = [-2.2, 1.6, 1.1, -1.5, -1.2, 2.1, 1.7, -1.9, 1.3];
