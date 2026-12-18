@@ -497,7 +497,7 @@ body.preview #pv{display:block}
   <h2 style="margin-bottom:12px">About</h2>
   <div class="story" id="story">
    <span class="hi" id="mepic" aria-hidden="true"><span class="hip"><span class="pfr"><img src="media/me.jpg" alt="" loading="lazy"></span></span></span>
-   <span class="xp" id="xpop"><span class="xi"><a class="xc" href="https://x.com/NeelNanda5/status/2134011578966216936" target="_blank" rel="noopener" tabindex="-1"><img src="media/neel-post.png" width="856" height="520" alt="Post by Neel Nanda on X, Dec 18, 2026, with two sentences highlighted. Opens the post." loading="eager"><span class="hl a"></span><span class="hl b"></span></a></span></span>
+   <span class="xp" id="xpop"><span class="xi"><span class="xc"><img src="media/neel-post.png" width="856" height="520" alt="Post by Neel Nanda on X, Dec 18, 2026. Highlighted: AI is going too fast. We urgently need to slow AI development and speed up safety." loading="eager"><span class="hl a"></span><span class="hl b"></span></span></span></span>
    <p>Hi, <button type="button" class="meb" id="meb" aria-expanded="false" aria-label="I’m Tanner. Show a photo of me">I’m Tanner</button>.</p>
    <p>I like history podcasts, movement, meditation, and (you guessed it) making videos.</p>
    <p>I wanted to make good videos largely because I wanted to be useful. I think <a class="xl" id="xl" href="https://x.com/NeelNanda5/status/2134011578966216936" target="_blank" rel="noopener">AI safety may be one of the most important projects of our time</a>, so I started to ask: How can I contribute?</p>
@@ -865,8 +865,8 @@ setInk(INK);
 
 /* ---------- about: resting the pointer on the "AI safety…" link sends a screenshot of Neel Nanda's post out of the words,
    above the line; leaving tucks it back. A mouse click, or Enter, opens the post (it is a plain link). Without a mouse a
-   tap sends the card out instead of opening the link, and the card is then the link; a tap on the words again, or
-   anywhere else, or Escape, tucks it back. The keyboard's focus shows it too. Opening it tucks the photo of Tanner back,
+   tap sends the card out instead of opening the link; a tap on the words again, on the card, or anywhere else, or
+   Escape, tucks it back (the card is a picture, not a link). The keyboard's focus shows it too. Opening it tucks the photo of Tanner back,
    and the photo's script calls tuckPost() when it opens, so only one of the two is ever out. ---------- */
 { const a = $('#xl'), xp = $('#xpop'), story = $('#story'); let hov = false, byTap = false, last = 'mouse';
   /* where it rests: over the phrase, centred on its longest line, inside the column, its foot 14px above the first line.
@@ -892,11 +892,11 @@ setInk(INK);
     e.preventDefault(); const on = !xp.classList.contains('on'); xp.classList.add('tap'); set(on); byTap = on; });
   a.addEventListener('focus', () => { if(a.matches(':focus-visible')) set(true); });
   a.addEventListener('blur', () => { if(!hov && !byTap) set(false); });
-  $('.xc', xp).addEventListener('click', e => e.stopPropagation());
   addEventListener('click', () => set(false)); addEventListener('keydown', e => { if(e.key === 'Escape') set(false); });
   /* (page chat, Dec 18: Safari's engine does not always send a click for a tap on plain text, so a finger going down
-     anywhere but the words or the card tucks it back too) */
-  addEventListener('pointerdown', e => { if(e.pointerType !== 'mouse' && !(e.target.closest && e.target.closest('#xl,#xpop'))) set(false); });
+     anywhere but the words tucks it back too. The card itself is a picture, not a link (Tanner, Dec 18): a tap on it
+     tucks it back like a tap anywhere else) */
+  addEventListener('pointerdown', e => { if(e.pointerType !== 'mouse' && !(e.target.closest && e.target.closest('#xl'))) set(false); });
   addEventListener('resize', () => { if(xp.classList.contains('on')) place(); });
   if(window.ResizeObserver) new ResizeObserver(() => { if(xp.classList.contains('on')) place(); }).observe(xp); }
 
