@@ -52,18 +52,23 @@ h1{font-weight:500}
 /* The animation sits below the first screen. Two things lead the eye down to it (after molly.studio, studied Dec 18, in this
    page's own terms): light spills up from it in the colours of the frame it takes apart, shifting slowly the way a screen lights
    a dark room; and it arrives small and grows to full size as it is scrolled into view. */
+.psw{position:fixed;left:14px;bottom:14px;z-index:41;margin:0;font-size:12px;color:var(--grey);display:none;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;background:rgba(30,30,33,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.psw button{font:inherit;color:#fff;background:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 12px;cursor:pointer}
+.psw button.on{background:#fff;color:#111;border-color:#fff;font-weight:600}
+@media (min-width:760px){.psw{display:flex}}
 .arrive{position:relative;margin:56px 0 0}
 .pg .role{position:relative;margin:0;transform-origin:50% 0;will-change:transform}
 .spill{position:absolute;left:-8%;right:-8%;top:-190px;height:420px;pointer-events:none;opacity:var(--sp,1);transition:opacity .4s}
 .spill i{position:absolute;border-radius:50%;will-change:transform,opacity}
-.spill i:nth-child(1){left:2%;top:18%;width:52%;height:78%;background:radial-gradient(closest-side,rgba(201,138,79,.34),rgba(201,138,79,0));animation:sp1 11s ease-in-out infinite alternate,spf 5.3s ease-in-out infinite}
-.spill i:nth-child(2){left:38%;top:8%;width:58%;height:86%;background:radial-gradient(closest-side,rgba(74,111,181,.3),rgba(74,111,181,0));animation:sp2 14s ease-in-out infinite alternate,spf 8.7s ease-in-out -3s infinite}
-.spill i:nth-child(3){left:24%;top:30%;width:40%;height:62%;background:radial-gradient(closest-side,rgba(232,201,58,.2),rgba(232,201,58,0));animation:sp3 9s ease-in-out infinite alternate,spf 6.1s ease-in-out -1s infinite}
-.spill i:nth-child(4){left:-6%;top:26%;width:44%;height:70%;background:radial-gradient(closest-side,rgba(132,89,61,.36),rgba(132,89,61,0));animation:sp2 17s ease-in-out -5s infinite alternate-reverse}
-@keyframes sp1{from{transform:translate(-6%,4%) scale(.94)}to{transform:translate(16%,-6%) scale(1.08)}}
-@keyframes sp2{from{transform:translate(8%,-4%) scale(1.06)}to{transform:translate(-14%,6%) scale(.92)}}
-@keyframes sp3{from{transform:translate(-18%,6%) scale(.9)}to{transform:translate(22%,-4%) scale(1.12)}}
-@keyframes spf{0%,100%{opacity:1}38%{opacity:.62}61%{opacity:.9}80%{opacity:.5}}
+.spill i:nth-child(1){left:2%;top:18%;width:52%;height:78%;background:radial-gradient(closest-side,rgba(201,138,79,.34),rgba(201,138,79,0));animation:sp1 6.5s ease-in-out infinite alternate,spa 7.3s ease-in-out infinite}
+.spill i:nth-child(2){left:38%;top:8%;width:58%;height:86%;background:radial-gradient(closest-side,rgba(74,111,181,.3),rgba(74,111,181,0));animation:sp2 8s ease-in-out infinite alternate,spb 9.1s ease-in-out -3s infinite}
+.spill i:nth-child(3){left:24%;top:30%;width:40%;height:62%;background:radial-gradient(closest-side,rgba(232,201,58,.2),rgba(232,201,58,0));animation:sp3 5.5s ease-in-out infinite alternate,spa 5.9s ease-in-out -2s infinite}
+.spill i:nth-child(4){left:-6%;top:26%;width:44%;height:70%;background:radial-gradient(closest-side,rgba(132,89,61,.36),rgba(132,89,61,0));animation:sp2 10s ease-in-out -5s infinite alternate-reverse,spb 6.7s ease-in-out -1s infinite}
+@keyframes sp1{from{transform:translate(-12%,6%) scale(.9)}to{transform:translate(26%,-8%) scale(1.12)}}
+@keyframes sp2{from{transform:translate(14%,-6%) scale(1.1)}to{transform:translate(-24%,8%) scale(.88)}}
+@keyframes sp3{from{transform:translate(-30%,8%) scale(.86)}to{transform:translate(34%,-6%) scale(1.16)}}
+@keyframes spa{0%,20%{opacity:1}26%,44%{opacity:.5}50%,60%{opacity:.88}66%,86%{opacity:.3}93%,100%{opacity:1}}
+@keyframes spb{0%,14%{opacity:.42}21%,45%{opacity:1}52%,66%{opacity:.6}73%,88%{opacity:.95}95%,100%{opacity:.42}}
 .in{opacity:0;animation:in 1.1s cubic-bezier(.16,.84,.3,1) var(--d,0s) both}
 @keyframes in{from{opacity:0;transform:translateY(12px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 .role{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0}
@@ -92,12 +97,12 @@ h1{font-weight:500}
 .rpill,.rco{font:600 10px/1 -apple-system,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;font-style:normal;color:#fff;background:rgba(255,255,255,.18);border-radius:4px;padding:3px 5px;white-space:nowrap}
 .rpill{position:absolute;left:14px;top:14px;z-index:1;border-radius:999px;padding:5px 9px;font-size:11px;background:rgba(255,255,255,.14)}
 .rco{margin-left:8px;vertical-align:2px}
-.rcap{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;margin:0;color:#fff;pointer-events:none}
+.rcap{position:absolute;left:16px;right:16px;top:14px;z-index:1;margin:0;color:#fff;pointer-events:none}
 .rcl{display:block;font-size:17px;line-height:1.3;max-width:27em;text-wrap:pretty}
 .rcl .rch{opacity:.7}
 .rcl.num{padding-left:1.25em;text-indent:-1.25em}
 .rcl .rcn{display:inline-block;width:1.25em;text-indent:0;opacity:.55;font-variant-numeric:tabular-nums}
-@keyframes rsay{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes rsay{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
 .rcl.in{animation:rsay .32s cubic-bezier(.215,.61,.355,1) both}
 @keyframes rland{from{opacity:0;transform:translateY(14%) scale(.92)}to{opacity:1;transform:none}}
 .role.go .pl .it{animation:rland .5s cubic-bezier(.2,1.5,.4,1) both;animation-delay:var(--d,0s)}
@@ -109,7 +114,7 @@ h1{font-weight:500}
   .role{gap:16px}
   .stage3d{height:500px}
   .planes{width:min(47%,390px)}
-  .rcap{left:22px;right:22px;bottom:20px}
+  .rcap{left:22px;right:22px;top:20px}
   .rpill{left:20px;top:20px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -123,6 +128,7 @@ h1{font-weight:500}
   .pg{padding-top:0}
   .top{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:56px;align-items:start;align-content:center;min-height:100svh;padding:84px 0 72px}
   .mine{margin-top:47px}
+  .pg[data-pos=up] .top{padding-bottom:calc(72px + 10svh)}
   .arrive{margin-top:40px}
   .spill{top:-330px;height:620px}
 }
@@ -137,7 +143,7 @@ h1{font-weight:500}
 <body>
 <a class="back" id="back" href="../"><span aria-hidden="true">←</span>Portfolio</a>
 
-<main class="pg">
+<main class="pg" id="pg" data-pos="mid">
  <div class="top">
   <div class="hero">
    <h1 class="in">I helped make this video!</h1>
@@ -193,6 +199,16 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const step = () => { s += (to - s) * .16; if(Math.abs(to - s) < .0005) s = to; role.style.transform = s === 1 ? '' : `scale(${s.toFixed(4)})`;
     if(s !== to) requestAnimationFrame(step); else on = false; };
   addEventListener('scroll', aim, {passive: true}); addEventListener('resize', aim); role.style.transform = RM ? '' : `scale(${s})`; aim(); }
+
+/* preview only: the first screen centred, or sitting a little higher (never on the live site) */
+if(location.hostname !== 'tannerholman.space'){ const pg = $('#pg'), opts = [['mid', 'Centred'], ['up', 'A little higher']];
+  let v = (location.search.match(/[?&]pos=(mid|up)/) || [])[1]; try{ v = v || localStorage.getItem('unplugPos'); }catch(e){}
+  if(opts.some(o => o[0] === v)) pg.dataset.pos = v;
+  const sw = document.createElement('p'); sw.className = 'psw';
+  sw.innerHTML = 'Preview only · first screen ' + opts.map(o => `<button type="button" data-v="${o[0]}">${o[1]}</button>`).join('');
+  const mark = () => $$('button', sw).forEach(b => { const y = pg.dataset.pos === b.dataset.v; b.classList.toggle('on', y); b.setAttribute('aria-pressed', y); });
+  sw.onclick = e => { const b = e.target.closest('button'); if(!b) return; pg.dataset.pos = b.dataset.v; try{ localStorage.setItem('unplugPos', b.dataset.v); }catch(e){} mark(); dispatchEvent(new Event('resize')); scrollTo(0, 0); };
+  mark(); document.body.appendChild(sw); }
 
 /* ---------- my role: the frame comes apart into its layers ---------- */
 {
