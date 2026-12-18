@@ -229,22 +229,6 @@ body.sheet-open{overflow:hidden}
 .story .em{color:var(--ink)}
 .story.scrollink .em{color:inherit}
 .story.scrollink span{transition:color .25s,font-weight .25s}
-.dates{margin:44px 0 0}
-.dhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
-.dday{font:500 24px "Geist Mono",monospace;font-variant-numeric:tabular-nums}
-.dtrack{position:relative;height:38px}
-.dweeks{position:absolute;inset:0 0 auto;height:7px;display:flex;justify-content:space-between}
-.dweeks i{width:1px;height:7px;background:#d9d9dc}
-.dph{position:absolute;top:13px;height:16px;border-radius:3px;clip-path:inset(0 100% 0 0)}
-.dphd{position:absolute;top:2px;bottom:0;width:2px;background:var(--ink);margin-left:-1px}
-.dflag{position:absolute;top:5px;width:2px;height:32px;background:var(--red);margin-left:-1px;opacity:0;transition:opacity .4s}
-.dflag::after{content:"";position:absolute;left:2px;top:0;border-left:11px solid var(--red);border-top:6px solid transparent;border-bottom:6px solid transparent}
-.dflag.on{opacity:1}
-.dlist{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.dlist li{font-size:14px;line-height:1.3;opacity:.3;transition:opacity .4s}
-.dlist li.on{opacity:1}
-.dlist b{display:block;font:500 12px "Geist Mono",monospace;margin-bottom:2px}
-.dlist i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
 .contact{padding-top:84px;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 blockquote{margin:0 0 40px}
 blockquote cite{display:block;margin-top:4px;font-style:normal;color:var(--grey)}
@@ -256,7 +240,6 @@ blockquote cite{display:block;margin-top:4px;font-style:normal;color:var(--grey)
 @media (max-width:760px){
   :root{--pad:18px}
 
-  .dlist{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
 
@@ -315,8 +298,6 @@ html.js body:not(.in) .ixb{opacity:0}
 .ixc .im.sp.q{grid-auto-flow:row;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .ixc .im.sp span{border-radius:5px;background:center/cover no-repeat;min-height:0}
 .ixc .im.tx{place-items:center;background:var(--wash);font:500 13px "Geist Mono",ui-monospace,monospace;color:var(--ink)}
-.ixc .im .dbar{display:flex;gap:2px;width:70%;height:10px;margin-top:8px}
-.ixc .im .dbar u{border-radius:2px}
 .ixc .im .mc{padding:9px 14px;border-radius:16px;background:#fff;box-shadow:0 10px 26px rgba(35,61,56,.14),0 3px 9px rgba(35,61,56,.09);font:500 13px -apple-system,BlinkMacSystemFont,system-ui,Inter,sans-serif}
 .ixc .n{display:flex;justify-content:space-between;gap:8px;margin:10px 4px 2px;font:500 11px "Geist Mono",ui-monospace,monospace;color:var(--soft)}
 .ixc .n em{font-style:normal;color:var(--ink);opacity:0}
@@ -523,11 +504,6 @@ body.preview #pv{display:block}
    <p>I trained as an actor at Florida State and spent my spare time working on film-school sets. Then I spent years teaching movement, a job that is mostly about noticing small things.</p>
    <p>In August 2026 I started weekly calls with my friend Elwyn to learn how to make good videos. I had never opened DaVinci Resolve. <span class="em">I learned editing, graphics and motion from zero</span>, delivered my first paid edit in October, and my first long-form project in November.</p>
    <p>Something I've learned that I love about this work is that it's deeply rooted in perception. When I'm choosing between two graphics or two pieces of research, often what I'm doing feels more like sampling two different foods to see which one I like better. Conceptual clarity plays a part. My sense of the whole argumentative thrust plays a part, but so does a sense of feeling: getting really sensitive to when something doesn't “feel right.” And then making sure I articulate that as clearly as possible and make a change.</p>
-  </div>
-  <div class="dates" id="dates">
-   <div class="dhead"><span id="ddate">Aug 25, 2026</span><span class="dday" id="dday">Day 1</span></div>
-   <div class="dtrack" id="dtrack"><div class="dweeks" id="dweeks"></div><div class="dphd" id="dphd"></div></div>
-   <ul class="dlist" id="dlist"></ul>
   </div>
  </section>
  <section class="contact wrap" id="contact" aria-label="Contact">
@@ -896,25 +872,6 @@ function inkScroll(){ const ws = $$('#story .w'); const line = innerHeight * .62
 addEventListener('scroll', () => { if(INK === 'scroll') requestAnimationFrame(inkScroll); }, {passive: true});
 setInk(INK);
 
-/* ---------- about: the dates, day 1 to launch ---------- */
-{
-  const START = new Date(2026, 7, 25), N = 83;
-  const PH = [[0, 38, '#cfcfd3'], [38, 55, 'var(--qb)'], [55, 83, 'var(--q0)']];
-  const MS = [['Aug 25', 'Start learning the video creation with Elwyn', 0, '#cfcfd3'], ['Oct 2', 'First paid edit', 38, 'var(--qb)'], ['Oct 19', 'Contractor and project manager', 55, 'var(--q0)'], ['Nov 16', 'Launch first long-form video', 83, 'var(--red)']];
-  const tr = $('#dtrack'), wk = $('#dweeks'), phd = $('#dphd'), list = $('#dlist');
-  for(let i = 0; i <= 12; i++) mk('', wk, 'i');
-  const bars = PH.map(([a, b, c]) => { const e = document.createElement('div'); e.className = 'dph'; e.style.left = (a / N * 100) + '%'; e.style.width = `calc(${(b - a) / N * 100}% - 2px)`; e.style.background = c; tr.insertBefore(e, phd); return {e, a, b}; });
-  const flag = mk('dflag', tr); flag.style.left = '100%';
-  const lis = MS.map(([d, l, x, c]) => { const li = mk('', list, 'li'); const b = mk('', li, 'b'); const sw = mk('', b, 'i'); sw.style.background = c; b.appendChild(document.createTextNode(d)); li.appendChild(document.createTextNode(l)); return {li, x}; });
-  const fmtD = d => { const dt = new Date(START); dt.setDate(dt.getDate() + Math.round(d)); return dt.toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'}); };
-  function show(d){ phd.style.left = (d / N * 100) + '%'; $('#dday').textContent = 'Day ' + (Math.round(d) + 1); $('#ddate').textContent = fmtD(d);
-    bars.forEach(b => { const p = clamp((d - b.a) / (b.b - b.a)); b.e.style.clipPath = `inset(0 ${100 - p * 100}% 0 0)`; });
-    lis.forEach(l => l.li.classList.toggle('on', d >= l.x - .01)); flag.classList.toggle('on', d >= N - .01); }
-  let raf, done = false;
-  show(RM ? N : 0);
-  onView($('#dates'), () => { if(RM || done) return; done = true; const t0 = performance.now(); const go = now => { const p = Math.min(1, (now - t0) / 4200); show(N * (p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2)); if(p < 1) raf = requestAnimationFrame(go); }; raf = requestAnimationFrame(go); }, null, .6);
-}
-
 /* ---------- index: the page as a spread of tilted cards; tap one to go there ---------- */
 {
   const b = $('#ixb'), ix = $('#ix'), g = $('#ixg'), lab = $('#ixl');
@@ -928,7 +885,7 @@ setInk(INK);
     ['Reels', '#reelsh', sp(['q1-poster.jpg', 'q4-poster.jpg', 'q9-poster.jpg'])],
     ['Anatomy of a Reel', '#ana', `<span class="im" style="background:#cf6a32 url(write-up/media/nate_a.webp) 130% 100%/72% no-repeat"></span>`],
     ['Graphics and motion', '#gfx', sp(['gfx/g79.jpg', 'gfx/g06.jpg', 'gfx/g30.jpg', 'gfx/g78.jpg'], 1)],
-    ['About', '#about', `<span class="im tx"><span>Day 1 → Day 84<span class="dbar"><u style="flex:38;background:#cfcfd3"></u><u style="flex:17;background:var(--qb)"></u><u style="flex:28;background:var(--q0)"></u></span></span></span>`],
+    ['About', '#about', `<span class="im tx"><span>About</span></span>`],
     ['Contact', '#contact', `<span class="im tx"><span class="mc">Email ↗</span></span>`]
   ];
   const tilt = [-2.2, 1.6, 1.1, -1.5, -1.2, 2.1, 1.7, -1.9, 1.3];
