@@ -21,7 +21,7 @@
 <style>
 @font-face{font-family:Inter;src:url(fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:"Geist Mono";src:url(fonts/geist-mono-500.woff2) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:Newsreader;src:url(fonts/newsreader-italic.woff2) format('woff2');font-style:italic;font-weight:200 800;font-display:swap}
+@font-face{font-family:Newsreader;src:url(fonts/newsreader-italic-few.woff2) format('woff2');font-style:italic;font-weight:200 800;font-display:swap}
 :root{color-scheme:light;--ink:#1c1c1e;--grey:#8b8b8f;--soft:#b9b9bd;--line:#ececee;--wash:#f5f5f6;--dark:#050505;
   --q0:#1f47e0;--qb:#6f8cf2;--gfx:#ff7a2f;--mot:#7b6cf6;--snd:#c8407a;--res:#2bb3a3;--mark:#e8c93a;--red:#e5322d;
   --col:640px;--wide:820px;--band:var(--wide);--pad:22px}
@@ -47,16 +47,17 @@ button{font:inherit;color:inherit}
 .reels.two{margin-top:-14px;padding-top:100px}
 .reels.two::before{display:none}   /* it tucks 14px under the About sheet itself; the tall dark backing would cover the band above */
 .sheet.end > .contact{padding-top:64px}
-/* preview only, a trial: a narrow white strip between the reels and the wall, with a dry little caption. It is one flat,
-   square-edged white bar on the dark: nothing rounded, nothing tucked under anything. --sh is how tall it is once open */
+/* a narrow white strip between the reels and the wall, with a dry little caption. It is one flat, square-edged white bar
+   on the dark: nothing rounded, nothing tucked under anything. --sh is how tall it is once open. The font file holds only
+   the letters of the caption */
 .strip{position:relative;z-index:2;height:var(--sh);margin-top:-1px;background:var(--dark);--sh:44px}
 .sbar{position:absolute;inset:0;background:#fff;display:grid;place-items:center}
 .sow{margin:0;font:italic 400 17px/1 Newsreader,"Iowan Old Style",Georgia,serif;letter-spacing:.005em;color:var(--ink)}
-#work2.cut{padding-bottom:92px}
+#work2{padding-bottom:92px}
 .reels.b3{padding-top:92px}
 .reels.b3::before{display:none}
 .reels.b3 .wallh{margin-top:0}
-@media (max-width:760px){.strip{--sh:40px}.sow{font-size:16px}#work2.cut{padding-bottom:76px}.reels.b3{padding-top:84px}}
+@media (max-width:760px){.strip{--sh:40px}.sow{font-size:16px}#work2{padding-bottom:76px}.reels.b3{padding-top:84px}}
 #reels .rec{margin-bottom:0}
 
 /* arrival: name and line fade up, the film rises, the numbers card drops in last */
@@ -328,13 +329,14 @@ blockquote cite{display:block;margin-top:4px;font-style:normal;color:var(--grey)
 /* the ending: the page closes with the same floating card it opens with; the address is on it, tap copies it */
 .contact{padding-top:96px}
 blockquote{margin-bottom:40px}
-/* the ending: a plain sentence; the address is a quiet button that copies itself */
-.endp{position:relative;margin:0;max-width:29em}
+/* the ending: a plain sentence in the middle of the page; the address is a quiet button that copies itself. "Copied" hangs
+   off the end of the line, so it does not push the sentence off centre */
+.endp{position:relative;display:table;margin:0 auto;max-width:29em;text-align:center}
 .endp button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:4px}
-.endp i{font-style:normal;color:var(--grey);margin-left:8px;opacity:0;transition:opacity .25s}
+.endp i{position:absolute;left:100%;top:0;font-style:normal;color:var(--grey);margin-left:8px;white-space:nowrap;opacity:0;transition:opacity .25s}
 .endp i.on{opacity:1}
 /* on a phone "Copied" would wrap onto a line of its own and hold that line open; there it sits above the end of the address instead */
-@media (max-width:480px){.endp i{position:absolute;right:0;bottom:100%;margin:0 0 2px}}
+@media (max-width:480px){.endp i{left:auto;top:auto;right:0;bottom:100%;margin:0 0 2px}}
 @media (min-width:761px){.contact blockquote{max-width:26em}}
 /* the alligator: a quiet text button under the contact lines, in the middle of the page, and the small canvas that travels with the animal */
 .gbtn{display:block;margin:10px auto -10px;padding:10px 0;border:0;background:none;font:inherit;color:var(--grey);text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:4px;cursor:pointer}
@@ -463,13 +465,16 @@ body.preview #pv{display:block}
  </section>
 </div>
 
-<section class="reels two" id="work2" aria-label="Reels, graphics and motion">
+<section class="reels two" id="work2" aria-label="Reels">
  <div class="wide" id="reelsh"><h2 style="margin-bottom:0">Reels</h2></div>
  <div class="rail" id="rail">
   <button class="rc" data-q="1"><span class="rv"><img src="media/q1-poster.jpg" alt=""><video data-src="media/q1-loop.mp4" muted loop playsinline preload="none"></video><span class="rt"><b>How can something so error-prone be so dangerous?</b></span><span class="chip"><i></i>Watch</span></span></button>
   <button class="rc" data-q="4"><span class="rv"><img src="media/q4-poster.jpg" alt=""><video data-src="media/q4-loop.mp4" muted loop playsinline preload="none"></video><span class="rt"><b>How does AI kill us if it's an online thing?</b></span><span class="chip"><i></i>Watch</span></span></button>
   <button class="rc" data-q="9"><span class="rv"><img src="media/q9-poster.jpg" alt=""><video data-src="media/q9-loop.mp4" muted loop playsinline preload="none"></video><span class="rt"><b>Who can we trust about AI?</b></span><span class="chip"><i></i>Watch</span></span></button>
  </div>
+</section>
+<div class="strip" id="strip"><div class="sbar"><p class="sow">a narrow white strip</p></div></div>
+<section class="reels b3" id="work3" aria-label="Graphics and motion">
  <div class="wide wallh" id="gfx"><h2>Graphics and motion</h2></div>
  <div class="wall" id="wall"></div>
 </section>
@@ -806,9 +811,7 @@ setInk(INK);
       t = ($$('.w', b).find(x => /Tanner/.test(x.textContent)) || b).getBoundingClientRect(), left = Math.min(r.right - st.left + (innerWidth < 500 ? 22 : 36), st.width - w), top = r.top + r.height / 2 - st.top - h * .62;
     hi.style.left = left + 'px'; hi.style.top = top + 'px'; hi.style.setProperty('--dx', (left - (t.left + t.width / 2 - st.left)) + 'px'); hi.style.setProperty('--oy', (r.top + r.height / 2 - st.top - top) + 'px'); };
   const set = on => { if(on) place(); hi.classList.toggle('on', on); b.setAttribute('aria-expanded', on); };
-  /* a trial, on the preview only for now: on the live site the words stay plain words and there is no photo */
-  if(!PREVIEW){ b.replaceWith(...b.childNodes); hi.remove(); }
-  else { b.addEventListener('pointerenter', e => { if(e.pointerType !== 'mouse') return; hov = true; set(true); });
+  { b.addEventListener('pointerenter', e => { if(e.pointerType !== 'mouse') return; hov = true; set(true); });
     b.addEventListener('pointerleave', e => { if(e.pointerType !== 'mouse') return; hov = false; set(false); });
     b.addEventListener('click', e => { e.stopPropagation(); if(hov) return; set(!hi.classList.contains('on')); });
     b.addEventListener('focus', () => { if(b.matches(':focus-visible')) set(true); }); b.addEventListener('blur', () => { if(!hov) set(false); });
@@ -907,14 +910,9 @@ if(PREVIEW){
   renderPins();
 }
 
-/* preview only, a trial (never on the live site): a narrow white strip between the reels and the wall. The wall's heading and
-   tiles move into a third dark band under it. It opens from a hairline as it comes up the screen (Tanner's pick of three,
-   Dec 18): the opening follows the scroll and is done by clipping one white bar, so nothing on the page shifts */
-if(PREVIEW && !/[?&]strip=off/.test(location.search)){ const b2 = $('#work2'), strip = document.createElement('div'), b3 = document.createElement('section');
-  strip.className = 'strip'; strip.id = 'strip'; strip.innerHTML = '<div class="sbar"><p class="sow">a narrow white strip</p></div>';
-  b3.className = 'reels b3'; b3.id = 'work3'; b3.setAttribute('aria-label', 'Graphics and motion'); b2.setAttribute('aria-label', 'Reels');
-  b2.classList.add('cut'); b3.append($('#gfx'), $('#wall')); b2.after(strip, b3);
-  const bar = $('.sbar', strip), sow = $('.sow', strip), sm = x => x * x * (3 - 2 * x);
+/* ---------- the narrow white strip between the reels and the wall opens from a hairline as it comes up the screen. The
+   opening follows the scroll and is done by clipping one white bar, so nothing on the page shifts ---------- */
+{ const strip = $('#strip'), bar = $('.sbar', strip), sow = $('.sow', strip), sm = x => x * x * (3 - 2 * x);
   /* 0 as its middle crosses the bottom of the screen, 1 once that middle is 45% of the screen up; slow at both ends */
   const upd = () => { const r = strip.getBoundingClientRect(), H = r.height, e = RM ? 1 : sm(clamp((innerHeight - r.top - H / 2) / (innerHeight * .45))), v = 2 + (H - 2) * e;
     bar.style.clipPath = v > H - .5 ? '' : `inset(${((H - v) / 2).toFixed(1)}px 0)`; sow.style.opacity = clamp((e - .55) / .45).toFixed(2); };
