@@ -677,10 +677,12 @@ const HOUR = (() => {
   /* the curve measured on Marvin's page: the sides draw in to 8.1% of the width (5.4% on a phone) over the whole climb of the
      bottom edge, slow at both ends; the corners reach 40px (24px) by two-fifths of it */
   const sm = x => x * x * (3 - 2 * x);
-  /* the climb starts where the bottom edge rests. On a screen taller than the section that is above the foot of the screen,
-     and measuring from the foot of the screen (as this did until Dec 18) drew the sides in before anyone had scrolled */
-  const upd = () => { const ph = innerWidth < 700, b = s.getBoundingClientRect().bottom, p = clamp(1 - b / Math.min(innerHeight - 20, b + scrollY)), x = innerWidth * (ph ? .054 : .081) * sm(p), r = (ph ? 24 : 40) * sm(Math.min(1, p / .4));
-    s.style.clipPath = p > 0 ? `inset(0 ${x.toFixed(1)}px round 0 0 ${r.toFixed(1)}px ${r.toFixed(1)}px)` : ''; };
+  /* the corners go by where the bottom edge is on the screen, so on a screen taller than the section they are round from the
+     start. The sides go by how far that edge has climbed from where it rests: measured from the foot of the screen (as they
+     were until Dec 18) they were already drawn in on a tall screen before anyone had scrolled, a dark strip down each edge */
+  const upd = () => { const ph = innerWidth < 700, b = s.getBoundingClientRect().bottom, p0 = clamp(1 - b / (innerHeight - 20)), p = clamp(1 - b / Math.min(innerHeight - 20, b + scrollY)),
+      x = innerWidth * (ph ? .054 : .081) * sm(p), r = (ph ? 24 : 40) * sm(Math.min(1, p0 / .4));
+    s.style.clipPath = p0 > 0 ? `inset(0 ${x.toFixed(1)}px round 0 0 ${r.toFixed(1)}px ${r.toFixed(1)}px)` : ''; };
   addEventListener('scroll', () => requestAnimationFrame(upd), {passive: true}); upd();
 }
 
