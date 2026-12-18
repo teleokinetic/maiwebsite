@@ -436,11 +436,11 @@ body.preview #pv{display:block}
       <span class="rcs" id="rcs" data-views="283832" data-likes="4011" data-comments="763" hidden><span class="sv"><span data-n="views">283K</span> views</span><span class="sd"> · Nov 16, 2026</span><span class="sl"><span data-n="likes">4K</span> likes</span><span class="sm"><span data-n="comments">763</span> comments</span><span class="chp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7.2 7.6 2.3c.9 0 1.6.7 1.6 1.6l-.3 2.3h3.2c.8 0 1.4.7 1.2 1.5l-.9 4.3c-.1.6-.6 1-1.2 1H5M5 7.2V13M5 7.2H2.6V13H5"/></svg><span data-n="likes">4K</span></span><span class="chp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7.6H7.4L4.6 13.4v-2.3H2.5z"/></svg><span data-n="comments">763</span></span></span></span>
     </span>
    </button>
-   <button type="button" class="rcd lt" id="rc2" data-open="part-2/" data-flood="#fff" data-name="Most Asked Questions, in progress" aria-haspopup="dialog" aria-label="Most Asked Questions. In progress: see how the pudding gets made. Open it.">
+   <button type="button" class="rcd lt" id="rc2" data-open="part-2/" data-flood="#121214" data-flood-from="#fbfbfc" data-name="Most Asked Questions Part 2" aria-haspopup="dialog" aria-label="Most Asked Questions Part 2. My next video! See how the pudding gets made. Open it.">
     <span class="rcc">
      <span class="rcm"><iframe src="part-2/card.html" title="An animation of a recording being cut down to a finished bar" tabindex="-1" loading="lazy" aria-hidden="true"></iframe></span>
      <span class="rcx ca ex" aria-hidden="true"><svg viewBox="0 0 18 18"><path class="e1" d="M10.5 3h4.5v4.5"/><path class="e2" d="M7.5 15H3v-4.5"/></svg></span>
-     <span class="rct"><b>Most Asked Questions</b><span class="rsub">In progress / see how the pudding gets made</span></span>
+     <span class="rct"><b>Most Asked Questions Part&nbsp;2</b><span class="rsub">My next video! See how the pudding gets made</span></span>
     </span>
    </button>
   </div>
@@ -559,13 +559,13 @@ if(PREVIEW) document.body.classList.add('preview');
 
   function show(card, fromPop){
     if(cur) return; cur = card; tell(false);
-    const face = $('.rcc', card), r = face.getBoundingClientRect(), bg = card.dataset.flood || getComputedStyle(face).backgroundColor, rad = getComputedStyle(face).borderRadius;
+    const face = $('.rcc', card), r = face.getBoundingClientRect(), bg = card.dataset.flood || getComputedStyle(face).backgroundColor, from = card.dataset.floodFrom || bg, rad = getComputedStyle(face).borderRadius;
     flood = document.createElement('div');
-    flood.style.cssText = `position:fixed;z-index:2147483000;background:${bg};left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${rad};transition:left ${D}ms ${ease},top ${D}ms ${ease},width ${D}ms ${ease},height ${D}ms ${ease},border-radius ${D}ms`;
+    flood.style.cssText = `position:fixed;z-index:2147483000;background:${from};left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${rad};transition:left ${D}ms ${ease},top ${D}ms ${ease},width ${D}ms ${ease},height ${D}ms ${ease},border-radius ${D}ms,background-color ${Math.round(D * .7)}ms ease-in`;
     frame = document.createElement('iframe'); frame.title = card.dataset.name || ''; frame.setAttribute('allow', 'autoplay; fullscreen');
     frame.style.cssText = `position:fixed;z-index:2147483001;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity 300ms;background:${bg}`;
     document.body.append(flood, frame); flood.getBoundingClientRect();
-    Object.assign(flood.style, {left: 0, top: 0, width: '100%', height: '100%', borderRadius: 0});
+    Object.assign(flood.style, {left: 0, top: 0, width: '100%', height: '100%', borderRadius: 0, backgroundColor: bg});   /* a light card with a dark page (data-flood-from) darkens as it grows */
     frame.addEventListener('load', () => { try{ frame.contentWindow.scrollTo(0, 0); }catch(e){} });   /* an opened card always starts at its top */
     frame.src = HERE + card.dataset.open + 'index.html';
     setTimeout(() => { if(frame){ frame.style.opacity = 1; frame.focus(); } }, D * .85);
@@ -581,7 +581,7 @@ if(PREVIEW) document.body.classList.add('preview');
     if(!cur) return; const card = cur, face = $('.rcc', card), r = face.getBoundingClientRect(), f = frame, fl = flood; cur = frame = flood = null;
     document.documentElement.style.overflow = '';
     f.style.opacity = 0;
-    setTimeout(() => { f.remove(); Object.assign(fl.style, {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: getComputedStyle(face).borderRadius, opacity: 0, transition: fl.style.transition + `,opacity ${D}ms`}); setTimeout(() => fl.remove(), D + 40); }, RM ? 0 : 220);
+    setTimeout(() => { f.remove(); Object.assign(fl.style, {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: getComputedStyle(face).borderRadius, opacity: 0, backgroundColor: card.dataset.floodFrom || fl.style.backgroundColor, transition: fl.style.transition + `,opacity ${D}ms`}); setTimeout(() => fl.remove(), D + 40); }, RM ? 0 : 220);
     if(pushed && !fromPop){ pushed = false; try{ history.back(); }catch(e){} }
     if(card.focus) card.focus({preventScroll: true}); tell(true);
   }
