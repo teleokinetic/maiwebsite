@@ -131,6 +131,15 @@ html.js body.in .ar.dr{animation-name:drop;animation-duration:.7s}
 .rcp{position:absolute;left:14px;top:14px;z-index:3;display:flex;align-items:center;gap:7px;font:600 11px/1 -apple-system,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.14);border-radius:999px;padding:5px 10px 5px 9px;white-space:nowrap}
 .rcp i{width:6px;height:6px;border-radius:50%;background:#fff;animation:recp 2.6s ease-in-out infinite}
 @keyframes recp{0%,100%{opacity:1}50%{opacity:.25}}
+/* a light card (the second one, Most Asked Questions in progress): a white fill, dark words, no dark fade. Its picture is a
+   clear frame (part-2/card.html) that takes whatever height the words leave, so the drawing sits centred above them */
+.rcd.lt{color:var(--ink)}
+.rcd.lt .rcc{display:flex;flex-direction:column;background:linear-gradient(#fff,#f7f7f8)}
+.rcd.lt .rcc::after{display:none}
+.rcd.lt .rcm{position:relative;inset:auto;flex:1 1 0;min-height:0}
+.rcd.lt .rct{position:static;padding:0 20px 20px;text-shadow:none}
+.rcd.lt .rcx{color:rgba(28,28,30,.7)}
+.rsub{display:block;margin-top:4px;font-size:13.5px;line-height:1.3;color:#6e6e73}
 /* the film's thumbnail in its card. f (the default, Tanner's pick Dec 18) is a with the film's numbers under its name.
    a: edge to edge from the top, its foot running into black where the name sits
    (a phone's taller card trims its sides a little). b and c: the whole thumbnail, floating; c lays it over a blurred copy of itself */
@@ -161,6 +170,8 @@ html.js body.in .ar.dr{animation-name:drop;animation-duration:.7s}
 .rcd[data-open]:active .th{scale:.99}
 .rec .recsw{margin:4px auto 0}
 @media (min-width:600px){
+  .rsub{font-size:15px}
+  .rcd.lt .rct{padding-bottom:28px}
   .recrow{--cw:min(var(--col),73vw);--edge:max(var(--pad),calc((100% - var(--band))/2));gap:16px;padding-top:26px;padding-bottom:16px}
   .rcd{aspect-ratio:3/2}
   .rcc{border-radius:20px;clip-path:inset(0 round 20px)}
@@ -174,6 +185,7 @@ html.js body.in .ar.dr{animation-name:drop;animation-duration:.7s}
 }
 @media (min-width:1000px){
   .rct{left:40px;right:40px;bottom:40px}
+  .rcd.lt .rct{padding:0 40px 30px}
   .rcx{right:18px;top:18px}
   .rcp{left:20px;top:20px}
   .rcd .th{top:calc(50% - 40px)}
@@ -277,19 +289,17 @@ body.sheet-open{overflow:hidden}
 .story{position:relative}
 .meb{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:4px;-webkit-tap-highlight-color:transparent}
 .meb:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:3px}
-.hi{display:block;position:absolute;right:calc(100% + 30px);top:-34px;width:164px;aspect-ratio:164/232;pointer-events:none;z-index:3}
-.hip{position:absolute;inset:0;border-radius:4px;background:#fff;padding:7px 7px 30px;box-shadow:0 34px 50px -20px rgba(0,0,0,.4),0 4px 12px rgba(0,0,0,.14);transform-origin:50% 50%;transform:rotate(0deg) scale(.95);opacity:0;transition:transform 1.2s linear(0.0000, 0.1402, 0.4477, 0.7771, 1.0345, 1.1817, 1.2240, 1.1917, 1.1225, 1.0489, 0.9915, 0.9590, 0.9498, 0.9573, 0.9728, 0.9893, 1.0021, 1.0093, 1.0112, 1.0095, 1.0060, 1.0023, 0.9995, 0.9979, 1),opacity .2s cubic-bezier(.215,.61,.355,1)}
-.hi.on .hip{transform:rotate(-4.9deg) scale(1);opacity:1}
+/* the photo flies out of the word "Tanner" to the right of the line, and back in. Where it rests, where it starts from
+   (--dx, how far left the word is) and the height it starts at (--oy) are measured by the script each time it shows */
+.hi{display:block;position:absolute;left:0;top:0;width:164px;aspect-ratio:164/232;pointer-events:none;z-index:3}
+.hip{position:absolute;inset:0;border-radius:4px;background:#fff;padding:7px 7px 30px;box-shadow:0 34px 50px -20px rgba(0,0,0,.4),0 4px 12px rgba(0,0,0,.14);transform-origin:0 var(--oy,50%);
+  transform:translateX(calc(-1*var(--dx,60px))) rotate(-16deg) scale(.05);opacity:0;filter:blur(4px);transition:transform .2s cubic-bezier(.5,0,.9,.4),opacity .16s ease-in,filter .16s}
+.hi.on .hip{transform:translateX(0) rotate(3.5deg) scale(1);opacity:1;filter:blur(0);transition:transform .46s cubic-bezier(.18,1.3,.32,1),opacity .12s ease-out,filter .22s ease-out}
 .hip .pfr{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:#222}
-.hip img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(.97);transition:transform 1s cubic-bezier(.215,.61,.355,1)}
-.hi.on .hip img{transform:scale(1)}
-.hip svg{position:absolute;left:7px;top:7px;width:calc(100% - 14px);height:calc(100% - 37px);overflow:visible}
-.hip path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;stroke-dashoffset:90;transition:stroke-dashoffset .4s ease-out}
-.hi.on path{stroke-dashoffset:0;transition-delay:.6s}
-@media (max-width:1040px){.hi{right:0;top:34px;width:140px}}
-@media (max-width:760px){.hi{right:6px;width:112px}}
+.hip img{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){.hi{width:112px}}
 @media (max-width:340px){.hi{width:92px}}
-@media (prefers-reduced-motion:reduce){.hip{transition:opacity .2s}.hip img,.hip path{transition:none}}
+@media (prefers-reduced-motion:reduce){.hip,.hi.on .hip{transform:rotate(3.5deg);filter:none;transition:opacity .2s}}
 .story.scrollink .em{color:inherit}
 .story.scrollink span{transition:color .25s,font-weight .25s}
 .contact{padding-top:84px;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
@@ -343,8 +353,8 @@ blockquote{margin-bottom:40px}
 /* on a phone "Copied" would wrap onto a line of its own and hold that line open; there it sits above the end of the address instead */
 @media (max-width:480px){.endp i{position:absolute;right:0;bottom:100%;margin:0 0 2px}}
 @media (min-width:761px){.contact blockquote{max-width:26em}}
-/* the alligator: a quiet text button under the contact lines, and the small canvas that travels with the animal */
-.gbtn{display:block;margin:10px 0 -10px;padding:10px 0;border:0;background:none;font:inherit;color:var(--grey);text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:4px;cursor:pointer}
+/* the alligator: a quiet text button under the contact lines, in the middle of the page, and the small canvas that travels with the animal */
+.gbtn{display:block;margin:10px auto -10px;padding:10px 0;border:0;background:none;font:inherit;color:var(--grey);text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:4px;cursor:pointer}
 .gbtn[hidden]{display:none}
 #gator{position:absolute;left:0;top:0;z-index:55;pointer-events:none;display:none;will-change:transform}
 #gator.on{display:block}
@@ -464,13 +474,14 @@ body.preview #pv{display:block}
       <span class="rcs" id="rcs" data-views="283832" data-likes="4011" data-comments="763" hidden><span class="sv"><span data-n="views">283K</span> views</span><span class="sd"> · Nov 16, 2026</span><span class="sl"><span data-n="likes">4K</span> likes</span><span class="sm"><span data-n="comments">763</span> comments</span><span class="chp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7.2 7.6 2.3c.9 0 1.6.7 1.6 1.6l-.3 2.3h3.2c.8 0 1.4.7 1.2 1.5l-.9 4.3c-.1.6-.6 1-1.2 1H5M5 7.2V13M5 7.2H2.6V13H5"/></svg><span data-n="likes">4K</span></span><span class="chp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7.6H7.4L4.6 13.4v-2.3H2.5z"/></svg><span data-n="comments">763</span></span></span></span>
     </span>
    </button>
-   <div class="rcd" id="rc2" role="group" aria-label="Most Asked Questions Part 2. In progress.">
+   <button type="button" class="rcd lt" id="rc2" data-open="part-2/" data-flood="#fff" data-name="Most Asked Questions, in progress" aria-haspopup="dialog" aria-label="Most Asked Questions. In progress: see how the pudding gets made. Open it.">
     <span class="rcc">
-     <span class="rcm"><iframe src="part-2/card.html" title="Most Asked Questions Part 2, in progress" tabindex="-1" loading="lazy" aria-hidden="true"></iframe></span>
-     <span class="rcp"><i aria-hidden="true"></i>In progress</span>
-     <span class="rct"><b>Most Asked Questions Part&nbsp;2</b></span>
+     <span class="rcm"><iframe src="part-2/card.html" title="An animation of a recording being cut down to a finished bar" tabindex="-1" loading="lazy" aria-hidden="true"></iframe></span>
+     <span class="rcx ca ex" aria-hidden="true"><svg viewBox="0 0 18 18"><path class="e1" d="M10.5 3h4.5v4.5"/><path class="e2" d="M7.5 15H3v-4.5"/></svg></span>
+     <span class="rct"><b>Most Asked Questions</b><span class="rsub">In progress / see how the pudding gets made</span></span>
     </span>
-   </div>
+   </button>
+  </div>
   </div>
  </div>
 </section>
@@ -480,7 +491,7 @@ body.preview #pv{display:block}
  <section class="about wrap" id="about" aria-label="About">
   <h2 style="margin-bottom:12px">About</h2>
   <div class="story" id="story">
-   <span class="hi" id="mepic" aria-hidden="true"><span class="hip"><span class="pfr"><img src="media/me.jpg" alt="" loading="lazy"></span><svg viewBox="0 0 100 133" preserveAspectRatio="none"><path d="M19.5 131.5A19 19 0 0 0 29.5 105M29.5 105l-.5 6.4M29.5 105l5.5 3.2"/></svg></span></span>
+   <span class="hi" id="mepic" aria-hidden="true"><span class="hip"><span class="pfr"><img src="media/me.jpg" alt="" loading="lazy"></span></span></span>
    <p>Hi, <button type="button" class="meb" id="meb" aria-expanded="false" aria-label="I’m Tanner. Show a photo of me">I’m Tanner</button>.</p>
    <p>I like history podcasts, movement, meditation, and (you guessed it) making videos.</p>
    <p>I wanted to make good videos largely because I wanted to be useful. I think AI safety may be one of the most important projects of our time, so I started to ask: How can I contribute?</p>
@@ -823,12 +834,23 @@ function inkScroll(){ const ws = $$('#story .w'); const line = innerHeight * .62
 addEventListener('scroll', () => { if(INK === 'scroll') requestAnimationFrame(inkScroll); }, {passive: true});
 setInk(INK);
 
-/* ---------- about: "I'm Tanner" brings out the photo; pressed again, a click anywhere else, or Escape tucks it back ---------- */
-{ const b = $('#meb'), hi = $('#mepic'), set = on => { hi.classList.toggle('on', on); b.setAttribute('aria-expanded', on); };
+/* ---------- about: resting the pointer on "I'm Tanner" sends the photo out of the word, to the right of the line; leaving
+   tucks it back. Without a mouse a tap does both (and a tap anywhere else, or Escape, tucks it back); the keyboard's focus
+   shows it too ---------- */
+{ const b = $('#meb'), hi = $('#mepic'); let hov = false;
+  /* where it rests: just right of the word, most of it above the line so it covers as few words as it can; and where it
+     flies from: the middle of the word "Tanner" */
+  const place = () => { const st = $('#story').getBoundingClientRect(), r = b.getBoundingClientRect(), w = hi.offsetWidth, h = hi.offsetHeight,
+      t = ($$('.w', b).find(x => /Tanner/.test(x.textContent)) || b).getBoundingClientRect(), left = Math.min(r.right - st.left + (innerWidth < 500 ? 22 : 36), st.width - w), top = r.top + r.height / 2 - st.top - h * .62;
+    hi.style.left = left + 'px'; hi.style.top = top + 'px'; hi.style.setProperty('--dx', (left - (t.left + t.width / 2 - st.left)) + 'px'); hi.style.setProperty('--oy', (r.top + r.height / 2 - st.top - top) + 'px'); };
+  const set = on => { if(on) place(); hi.classList.toggle('on', on); b.setAttribute('aria-expanded', on); };
   /* a trial, on the preview only for now: on the live site the words stay plain words and there is no photo */
   if(!PREVIEW){ b.replaceWith(...b.childNodes); hi.remove(); }
-  else { b.addEventListener('click', e => { e.stopPropagation(); set(!hi.classList.contains('on')); });
-    addEventListener('click', () => set(false)); addEventListener('keydown', e => { if(e.key === 'Escape') set(false); }); } }
+  else { b.addEventListener('pointerenter', e => { if(e.pointerType !== 'mouse') return; hov = true; set(true); });
+    b.addEventListener('pointerleave', e => { if(e.pointerType !== 'mouse') return; hov = false; set(false); });
+    b.addEventListener('click', e => { e.stopPropagation(); if(hov) return; set(!hi.classList.contains('on')); });
+    b.addEventListener('focus', () => { if(b.matches(':focus-visible')) set(true); }); b.addEventListener('blur', () => { if(!hov) set(false); });
+    addEventListener('click', () => set(false)); addEventListener('keydown', e => { if(e.key === 'Escape') set(false); }); addEventListener('resize', () => { if(hi.classList.contains('on')) place(); }); } }
 
 /* ---------- the ending: tapping the address copies it (or opens the mail app where copying is not allowed) ---------- */
 {

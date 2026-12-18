@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Most Asked Questions, in progress · Tanner Holman</title>
+<meta name="description" content="I'm editing this entire video. An animation of how the pudding gets made.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://tannerholman.space/portfolio/part-2/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tannerholman.space/portfolio/part-2/">
+<meta property="og:title" content="Most Asked Questions, in progress · Tanner Holman">
+<meta property="og:description" content="I'm editing this entire video. An animation of how the pudding gets made.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="part2.css">
+<style>
+/* What the second card of the Recent row opens into: two sentences, then the animation of how the cut gets made.
+   The animation is Part2.story from part2.js, with part2.css (the Part 2 card chat's package of Dec 18, 2026; not to be
+   edited by hand). It is started here, when this page loads, which is when the card opens: that is when its four clips load.
+   Opened from the portfolio page it sits in a frame and "Portfolio" closes it; on its own it is a page with a link back.
+   The card is white, so this page is too. */
+@font-face{font-family:Inter;src:url(../fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--bg:#fff;--ink:#1c1c1e;--grey:#8b8b8f;--pad:22px}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;font:400 17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Inter,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid #1f47e0;outline-offset:3px;border-radius:6px}
+.back{position:fixed;left:max(14px,env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));z-index:40;display:flex;align-items:center;gap:8px;height:38px;padding:0 16px 0 13px;border-radius:999px;
+  background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);text-decoration:none;
+  box-shadow:0 10px 28px rgba(35,61,56,.14),inset 0 0 0 1px rgba(0,0,0,.08);font-size:14px;font-weight:500;transition:transform .3s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
+.back:active{transform:scale(.95)}
+.back.away{transform:translateY(-70px);opacity:0;pointer-events:none}
+/* on a screen taller than the page (a phone, a big monitor) the whole of it sits in the middle */
+.pg{max-width:calc(900px + 2*var(--pad));min-height:100svh;margin:0 auto;padding:max(76px,calc(env(safe-area-inset-top) + 64px)) var(--pad) max(88px,calc(env(safe-area-inset-bottom) + 72px));display:flex;flex-direction:column;justify-content:center}
+/* the two sentences: the size and weight they had on the Part 2 card's review page */
+h1{margin:0 0 22px;font-weight:500;font-size:clamp(18px,2.7vw,24px);line-height:1.3;letter-spacing:-.015em;text-wrap:balance}
+.foot{margin:72px 0 0;text-align:center}
+.foot a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;color:var(--grey);text-decoration:none;font-size:15px;border-radius:999px;transition:color .16s}
+.foot a:active{transform:scale(.97)}
+@media (hover:hover){.foot a:hover{color:var(--ink)}}
+@media (max-width:760px){:root{--pad:18px}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<a class="back" id="back" href="../"><span aria-hidden="true">←</span>Portfolio</a>
+
+<main class="pg">
+ <h1>I’m responsible for editing this entire video. I thought it would be fun to build an animation that shows how the pudding gets made.</h1>
+ <div id="story"></div>
+ <p class="foot"><a href="../" id="back2"><span aria-hidden="true">←</span>Portfolio</a></p>
+</main>
+
+<script src="part2.js"></script>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+
+/* it always opens at the top (a browser may bring back the old place) */
+{ const top = () => scrollTo(0, 0); if(window.parent === window){ try{ history.scrollRestoration = 'manual'; }catch(e){} }
+  top(); addEventListener('pageshow', top); addEventListener('load', () => { top(); requestAnimationFrame(top); setTimeout(top, 120); }); }
+
+/* the animation: started now, as the card opens; stopped (and its clips paused) as the page goes away */
+{ const stop = Part2.story($('#story'), {base: 'media/'}); addEventListener('pagehide', () => { try{ stop(); }catch(e){} }); }
+
+/* the way back: inside the portfolio it closes the page (the button, or Escape); on its own it is a link to the portfolio.
+   The button leaves as you scroll down and comes back the moment you scroll up; the same link waits at the foot of the page. */
+{ const b = $('#back'), framed = window.parent !== window; let ly = 0;
+  const close = () => parent.postMessage({story: 'close'}, '*');
+  addEventListener('scroll', () => { const y = scrollY; b.classList.toggle('away', y > 140 && y > ly); ly = y; }, {passive: true});
+  if(framed){ [b, $('#back2')].forEach(a => a.addEventListener('click', e => { e.preventDefault(); close(); })); addEventListener('keydown', e => { if(e.key === 'Escape') close(); }); } }
+</script>
+</body>
+</html>
