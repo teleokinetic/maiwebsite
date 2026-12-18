@@ -1,9 +1,9 @@
 /* The way down, on the pages the Recent cards open into (a trial, on the preview only for now).
-   Their first screen is kept clean: the animation starts below it. So a small chevron sits at the bottom centre of that
-   screen, and the site's alligator ambles in from the left, stops at the chevron, looks down at it, then turns and slips
-   under the bottom edge of the screen. The chevron stays, and scrolls to the animation when pressed.
+   Their first screen is kept clean: the animation starts below it. So the site's alligator comes up from under the bottom
+   edge, a little left of the middle, ambles to the bottom centre, steps round to look down, then slips back under the edge
+   there. Once it has gone a small chevron comes up where it went, and stays: pressed, it scrolls to the animation.
    Only where the first screen really does hide the animation (not on a phone, where it already shows). Once per opening.
-   With Reduce Motion there is the chevron and no alligator.
+   With Reduce Motion (or if the first screen has already been scrolled away) there is the chevron and no alligator.
    The drawing and the legs below are the alligator's own, copied unchanged from index.html (the part between the DRAW
    markers, the gaits, and the track, body and feet): change them there and copy them across. Only what it decides to do
    is written here. */
@@ -13,11 +13,11 @@
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), R = (a, b) => a + Math.random() * (b - a), wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), PI2 = Math.PI * 2;
   const css = document.createElement('style'); css.textContent = `
-.gq{position:absolute;left:50%;top:calc(100svh - 62px);z-index:31;width:44px;height:44px;margin-left:-22px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:#8e8e93;cursor:pointer;opacity:0;transition:opacity .8s,color .16s,transform .3s;-webkit-tap-highlight-color:transparent}
-.gq.on{opacity:1}
+.gq{position:absolute;left:50%;top:calc(100svh - 62px);z-index:31;width:44px;height:44px;margin-left:-22px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:#8e8e93;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(-6px);transition:opacity .9s,color .16s,transform .9s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent}
+.gq.on{opacity:1;pointer-events:auto;transform:none}
 .gq[hidden]{display:none}
 .gq svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media (hover:hover){.gq:hover{color:#fff;transform:translateY(2px)}}
+@media (hover:hover){.gq.on:hover{color:#fff;transform:translateY(2px);transition-duration:.3s,.16s,.3s}}
 .gq:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .gcue{position:absolute;left:0;top:0;width:100%;height:100svh;overflow:hidden;pointer-events:none;z-index:30}
 .gcue canvas{position:absolute;left:0;top:0;display:none;will-change:transform;filter:drop-shadow(0 0 .7px #ece7cc) drop-shadow(0 0 .7px #ece7cc)}
@@ -28,9 +28,9 @@
   chev.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 7.5 10 13l5.5-5.5"/></svg>'; document.body.appendChild(chev);
   const fits = () => { const H = innerHeight, low = Math.max(...[...topEl.children].map(e => e.getBoundingClientRect().bottom + scrollY)); return arriveEl.getBoundingClientRect().top + scrollY >= H - 8 && low < H - 96; };
   const place = () => { chev.hidden = !fits(); }; place(); addEventListener('resize', place);
-  requestAnimationFrame(() => chev.classList.add('on'));
+  const showChev = () => chev.classList.add('on');   /* it comes on once the alligator has gone */
   chev.addEventListener('click', () => { const y = arriveEl.getBoundingClientRect().top + scrollY - 28; scrollTo({top: y, behavior: RM ? 'auto' : 'smooth'}); });
-  if(RM || chev.hidden) return;
+  if(RM || chev.hidden){ setTimeout(showChev, 700); return; }
 
   const wrapEl = document.createElement('div'); wrapEl.className = 'gcue'; wrapEl.setAttribute('aria-hidden', 'true');
   const cv = document.createElement('canvas'); wrapEl.appendChild(cv); document.body.appendChild(wrapEl); const g = cv.getContext('2d');
@@ -292,18 +292,19 @@ function drawGator(g, pose) {
   const size = () => { DPR = Math.min(devicePixelRatio || 1, 3); cv.width = cv.height = BOX * DPR; cv.style.width = cv.style.height = BOX + 'px'; g.setTransform(DPR, 0, 0, DPR, 0, 0); };
 
   /* ---- what it does: walk to a point, or stand and look at one; each ends by calling what comes next ---- */
-  const go = (x, y, v, next) => { plan = {x, y, v}; then = next || null; st = 'go'; };
+  /* pass: a point to go by without stopping (how near counts as there) */
+  const go = (x, y, v, next, pass) => { plan = {x, y, v, pass}; then = next || null; st = 'go'; };
   /* turning to look: it steps round, creeping, until it faces the point, then holds there for a while */
   let hold = 0; const lookAt = (x, y, secs, next) => { pt.x = x; pt.y = y; hold = secs; until = last + 4; then = next || null; st = 'turn'; };
   const turnTo = (off, dt) => { const w = spd / (20 + .25 * spd), a = clamp(off, -w * dt, w * dt); th += a; yaw = a / dt; };   // it turns by stepping: the faster it goes, the wider the curve
   function steer(dt, now){ const h = sp[0];
     if(st === 'go'){ const dx = plan.x - hd.x, dy = plan.y - hd.y, d = Math.hypot(dx, dy), off = wrap(Math.atan2(dy, dx) - th);
       look += (0 - look) * Math.min(1, dt * 3);
-      if(d < 3 || (Math.abs(off) > 2 && d < 25)){ plan = null; vDes = 0; st = 'rest'; until = now; const n = then; then = null; if(n) n(now); return; }
-      turnTo(off, dt); vDes = Math.min(plan.v, Math.sqrt(2 * DEC * d) + 3) * clamp(1.4 - .6 * Math.abs(off), .3, 1); return; }
+      if(d < (plan.pass || 3) || (Math.abs(off) > 2 && d < 25)){ const by = plan.pass; plan = null; if(!by) vDes = 0; st = 'rest'; until = now; const n = then; then = null; if(n) n(now); return; }
+      turnTo(off, dt); vDes = (plan.pass ? plan.v : Math.min(plan.v, Math.sqrt(2 * DEC * d) + 3)) * clamp(1.4 - .6 * Math.abs(off), .3, 1); return; }
     vDes = 0;
     const off = wrap(Math.atan2(pt.y - h.y, pt.x - h.x) - th);
-    if(st === 'turn'){ vDes = 16; turnTo(off, dt); look += (clamp(off, -.5, .5) - look) * Math.min(1, dt * 3); if(Math.abs(off) < .2 || now > until){ st = 'watch'; until = now + hold; } return; }
+    if(st === 'turn'){ vDes = 22; turnTo(off, dt); look += (clamp(off, -.5, .5) - look) * Math.min(1, dt * 3); if(Math.abs(off) < .2 || now > until){ st = 'watch'; until = now + hold; } return; }
     look += (clamp(st === 'watch' ? off : 0, -.5, .5) - look) * Math.min(1, dt * 3);   // swing the head toward it
     if(now >= until && vBase < .5){ const n = then; then = null; if(n) n(now); } }
 
@@ -376,26 +377,28 @@ function drawGator(g, pose) {
         const lx = f.x - f.hx, ly = f.y - f.hy, ll = Math.hypot(lx, ly); if(ll > REACH * .99){ f.x = f.hx + lx / ll * REACH * .99; f.y = f.hy + ly / ll * REACH * .99; }
         if(f.u >= 1){ f.sw = false; f.lift = 0; } } }); }
 
-  let H = 0;
+  let H = 0, out = false;   /* out: on its way back under the edge */
   function paint(){ const c = sp[8], ox = Math.round((c.x - BOX / 2) * DPR) / DPR, oy = Math.round((c.y - BOX / 2) * DPR) / DPR;
     cv.style.transform = `translate3d(${ox}px, ${oy}px, 0)`; g.clearRect(0, 0, BOX, BOX); g.save(); g.translate(-ox, -oy);
     drawGator(g, {sp, feet, t: last, spd, lift, gait: vBase < .5 && !feet.some(f => f.sw) ? 'rest' : gait}); g.restore(); }
-  function stop(){ st = 'off'; cancelAnimationFrame(raf); cv.classList.remove('on'); }
+  function stop(){ st = 'off'; cancelAnimationFrame(raf); cv.classList.remove('on'); showChev(); }
   function frame(t){ const now = t / 1000, dt = Math.min(.05, now - last || .016); last = now; move(dt, now); if(st === 'off') return;
     /* under the edge, tail and all, or the first screen has been scrolled away: done */
-    if(sp.every(q => q.y > H + 24) || scrollY > H){ stop(); return; }
+    if((out && sp.every(q => q.y > H + 24)) || scrollY > H){ stop(); return; }
     paint(); raf = requestAnimationFrame(frame); }
-  function start(){ if(chev.hidden || scrollY > 40 || document.hidden) return; size(); H = innerHeight;
-    const cx = document.documentElement.clientWidth / 2, yc = H - 40, y = yc - 66;   /* the chevron's middle, and the line it walks in on, above it */
-    th = 0; vBase = vDes = spd = lift = act = look = clk = 0;
-    hd = {x: -30, y}; sHead = 120; track = [{x: -150, y, s: 0}, {x: -31, y, s: 119}];
-    sp = [...Array(N)].map((_, i) => ({x: -30 - i * GAP, y})); Object.assign(gp, GAITS.walk); gait = 'walk'; body();
-    feet = [[GATOR_SHAPE.HIPS[0], 1], [GATOR_SHAPE.HIPS[1], -1], [GATOR_SHAPE.HIPS[0], -1], [GATOR_SHAPE.HIPS[1], 1]].map(([i, s]) => ({i, s, x: sp[i].x, y: y + s * 11, hx: 0, hy: 0, lift: 0, sw: false, u: 1, dur: .2, x0: 0, y0: 0}));
-    last = performance.now() / 1000; cv.classList.add('on');
-    /* it ambles in (a little quicker on a wide screen, so the walk never drags), stops up and to the left of the chevron, steps
-       round to look down at it, holds that a moment, then walks down over it and under the edge */
-    go(cx - 36, y, clamp(cx / 6, 46, 92), () => lookAt(cx - 2, yc - 2, 1.0, () => go(cx + 2, H + 190, 46)));
+  function start(){ if(chev.hidden || scrollY > 40 || document.hidden){ showChev(); return; } size(); H = innerHeight;
+    const cx = document.documentElement.clientWidth / 2, yc = H - 40;   /* where the chevron will be */
+    /* it starts under the edge, about 250px left of the middle, already pointed up and to the right */
+    const x0 = cx - Math.min(250, cx - 40), y0 = H + 44, x1 = cx - 118, y1 = yc - 58, th0 = Math.atan2(y1 - y0, x1 - x0), ux = Math.cos(th0), uy = Math.sin(th0);
+    th = th0; vBase = vDes = spd = lift = act = look = clk = 0;
+    hd = {x: x0, y: y0}; sHead = 120; track = [{x: x0 - ux * 120, y: y0 - uy * 120, s: 0}, {x: x0 - ux, y: y0 - uy, s: 119}];
+    sp = [...Array(N)].map((_, i) => ({x: x0 - ux * i * GAP, y: y0 - uy * i * GAP})); Object.assign(gp, GAITS.walk); gait = 'walk'; body();
+    feet = [[GATOR_SHAPE.HIPS[0], 1], [GATOR_SHAPE.HIPS[1], -1], [GATOR_SHAPE.HIPS[0], -1], [GATOR_SHAPE.HIPS[1], 1]].map(([i, s]) => ({i, s, x: sp[i].x - uy * s * 11, y: sp[i].y + ux * s * 11, hx: 0, hy: 0, lift: 0, sw: false, u: 1, dur: .2, x0: 0, y0: 0}));
+    last = performance.now() / 1000; cv.classList.add('on'); out = false;
+    /* up onto the screen, round to the right without stopping, on to just up and left of where the chevron will be; it steps
+       round to look down there, holds that a moment, then walks down and under the edge */
+    go(x1, y1, 78, () => go(cx - 36, yc - 66, 70, () => lookAt(cx - 2, yc - 2, .8, () => { out = true; go(cx + 2, H + 190, 62); })), 30);
     raf = requestAnimationFrame(frame); }
   window.GCUE = {get st(){ return st; }, get head(){ return sp[0]; }, get th(){ return th; }, get look(){ return look; }, start, stop};
-  setTimeout(start, 1100);
+  setTimeout(start, 800);
 })();
