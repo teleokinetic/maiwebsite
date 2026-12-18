@@ -49,10 +49,6 @@ h1{font-weight:500}
 @media (hover:hover){.watch:hover .thumb img{transform:scale(1.015)}.watch:hover .wt > span:first-child{text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:4px}}
 .mine h2{font-weight:400;color:var(--grey)}
 .did1{margin:10px 0 0;line-height:1.5;max-width:24em;text-wrap:pretty}
-.late{opacity:0}
-.psw{position:fixed;left:14px;bottom:14px;z-index:41;margin:0;font-size:12px;color:var(--grey);display:none;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;background:rgba(30,30,33,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.psw button{font:inherit;color:#fff;background:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 12px;cursor:pointer}
-.psw button.on{background:#fff;color:#111;border-color:#fff;font-weight:600}
 /* The animation sits below the first screen. Two things lead the eye down to it (after molly.studio, studied Dec 18, in this
    page's own terms): light spills up from it in the colours of the frame it takes apart, shifting slowly the way a screen lights
    a dark room; and it arrives small and grows to full size as it is scrolled into view. */
@@ -122,28 +118,18 @@ h1{font-weight:500}
 }
 @media (max-width:760px){:root{--pad:18px}}
 @media (min-width:760px){
-  .pg[data-lay=side] .top{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:56px;align-items:start}
-  .pg[data-lay=side] .mine{margin-top:47px}
-}
-@media (min-width:760px){
-  .psw{display:flex}
-  /* centred: the line and the video hold the first screen on their own; "My role" is under them, out of sight until you scroll;
-     the light from the animation reaches further up, to the foot of that first screen */
-  .pg[data-lay=mid]{padding-top:0}
-  .pg[data-lay=mid] .hero{min-height:100svh;display:grid;align-content:center;justify-items:center;gap:22px;padding:72px 0 56px}
-  .pg[data-lay=mid] .hero h1{text-align:center}
-  .pg[data-lay=mid] .top{display:contents}
-  .pg[data-lay=mid] .watch{width:min(100%,880px,calc((100svh - 290px)*16/9))}
-  .pg[data-lay=mid] .mine{grid-column:auto;margin:8px auto 0;text-align:center}
-  .pg[data-lay=mid] .did1{margin-left:auto;margin-right:auto;max-width:30em}
-  .pg[data-lay=mid] .arrive{margin-top:96px}
-  .pg[data-lay=mid] .spill{top:-390px;height:680px}
+  /* the video and "My role" side by side, centred in the first screen; the animation starts below it,
+     and its light reaches up to the foot of that screen */
+  .pg{padding-top:0}
+  .top{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:56px;align-items:start;align-content:center;min-height:100svh;padding:84px 0 72px}
+  .mine{margin-top:47px}
+  .arrive{margin-top:40px}
+  .spill{top:-330px;height:620px}
 }
 @media (min-width:1000px){
   .pg{max-width:calc(1000px + 2*var(--pad))}
   body{font-size:18px}
-  .pg[data-lay=side] .top{gap:72px}
-  .arrive{margin-top:72px}
+  .top{gap:72px}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}.in{opacity:1;transform:none;filter:none;animation:none}.rcl.in{animation:none}.spill i{animation:none}}
 </style>
@@ -151,7 +137,7 @@ h1{font-weight:500}
 <body>
 <a class="back" id="back" href="../"><span aria-hidden="true">←</span>Portfolio</a>
 
-<main class="pg" id="pg" data-lay="mid">
+<main class="pg">
  <div class="top">
   <div class="hero">
    <h1 class="in">I helped make this video!</h1>
@@ -161,8 +147,8 @@ h1{font-weight:500}
    </a>
   </div>
   <section class="mine" id="mine" aria-label="My role">
-   <h2 class="late">My role</h2>
-   <p class="did1 late" style="--d:.06s">Editing and pacing on three sections, supporting research, all graphics, all motion, project manager for the graphics phase, title and thumbnail.</p>
+   <h2 class="in" style="--d:.1s">My role</h2>
+   <p class="did1 in" style="--d:.13s">Editing and pacing on three sections, supporting research, all graphics, all motion, project manager for the graphics phase, title and thumbnail.</p>
   </section>
  </div>
 
@@ -207,20 +193,6 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const step = () => { s += (to - s) * .16; if(Math.abs(to - s) < .0005) s = to; role.style.transform = s === 1 ? '' : `scale(${s.toFixed(4)})`;
     if(s !== to) requestAnimationFrame(step); else on = false; };
   addEventListener('scroll', aim, {passive: true}); addEventListener('resize', aim); role.style.transform = RM ? '' : `scale(${s})`; aim(); }
-
-/* what is below the first screen arrives when it is scrolled to, not while it is out of sight */
-{ const late = $$('.late'); if(RM || !('IntersectionObserver' in window)) late.forEach(e => e.classList.add('in'));
-  else { const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .4}); late.forEach(e => io.observe(e)); } }
-
-/* preview only: two desktop layouts to compare (never on the live site) */
-if(location.hostname !== 'tannerholman.space'){ const pg = $('#pg'), opts = [['mid', 'Centred, role underneath'], ['side', 'Side by side']];
-  let v = (location.search.match(/[?&]lay=(mid|side)/) || [])[1]; try{ v = v || localStorage.getItem('unplugLay'); }catch(e){}
-  if(opts.some(o => o[0] === v)) pg.dataset.lay = v;
-  const sw = document.createElement('p'); sw.className = 'psw';
-  sw.innerHTML = 'Preview only · desktop layout ' + opts.map(o => `<button type="button" data-v="${o[0]}">${o[1]}</button>`).join('');
-  const mark = () => $$('button', sw).forEach(b => { const y = pg.dataset.lay === b.dataset.v; b.classList.toggle('on', y); b.setAttribute('aria-pressed', y); });
-  sw.onclick = e => { const b = e.target.closest('button'); if(!b) return; pg.dataset.lay = b.dataset.v; try{ localStorage.setItem('unplugLay', b.dataset.v); }catch(e){} mark(); dispatchEvent(new Event('resize')); scrollTo(0, 0); };
-  mark(); document.body.appendChild(sw); }
 
 /* ---------- my role: the frame comes apart into its layers ---------- */
 {
