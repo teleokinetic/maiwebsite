@@ -293,52 +293,6 @@ blockquote cite{display:block;margin-top:4px;font-style:normal;color:var(--grey)
   :root{--band:clamp(820px,66.7vw,1200px)}
 }
 
-/* index (after human-md's index): one small pill; it opens the page as a spread of tilted cards, tap one to go there */
-.ixb{display:flex;position:fixed;right:max(14px,env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));z-index:72;align-items:center;gap:9px;height:38px;padding:0 14px 0 16px;border:0;border-radius:999px;
-  background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
-  box-shadow:0 10px 28px rgba(35,61,56,.14),0 2px 7px rgba(35,61,56,.09),inset 0 0 0 1px rgba(0,0,0,.05);font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;
-  transition:transform .3s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
-.ixb:active{transform:scale(.95)}
-.ixb i{position:relative;width:14px;height:10px}
-.ixb i::before,.ixb i::after{content:"";position:absolute;left:0;right:0;height:1.5px;border-radius:1px;background:currentColor;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),top .35s}
-.ixb i::before{top:1px}.ixb i::after{top:7px}
-.ixb[aria-expanded=true] i::before{top:4px;transform:rotate(45deg)}
-.ixb[aria-expanded=true] i::after{top:4px;transform:rotate(-45deg)}
-body.sheet-open .ixb{opacity:0;pointer-events:none}
-.ixb.away{transform:translateY(-70px);opacity:0;pointer-events:none}
-html.js body:not(.in) .ixb{opacity:0}
-.ix{position:fixed;inset:0;z-index:71;visibility:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:rgba(245,245,246,0);transition:background .3s,visibility 0s .45s}
-.ix.open{visibility:visible;background:rgba(245,245,246,.94);-webkit-backdrop-filter:blur(26px) saturate(1.2);backdrop-filter:blur(26px) saturate(1.2);transition:background .35s}
-.ixg{box-sizing:border-box;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;align-content:center;min-height:100%;max-width:1080px;margin:0 auto;
-  padding:calc(78px + env(safe-area-inset-top)) 20px calc(36px + env(safe-area-inset-bottom))}
-.ixc{display:block;border:0;margin:0;padding:8px 8px 13px;border-radius:14px;background:#fff;text-align:left;cursor:pointer;color:inherit;font:inherit;
-  box-shadow:0 16px 38px rgba(35,61,56,.13),0 3px 10px rgba(35,61,56,.08);
-  opacity:0;transform:translateY(46px) rotate(calc(var(--r)*2.4)) scale(.9);transition:transform .32s cubic-bezier(.4,0,.2,1),opacity .22s}
-.ix.open .ixc{opacity:1;transform:rotate(var(--r));transition:transform .75s cubic-bezier(.2,.9,.25,1.12) var(--dl),opacity .35s var(--dl)}
-.ix.open .ixc:active{transform:rotate(0deg) scale(.97);transition:transform .15s}
-@media (hover:hover){.ix.open .ixc:hover{transform:rotate(0deg) translateY(-5px) scale(1.025);transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}}
-.ixc .im{display:grid;position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#eeeef0 center/cover no-repeat}
-.ixc .im.sp{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;background:var(--dark);padding:3px}
-.ixc .im.sp.q{grid-auto-flow:row;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.ixc .im.sp span{border-radius:5px;background:center/cover no-repeat;min-height:0}
-.ixc .im.tx{place-items:center;background:var(--wash);font:500 13px "Geist Mono",ui-monospace,monospace;color:var(--ink)}
-.ixc .im .mc{padding:9px 14px;border-radius:16px;background:#fff;box-shadow:0 10px 26px rgba(35,61,56,.14),0 3px 9px rgba(35,61,56,.09);font:500 13px -apple-system,BlinkMacSystemFont,system-ui,Inter,sans-serif}
-.ixc .n{display:flex;justify-content:space-between;gap:8px;margin:10px 4px 2px;font:500 11px "Geist Mono",ui-monospace,monospace;color:var(--soft)}
-.ixc .n em{font-style:normal;color:var(--ink);opacity:0}
-.ixc.here .n em{opacity:1}
-.ixc b{display:block;margin:0 4px;font-weight:500;font-size:15px;line-height:1.25}
-body.ix-open{overflow:hidden}
-@media (min-width:760px){
-  .ixg{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 26px;padding:96px 40px 60px}
-  .ixc{padding:10px 10px 16px;border-radius:16px}
-  .ixc .im{border-radius:9px}
-  .ixc b{font-size:16px}
-}
-/* nine cards: three rows of three on mid widths, five and four on wide ones, so the last row is never one card alone */
-@media (min-width:760px) and (max-width:999px){.ixg{grid-template-columns:repeat(3,minmax(0,1fr));max-width:820px}}
-@media (min-width:1000px){.ixg{grid-template-columns:repeat(5,minmax(0,1fr));max-width:1240px;gap:34px 24px}}
-@media (max-height:520px) and (min-width:760px){.ixg{grid-template-columns:repeat(9,minmax(0,1fr));gap:14px;max-width:none}}
-
 /* the ending: the page closes with the same floating card it opens with; the address is on it, tap copies it */
 .contact{padding-top:96px}
 blockquote{margin-bottom:40px}
@@ -355,6 +309,7 @@ blockquote{margin-bottom:40px}
 .gbtn[hidden]{display:none}
 #gator{position:absolute;left:0;top:0;z-index:55;pointer-events:none;display:none;will-change:transform}
 #gator.on{display:block}
+#gator.bye{opacity:0;transition:opacity .25s}
 /* over the dark band: a thin pale edge, so it reads by brightness and not by colour */
 #gator.dk{filter:drop-shadow(0 0 .7px #ece7cc) drop-shadow(0 0 .7px #ece7cc)}
 
@@ -431,8 +386,7 @@ body.cmode .hov{outline:2px dashed #2b7a3d;outline-offset:2px}
 .pinlist{margin:0;padding:0;list-style:none}
 .pinlist li{border-top:1px solid var(--line);padding:9px 0;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;cursor:pointer;font-size:14px}
 .pinlist .n{width:22px;height:22px;border-radius:50% 50% 50% 4px;background:#2b7a3d;color:#fff;font:600 11px/22px -apple-system,system-ui,sans-serif;text-align:center}
-.pinlist small{display:block;color:var(--grey)}body.ix-open .pin{z-index:73}body.ix-open .pvbar,body.ix-open .cbanner{z-index:74}body.ix-open .cpop{z-index:76}
-body.cmode .ixb{top:calc(84px + env(safe-area-inset-top))}
+.pinlist small{display:block;color:var(--grey)}
 
 /* preview only: placeholders and the notes drawer (hidden on tannerholman.space) */
 .tbd{background:none}
@@ -538,8 +492,7 @@ body.preview #pv{display:block}
  </section>
 </div>
 
-<button class="ixb" id="ixb" aria-expanded="false" aria-controls="ix"><span id="ixl">Index</span><i aria-hidden="true"></i></button>
-<div class="ix" id="ix" role="dialog" aria-modal="true" aria-label="Index"><div class="ixg" id="ixg"></div></div>
+
 
 <div id="pv">
  <div class="pvbar"><button class="cmb" id="cmb" aria-pressed="false">Comment</button><button class="pvb" id="pvb" aria-expanded="false">Preview notes</button></div>
@@ -856,41 +809,6 @@ function inkScroll(){ const ws = $$('#story .w'); const line = innerHeight * .62
 addEventListener('scroll', () => { if(INK === 'scroll') requestAnimationFrame(inkScroll); }, {passive: true});
 setInk(INK);
 
-/* ---------- index: the page as a spread of tilted cards; tap one to go there ---------- */
-{
-  const b = $('#ixb'), ix = $('#ix'), g = $('#ixg'), lab = $('#ixl');
-  const im = u => `<span class="im" style="background-image:url(media/${u})"></span>`;
-  const sp = (us, q) => `<span class="im sp${q ? ' q' : ''}">${us.map(u => `<span style="background-image:url(media/${u})"></span>`).join('')}</span>`;
-  const C = [
-    ['The film', '#player', im('film-poster.jpg')],
-    ['An hour into 16 minutes', '#nums', im('ix-hour.jpg')],
-    ['Recent', '#recent', im('recent/unplug-thumb-960.jpg')],
-    ['Take Sifter', '#sift', im('ix-sift.jpg')],
-    ['Reels', '#reelsh', sp(['q1-poster.jpg', 'q4-poster.jpg', 'q9-poster.jpg'])],
-    ['Anatomy of a Reel', '#ana', `<span class="im" style="background:#cf6a32 url(write-up/media/nate_a.webp) 130% 100%/72% no-repeat"></span>`],
-    ['About', '#about', `<span class="im tx"><span>About</span></span>`],
-    ['Graphics and motion', '#gfx', sp(['gfx/g79.jpg', 'gfx/g06.jpg', 'gfx/g30.jpg', 'gfx/g78.jpg'], 1)],
-    ['Contact', '#contact', `<span class="im tx"><span class="mc">Email ↗</span></span>`]
-  ];
-  const tilt = [-2.2, 1.6, 1.1, -1.5, -1.2, 2.1, 1.7, -1.9, 1.3];
-  g.innerHTML = C.map(([t, , pic], i) => `<button class="ixc" data-i="${i}" style="--r:${tilt[i]}deg;--dl:${(.05 + i * .045).toFixed(3)}s">${pic}<span class="n"><span>${String(i + 1).padStart(2, '0')}</span><em>You are here</em></span><b>${t}</b></button>`).join('');
-  const cards = $$('.ixc', g), tg = C.map(c => $(c[1]));
-  const here = () => { let k = 0; tg.forEach((el, i) => { if(el && el.getBoundingClientRect().top < innerHeight * .5) k = i; }); return k; };
-  const open = () => { const k = here(); cards.forEach((c, i) => c.classList.toggle('here', i === k)); ix.classList.add('open'); ix.scrollTop = 0; document.body.classList.add('ix-open'); b.setAttribute('aria-expanded', true); lab.textContent = 'Close'; $$('video').forEach(v => v.pause()); };
-  const close = to => { ix.classList.remove('open'); document.body.classList.remove('ix-open'); b.setAttribute('aria-expanded', false); lab.textContent = 'Index'; dispatchEvent(new Event('scroll'));
-    if(to){ to.scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'}); } else b.focus({preventScroll: true}); };
-  b.onclick = () => ix.classList.contains('open') ? close() : open();
-  cards.forEach((c, i) => c.onclick = () => close(tg[i]));
-  /* the hour lives behind the views button: arriving from the index opens it */
-  cards[C.findIndex(c => c[1] === '#nums')].addEventListener('click', () => setTimeout(() => { if(!$('#nums').classList.contains('fan')) $('#numsb').click(); }, RM ? 0 : 700));
-  ix.addEventListener('click', e => { if(e.target === ix || e.target === g) close(); });
-  addEventListener('keydown', e => { if(e.key === 'Escape' && ix.classList.contains('open')) close(); });
-  /* on a phone the pill steps aside while you read down the page, and returns the moment you scroll back up */
-  const small = matchMedia('(max-width:760px)'); let ly = scrollY;
-  addEventListener('scroll', () => { const y = scrollY, d = y - ly; if(Math.abs(d) < 6) return; ly = y;
-    b.classList.toggle('away', small.matches && d > 0 && y > 240 && !ix.classList.contains('open')); }, {passive: true});
-}
-
 /* ---------- the ending: tapping the address copies it (or opens the mail app where copying is not allowed) ---------- */
 {
   const st = $('#mails'), ADDR = 'tannerholman97@gmail.com'; let tm;
@@ -915,7 +833,6 @@ if(PREVIEW){
     {id: 'reels', t: 'Tapping a reel', pick: 'Plays the full reel here, with sound. Add links to Nate’s posts once you have them.'},
     {id: 'taste', t: 'Last About paragraph', pick: 'Your words from your grant notes, whole (Dec 2).'},
     {id: 'quote', t: 'Elwyn’s quote', pick: 'Hidden until you send it (Dec 2). The block is still in the page, above “Write to me”.'},
-    {id: 'index', t: 'Index cards: titles, order, pictures', pick: 'Yours to edit. Open the index, tap Comment, then tap a title to change its words in place. For order or a different picture, pin a note on the card.'},
     {id: 'ending', t: 'Ending wording', pick: '“Write to me at” with your email. Tap Comment, then tap it to edit in place.'},
     {id: 'numbers', t: 'Numbers card', pick: 'Your read of YouTube on Nov 25: 135K views, 523 comments, eight days in. Refresh before going live.'}
   ];
@@ -956,7 +873,7 @@ if(PREVIEW){
     return ctx; };
   const snip = el => (el.tagName === 'VIDEO' ? 'the video' : el.tagName === 'IMG' ? (el.alt || 'the picture') : (el.innerText || el.getAttribute('aria-label') || el.tagName).trim().replace(/\s+/g, ' ')).slice(0, 90);
   addEventListener('mousemove', e => { if(!cm || pvui.contains(e.target)) return; if(hov) hov.classList.remove('hov'); hov = e.target.closest('.pin') ? null : e.target; if(hov) hov.classList.add('hov'); }, {passive: true});
-  addEventListener('click', e => { if(!cm || pvui.contains(e.target) || e.target.closest('.pin') || e.target.closest('#ixb') || editing) return; e.preventDefault(); e.stopPropagation();
+  addEventListener('click', e => { if(!cm || pvui.contains(e.target) || e.target.closest('.pin') || editing) return; e.preventDefault(); e.stopPropagation();
     const el = e.target, r = el.getBoundingClientRect();
     draft = {sel: sel(el), snippet: snip(el), fx: r.width ? (e.clientX - r.left) / r.width : .5, fy: r.height ? (e.clientY - r.top) / r.height : .5, ctx: where(el), note: '', created: new Date().toISOString(), done: false};
     openPop(draft, el); }, true);
@@ -1280,8 +1197,11 @@ function drawGator(g, pose) {
   function go(x, y, v, o = {}){ const p = home ? {x, y} : inView(x, y); plan = {x: p.x, y: p.y, v, t0: last, run: v > 95, runEnd: 0, walked: 0, pauseAt: R(140, 300), ...o}; plan.runEnd = last + R(1.3, 2.3); st = 'go'; }
   const keen = now => pt.has && now < interest && now - pt.moved < 30;  // paying attention to the pointer?
   function think(now){ const h = sp[0], dx = pt.x - h.x, dy = pt.y - h.y, d = Math.hypot(dx, dy);
-    if(home){ const r = btn.getBoundingClientRect(), x = r.left - 60, y = r.top + scrollY + r.height / 2, far = Math.hypot(x - h.x, y - h.y);
-      go(x, y, far > 300 ? R(150, 175) : far > 50 ? R(48, 58) : 10, {home: true}); return; }
+    if(home){ /* put away: it bolts for whichever side of the screen it can clear soonest (the time to wheel round counts as well as
+         the distance), straight across, with no rests; steer() ends it once the whole animal is past the edge */
+      const W = document.documentElement.clientWidth, turnL = Math.abs(wrap(Math.PI - th)) / 4.5, turnR = Math.abs(wrap(-th)) / 4.5, dL = h.x + 90, dR = W - h.x + 90,
+        left = turnL + dL / 400 <= turnR + dR / 400, V = clamp((left ? dL : dR) / 1.3, 280, 480);   // further to go, faster: about a second and a half at most on a laptop
+      go(left ? -600 : W + 600, h.y, V, {home: true}); return; }
     const curious = keen(now);
     if(!curious){ /* its own life: long rests, short wanders; a pointer that keeps moving wins it back */
       if(pt.has && pt.moved > interest + R(5, 9)) interest = Infinity;
@@ -1306,7 +1226,9 @@ function drawGator(g, pose) {
       const dx = plan.x - hd.x, dy = plan.y - hd.y, d = Math.hypot(dx, dy), off = wrap(Math.atan2(dy, dx) - th);
       plan.walked += vBase * dt;
       if(d < 3 || (Math.abs(off) > 2 && d < 25) || (plan.chase && Math.hypot(pt.x - h.x, pt.y - h.y) < STAND + 3)){ arrive(now); return; }
-      if(plan.run && now > plan.runEnd){ halt(plan.home ? R(.5, .9) : QUICK ? R(.7, 1.3) : R(1.8, 3.4), 'tired'); return; } // a burst cannot last: stop, rest, go again
+      if(plan.home){ const W = document.documentElement.clientWidth, c = sp[8];   // off the side of the screen, tail and all (or scrolled well out of sight): gone
+        if(sp.every(q => q.x < -22 || q.x > W + 22) || c.y < scrollY - 120 || c.y > scrollY + innerHeight + 120){ stop(); return; } }
+      if(plan.run && !plan.home && now > plan.runEnd){ halt(QUICK ? R(.7, 1.3) : R(1.8, 3.4), 'tired'); return; } // a burst cannot last: stop, rest, go again
       if(!plan.why && plan.walked > plan.pauseAt && d > 70 && !plan.home && Math.random() < dt){ halt(R(.6, 1.8), 'pause'); return; } // stop-and-go
       turnTo(off, dt);
       vDes = Math.min(plan.v, Math.sqrt(2 * DEC * d) + 3) * clamp(1.4 - .6 * Math.abs(off), .3, 1);
@@ -1320,7 +1242,7 @@ function drawGator(g, pose) {
       if(Math.hypot(pt.x - h.x, pt.y - h.y) > STAND + 40) until = Math.min(until, now + .25); }
     if(now >= until && vBase < .5) think(now); }
   // real animals turn by stepping: the faster it goes, the wider the curve
-  const turnTo = (off, dt) => { const w = spd / (20 + .25 * spd), a = clamp(off, -w * dt, w * dt); th += a; yaw = a / dt; };
+  const turnTo = (off, dt) => { const w = spd / (20 + .25 * spd) * (home ? 1.8 : 1), a = clamp(off, -w * dt, w * dt); th += a; yaw = a / dt; };   // sent away, it whips round
 
   /* the track: where the snout has been; the body lies along it */
   function trackAt(s){ let k = track.length - 1;
@@ -1339,7 +1261,7 @@ function drawGator(g, pose) {
     still = vBase < .5 ? still + dt : 0;
     const liftTo = vDes > 0 ? gp.lift : still > .6 ? 0 : lift; lift += clamp(liftTo - lift, -dt * 1.1, dt * 2.6);
     const ready = vDes === 0 || lift >= gp.lift * .8 || vBase > 1;
-    vBase += clamp((ready ? vDes : 0) - vBase, -DEC * 1.6 * dt, ACC * dt); vBase = Math.max(0, vBase);
+    vBase += clamp((ready ? vDes : 0) - vBase, -DEC * 1.6 * dt, ACC * (home ? 2.4 : 1) * dt); vBase = Math.max(0, vBase);
     /* the body moves only as the planted feet push: a surge after each footfall */
     // stride grows with speed, but a whole stance must fit inside the leg's reach
     const out = gp.out * REACH, S = Math.min(gp.S * clamp(Math.sqrt(vBase / gp.v), .75, 1.15), 2 * Math.sqrt((.86 * REACH) ** 2 - out * out) / gp.duty), ph = clk % 1;
@@ -1399,16 +1321,17 @@ function drawGator(g, pose) {
     g.clearRect(0, 0, BOX, BOX); g.save(); g.translate(-ox, -oy);
     pose = {sp, feet, t: last, spd, lift, gait: GATOR.gait}; drawGator(g, pose); g.restore(); }
   function frame(t){ const now = t / 1000, dt = Math.min(.05, now - last || .016); last = now; carry(now); move(dt, now); if(st !== 'off'){ paint(); raf = requestAnimationFrame(frame); } }
-  function stop(){ st = 'off'; home = false; cancelAnimationFrame(raf); cv.classList.remove('on'); btn.textContent = 'Unleash the alligator'; }
+  function stop(){ st = 'off'; home = false; cancelAnimationFrame(raf); cv.classList.remove('on', 'bye'); btn.textContent = 'Unleash the alligator'; }
   function start(){ size(); const r = btn.getBoundingClientRect(), y = r.top + scrollY + r.height / 2; th = 0; vBase = vDes = spd = lift = act = look = clk = 0; home = false; arrived = 0;
     hd = {x: -30, y}; sHead = 120; track = [{x: -150, y, s: 0}, {x: -31, y, s: 119}];
     sp = [...Array(N)].map((_, i) => ({x: -30 - i * GAP, y})); Object.assign(gp, GAITS.walk); gait = 'walk'; body();
     feet = [[GATOR_SHAPE.HIPS[0], 1], [GATOR_SHAPE.HIPS[1], -1], [GATOR_SHAPE.HIPS[0], -1], [GATOR_SHAPE.HIPS[1], 1]].map(([i, s]) => ({i, s, x: sp[i].x, y: y + s * 11, hx: 0, hy: 0, lift: 0, sw: false, u: 1, dur: .2, x0: 0, y0: 0}));
     pt.has = false; last = performance.now() / 1000; interest = Infinity; cv.classList.add('on'); btn.textContent = 'Put your alligator away';
     go(Math.min(innerWidth * .5, r.right + 70), y - 40, 45); raf = requestAnimationFrame(frame); }
-  btn.onclick = () => { if(st === 'off') start(); else { home = true; think(last); } };
+  /* pressed again, it is put away: it scurries off the side of the screen, fast. With Reduce Motion it fades out where it stands */
+  btn.onclick = () => { if(st === 'off') start(); else if(home) return; else if(RM){ home = true; cv.classList.add('bye'); setTimeout(stop, 280); } else { home = true; think(last); } };
   addEventListener('resize', () => { if(st !== 'off') size(); });
-  window.GATOR = {get st(){ return st; }, get head(){ return sp[0]; }, get th(){ return th; }, get spd(){ return spd; },
+  window.GATOR = {get st(){ return st; }, get home(){ return home; }, get v(){ return vBase; }, get head(){ return sp[0]; }, get th(){ return th; }, get spd(){ return spd; },
     get gait(){ return vBase < .5 && !feet.some(f => f.sw) ? 'rest' : gait; }, get pose(){ return pose; }, steps};
 }
 </script>
