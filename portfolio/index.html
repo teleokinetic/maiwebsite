@@ -83,6 +83,56 @@ html.js body.in .ar.dr{animation-name:drop;animation-duration:.7s}
 
 /* my role, exploded */
 /* my role: a card that opens the dark band. The final video's first frame comes apart into its real layers, says each line of the role inside the card, then folds back */
+/* ---------- Recent: a row of cards that slides sideways, after the "Latest Work" row on marvinschwaibold.com (studied Dec 18).
+   What it takes from his: the card in focus is full size and its neighbours sit at 88%, by how far each centre is from the
+   middle of the screen (full size there, 88% from 42% of the screen's width away); the row catches softly with each card in
+   the middle; a small mark top right, the name bottom left over a dark fade. A wide card (3:2) from 600px, a tall one (6:7)
+   on a phone. The row starts on the text margin, so "Recent" and the first card share an edge. ---------- */
+.rec{margin:0 0 72px}
+.recrow{--cw:min(300px,calc(100vw - 88px));--edge:var(--pad);display:grid;grid-auto-flow:column;grid-auto-columns:var(--cw);gap:8px;align-items:start;
+  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;padding:20px var(--edge) 12px;scroll-padding-inline:var(--edge);scrollbar-width:none;overscroll-behavior-x:contain}
+.recrow::-webkit-scrollbar{display:none}
+.recrow:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:12px}
+.rcd{position:relative;display:block;aspect-ratio:6/7;width:100%;min-width:0;margin:0;padding:0;border:0;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer;scroll-snap-align:center;-webkit-tap-highlight-color:transparent}
+.rcd:focus-visible{outline:none}
+.rcd:focus-visible .rcc{outline:2px solid #fff;outline-offset:3px}
+.rcc{position:absolute;inset:0;display:block;border-radius:18px;clip-path:inset(0 round 18px);overflow:hidden;background:#121214;transform:scale(var(--s,1));transform-origin:50% 50%;will-change:transform;isolation:isolate}
+.recrow:not([data-moving]) .rcc{transition:transform .26s cubic-bezier(.2,0,0,1)}
+.rcc::before{content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
+.rcc::after{content:"";position:absolute;inset:auto 0 0;height:52%;z-index:2;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.12) 24%,rgba(0,0,0,.4) 60%,rgba(0,0,0,.66));pointer-events:none}
+.rcm{position:absolute;inset:0;display:block;z-index:0}
+.rcm iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.rct{position:absolute;left:20px;right:20px;bottom:20px;z-index:3;display:block;font-size:20px;line-height:1.2;text-shadow:0 1px 10px rgba(0,0,0,.26)}
+.rct b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:400}
+.rcx{position:absolute;right:14px;top:14px;z-index:3;color:#fff}
+.rcp{position:absolute;left:14px;top:14px;z-index:3;display:flex;align-items:center;gap:7px;font:600 11px/1 -apple-system,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.14);border-radius:999px;padding:5px 10px 5px 9px;white-space:nowrap}
+.rcp i{width:6px;height:6px;border-radius:50%;background:#fff;animation:recp 2.6s ease-in-out infinite}
+@keyframes recp{0%,100%{opacity:1}50%{opacity:.25}}
+/* the film's thumbnail in its card. a (the default): edge to edge from the top, its foot running into black where the name sits
+   (a phone's taller card trims its sides a little). b and c: the whole thumbnail, floating; c lays it over a blurred copy of itself */
+.rcd .bl{position:absolute;left:-12%;top:-12%;width:124%;height:124%;object-fit:cover;opacity:0}
+.rcd .th{position:absolute;display:block;left:16px;top:calc(50% - 40px);width:calc(100% - 32px);height:auto;translate:0 -50%;border-radius:8px;box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08);transition:scale .7s cubic-bezier(.2,.8,.2,1)}
+.rcd[data-thumb=c] .bl{opacity:1}
+.rcd[data-thumb=a] .rcc{background:#000}
+.rcd[data-thumb=a] .rcc::after{display:none}
+.rcd[data-thumb=a] .th{left:50%;top:0;width:auto;height:72%;max-width:none;translate:-50% 0;border-radius:0;box-shadow:none;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
+@media (hover:hover){.rcd[data-open]:hover .th{scale:1.025}.rcd[data-open]:hover .e1{transform:translate(1.5px,-1.5px)}.rcd[data-open]:hover .e2{transform:translate(-1.5px,1.5px)}}
+.rcd[data-open]:active .th{scale:.99}
+.rec .recsw{margin:4px auto 0}
+@media (min-width:600px){
+  .recrow{--cw:min(var(--col),73vw);--edge:max(var(--pad),calc((100% - var(--col))/2));gap:16px;padding-top:26px;padding-bottom:16px}
+  .rcd{aspect-ratio:3/2}
+  .rcc{border-radius:20px;clip-path:inset(0 round 20px)}
+  .rcd .th{left:13%;width:74%;top:calc(50% - 30px);border-radius:10px}
+  .rcd[data-thumb=a] .th{left:0;width:100%;height:auto;translate:none;-webkit-mask-image:linear-gradient(#000 90%,transparent);mask-image:linear-gradient(#000 90%,transparent)}
+}
+@media (min-width:1000px){
+  .rct{left:40px;right:40px;bottom:40px}
+  .rcx{right:18px;top:18px}
+  .rcp{left:20px;top:20px}
+  .rcd .th{top:calc(50% - 40px)}
+}
+@media (prefers-reduced-motion:reduce){.rcp i{animation:none}}
 .rband{margin-bottom:104px}
 .role{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0}
 .rstage{position:relative;border-radius:16px;overflow:hidden;background:#161618;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
@@ -478,6 +528,25 @@ body.preview #pv{display:block}
 </div>
 
 <section class="reels" id="reels" aria-label="Reels">
+ <div class="rec" id="recent">
+  <div class="wrap"><h2 style="margin-bottom:0">Recent</h2></div>
+  <div class="recrow" id="recrow" role="group" aria-label="Recent work. Slide sideways, or use the arrow keys." tabindex="0">
+   <button type="button" class="rcd" id="rc1" data-thumb="a" data-open="unplug/" data-flood="#121214" data-name="Unfortunately, We Can't Just Unplug It" aria-haspopup="dialog" aria-label="Unfortunately, We Can't Just Unplug It. Open it to see my role in the film.">
+    <span class="rcc">
+     <span class="rcm"><img class="bl" src="media/recent/unplug-thumb-blur.jpg" alt=""><img class="th" src="media/recent/unplug-thumb-960.jpg" width="960" height="540" alt="The film's thumbnail: Nate Soares at his desk giving a thumbs up, under the words A.I. Doom, Answered"></span>
+     <span class="rcx ca ex" aria-hidden="true"><svg viewBox="0 0 18 18"><path class="e1" d="M10.5 3h4.5v4.5"/><path class="e2" d="M7.5 15H3v-4.5"/></svg></span>
+     <span class="rct"><b>Unfortunately, We Can’t Just Unplug It</b></span>
+    </span>
+   </button>
+   <div class="rcd" id="rc2" role="group" aria-label="Most Asked Questions Part 2. In progress.">
+    <span class="rcc">
+     <span class="rcm"><iframe src="part-2/card.html" title="Most Asked Questions Part 2, in progress" tabindex="-1" loading="lazy" aria-hidden="true"></iframe></span>
+     <span class="rcp"><i aria-hidden="true"></i>In progress</span>
+     <span class="rct"><b>Most Asked Questions Part&nbsp;2</b></span>
+    </span>
+   </div>
+  </div>
+ </div>
  <div class="wide rband">
   <div class="role" id="role">
    <div class="rstage"><span class="rpill">My role</span>
@@ -588,6 +657,71 @@ if(PREVIEW) document.body.classList.add('preview');
 /* numbers card: tap fans the stack, and the card behind plays how the hour became the film (HOUR, below) */
 { const n = $('#nums'), b = $('#numsb'); let tm = 0; b.onclick = () => { const on = n.classList.toggle('fan'); b.setAttribute('aria-expanded', on); clearTimeout(tm);
     if(on){ HOUR.reset(); tm = setTimeout(HOUR.replay, 420); } else tm = setTimeout(HOUR.reset, 550); }; }
+
+/* ---------- Recent: the row of cards. The one nearest the middle of the screen is in focus (full size); the rest sit smaller.
+   Tapping a card that is not in focus brings it to the middle; tapping the one in focus opens it to fill the page, the way
+   "Anatomy of a Reel" and Take Sifter open: the card's colour floods the screen, then its page loads in place, and the page's
+   own back button (or the browser's, or Escape) returns you to the row.
+   A card opens only if it has data-open (the folder of its page). What plays in a card with a frame is that folder's card.html;
+   it is told {recent: 'on'} when the row is on screen and {recent: 'off'} when it leaves. ---------- */
+{
+  const row = $('#recrow'), cards = $$('.rcd', row), frames = $$('iframe', row);
+  const D = RM ? 0 : 480, ease = 'cubic-bezier(.3,.9,.2,1)', HERE = new URL('.', location.href).href;
+  let mt = 0, flood, frame, cur = null, pushed = false;
+  const lay = () => { const W = row.clientWidth; cards.forEach(c => { const k = Math.min(1, Math.abs(c.offsetLeft - row.scrollLeft + c.offsetWidth / 2 - W / 2) / (W * .42)); c._k = k; c.style.setProperty('--s', (1 - .12 * k).toFixed(4)); }); };
+  const lead = () => cards.reduce((a, c) => c._k < a._k ? c : a);
+  const bring = c => row.scrollTo({left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: RM ? 'auto' : 'smooth'});
+  row.addEventListener('scroll', () => { row.dataset.moving = 1; clearTimeout(mt); mt = setTimeout(() => delete row.dataset.moving, 140); requestAnimationFrame(lay); }, {passive: true});
+  addEventListener('resize', lay); lay(); row.dataset.moving = 1; requestAnimationFrame(() => { lay(); delete row.dataset.moving; });
+  row.addEventListener('keydown', e => { if(e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const i = cards.indexOf(lead()) + (e.key === 'ArrowRight' ? 1 : -1); if(cards[i]){ e.preventDefault(); bring(cards[i]); } });
+  const tell = on => frames.forEach(f => { try{ f.contentWindow.postMessage({recent: on ? 'on' : 'off'}, '*'); }catch(e){} });
+  new IntersectionObserver(es => es.forEach(e => tell(e.isIntersecting && !cur)), {threshold: .15}).observe(row);
+  frames.forEach(f => f.addEventListener('load', () => tell(!cur)));
+
+  function show(card, fromPop){
+    if(cur) return; cur = card; tell(false);
+    const face = $('.rcc', card), r = face.getBoundingClientRect(), bg = card.dataset.flood || getComputedStyle(face).backgroundColor, rad = getComputedStyle(face).borderRadius;
+    flood = document.createElement('div');
+    flood.style.cssText = `position:fixed;z-index:2147483000;background:${bg};left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${rad};transition:left ${D}ms ${ease},top ${D}ms ${ease},width ${D}ms ${ease},height ${D}ms ${ease},border-radius ${D}ms`;
+    frame = document.createElement('iframe'); frame.title = card.dataset.name || ''; frame.setAttribute('allow', 'autoplay; fullscreen');
+    frame.style.cssText = `position:fixed;z-index:2147483001;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity 300ms;background:${bg}`;
+    document.body.append(flood, frame); flood.getBoundingClientRect();
+    Object.assign(flood.style, {left: 0, top: 0, width: '100%', height: '100%', borderRadius: 0});
+    frame.src = HERE + card.dataset.open + 'index.html';
+    setTimeout(() => { if(frame){ frame.style.opacity = 1; frame.focus(); } }, D * .85);
+    document.documentElement.style.overflow = 'hidden';
+    if(fromPop){ pushed = true; return; }
+    /* the address bar takes the opened page's own address, so a link copied then is the one to share. This page's address is
+       pinned as its base first, so what it loads later still comes from where it always did */
+    try{ if(!$('base')){ const b = document.createElement('base'); b.href = HERE; document.head.prepend(b); }
+      history.pushState({recent: card.id}, '', HERE + card.dataset.open); pushed = true; }
+    catch(e){ try{ history.pushState({recent: card.id}, ''); pushed = true; }catch(e2){ pushed = false; } }
+  }
+  function hide(fromPop){
+    if(!cur) return; const card = cur, face = $('.rcc', card), r = face.getBoundingClientRect(), f = frame, fl = flood; cur = frame = flood = null;
+    document.documentElement.style.overflow = '';
+    f.style.opacity = 0;
+    setTimeout(() => { f.remove(); Object.assign(fl.style, {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: getComputedStyle(face).borderRadius, opacity: 0, transition: fl.style.transition + `,opacity ${D}ms`}); setTimeout(() => fl.remove(), D + 40); }, RM ? 0 : 220);
+    if(pushed && !fromPop){ pushed = false; try{ history.back(); }catch(e){} }
+    if(card.focus) card.focus({preventScroll: true}); tell(true);
+  }
+  row.addEventListener('click', e => { const c = e.target.closest('.rcd'); if(!c || document.body.classList.contains('cmode')) return;
+    if(c !== lead()){ bring(c); return; }
+    if(c.dataset.open) show(c); });
+  addEventListener('message', e => { if(cur && frame && e.source === frame.contentWindow && e.data && e.data.story === 'close') hide(); });
+  addEventListener('popstate', e => { const id = e.state && e.state.recent, c = id && cards.find(x => x.id === id && x.dataset.open); if(c && !cur) show(c, true); else if(!c && cur){ pushed = false; hide(true); } });
+  addEventListener('keydown', e => { if(e.key === 'Escape' && cur) hide(); });
+
+  /* preview only: three ways for the thumbnail to live in the first card (never on the live site) */
+  if(PREVIEW){ const c1 = $('#rc1'), opts = [['a', 'Edge to edge'], ['b', 'Whole, floating'], ['c', 'Whole, on its own blur']];
+    let v = (location.search.match(/[?&]thumb=([abc])/) || [])[1]; try{ v = v || localStorage.getItem('recentThumb'); }catch(e){}
+    if(opts.some(o => o[0] === v)) c1.dataset.thumb = v;
+    const sw = document.createElement('div'); sw.className = 'wrap rsw recsw';
+    sw.innerHTML = '<p>Preview only · thumbnail ' + opts.map(o => `<button type="button" data-v="${o[0]}">${o[1]}</button>`).join('') + '</p>';
+    const mark = () => $$('button', sw).forEach(b => { const on = c1.dataset.thumb === b.dataset.v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    sw.onclick = e => { const b = e.target.closest('button'); if(!b) return; c1.dataset.thumb = b.dataset.v; try{ localStorage.setItem('recentThumb', b.dataset.v); }catch(e){} mark(); };
+    mark(); $('#recent').appendChild(sw); }
+}
 
 /* ---------- my role: the frame comes apart into its layers ---------- */
 {
