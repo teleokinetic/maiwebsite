@@ -182,6 +182,12 @@ h1{font-weight:500}
 <script>
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* it always opens at the top, however far down it was left the last time it was open (a browser may bring back the old place,
+   or the link at the foot that closed it may still hold the focus). On its own address a reload starts at the top too */
+{ const top = () => scrollTo(0, 0); if(window.parent === window){ try{ history.scrollRestoration = 'manual'; }catch(e){} }
+  top(); addEventListener('pageshow', top); addEventListener('load', () => { top(); requestAnimationFrame(top); setTimeout(top, 120); });
+  if(document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); }
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 
 /* the way back: inside the portfolio it closes the page (the button, or Escape); on its own it is a link to the portfolio.
