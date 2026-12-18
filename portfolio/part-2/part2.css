@@ -1,4 +1,4 @@
-/* Most Asked Questions Part 2: styles for the opened story's panel. Made from the review page of Dec 18, 2026 (round 17). Sizes are in cqw: hundredths of the panel's width. */
+/* Most Asked Questions Part 2: styles for the opened story's panel. Made from the review page of Dec 18, 2026 (round 26). Sizes are in cqw: hundredths of the panel's width. */
 .pn{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;container-type:inline-size;background:#f5f5f6;color:#1c1c1e;isolation:isolate;
   font-family:Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .pn canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -6,15 +6,17 @@
 .pn .dash i{width:2.2cqw;height:.55cqw;border-radius:9px;background:#d4d4d9;transition:background .3s}
 .pn .dash i.on{background:#1c1c1e}
 .pn .hd{position:absolute;left:4cqw;top:7.2cqw;right:max(11cqw,46px);font-weight:500;font-size:clamp(13px,3.6cqw,24px);line-height:1.2;letter-spacing:-.015em;z-index:2}
-@keyframes hdrise{from{opacity:0;transform:translateY(.8cqw)}to{opacity:1;transform:none}}
-.pn .hd.sw{animation:hdrise .38s cubic-bezier(.215,.61,.355,1) both}
+@keyframes hdin{from{opacity:0;transform:translateX(3.4cqw)}to{opacity:1;transform:none}}
+@keyframes hdout{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-2.6cqw)}}
+.pn .hd.sw{animation:hdin .5s cubic-bezier(.215,.61,.355,1) both}
+.pn .hd.out{animation:hdout .2s cubic-bezier(.55,.06,.68,.19) both}
 .pn .pv{position:absolute;left:0;top:0;border-radius:1.8cqw;overflow:hidden;background:#111;box-shadow:0 2.4cqw 5cqw rgba(35,61,56,.2),0 .5cqw 1.4cqw rgba(35,61,56,.14);z-index:1;opacity:0;pointer-events:none;transform-origin:50% 100%}
 .pn .pv video{position:static;display:block;width:100%;height:100%;border-radius:0;box-shadow:none;opacity:1;object-fit:cover}
 .pn .pv .cb{position:absolute;border:max(1.5px,.28cqw) solid #fff;border-radius:.7cqw;box-shadow:0 0 0 100cqw rgba(5,5,5,.28);opacity:0}
 .pn > video.mn{width:2px;height:2px;border-radius:0;box-shadow:none;z-index:0}
 .pn .sb{position:absolute;right:3.4cqw;top:3cqw;width:max(30px,4.6cqw);height:max(30px,4.6cqw);padding:0;border:0;border-radius:50%;background:rgba(28,28,30,.86);color:#fff;z-index:4;display:grid;place-items:center;cursor:pointer}
-@keyframes sbcue{from{box-shadow:0 0 0 0 rgba(28,28,30,.4)}to{box-shadow:0 0 0 1.6cqw rgba(28,28,30,0)}}
-.pn .sb.cue[aria-pressed=false]{animation:sbcue .9s ease-out infinite}
+@keyframes sbcue{0%{box-shadow:0 0 0 0 rgba(28,28,30,.36)}55%,100%{box-shadow:0 0 0 max(7px,1.6cqw) rgba(28,28,30,0)}}
+.pn .sb[aria-pressed=false]{animation:sbcue 2.2s ease-out infinite}
 .pn .sb svg{width:62%;height:62%;display:block}
 .pn .sb[aria-pressed=false] .on,.pn .sb[aria-pressed=true] .off{display:none}
 .pn .sb:focus-visible{outline:2px solid #1f47e0;outline-offset:2px}
@@ -24,4 +26,4 @@
 .pn > video{position:absolute;left:0;top:0;border-radius:1.8cqw;object-fit:cover;background:#111;box-shadow:0 2.4cqw 5cqw rgba(35,61,56,.2),0 .5cqw 1.4cqw rgba(35,61,56,.14);z-index:1;opacity:0;pointer-events:none;transform-origin:50% 100%}
 
 .live{margin:0}
-@media (prefers-reduced-motion:reduce){.pn .hd.sw,.pn .sb.cue{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.pn .hd.sw,.pn .hd.out,.pn .sb[aria-pressed=false]{animation:none!important}}

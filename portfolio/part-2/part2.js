@@ -1,5 +1,5 @@
 /* Most Asked Questions Part 2: what plays in the portfolio's "Recent" card, and the story it opens into.
-   Made from the review page of Dec 18, 2026 (round 17). Do not edit by hand: change the review page source and rebuild.
+   Made from the review page of Dec 18, 2026 (round 26, approved 4:17 pm). Do not edit by hand: change the review page source and rebuild.
 
    Part2.card(canvas)            the little card. Draws itself on a canvas of any size; no footage, no sound. Returns a function that stops it.
    Part2.story(element, {base})  the opened story. Fills the element with a 16:9 panel and plays the eight steps in a loop.
@@ -36,8 +36,8 @@ const kept = BL.filter(s => s.out === 0), inArg = [...kept].sort((x, y) => ORDER
 const movers = new Set(kept.filter(s => Math.abs(RE[s.i][0] - Z3[s.i][0]) > 6 && s.part === 2).map(s => s.i));
 
 /* ================= the clock: when each thing happens, in seconds ================= */
-const START = 116.6;   /* where the real-time play begins: 1:57 into the answer */
-const K = {wave: [0, 1.2], shotIn: [1.2, 1.75], play: [1.8, 5.8], slide: [7.0, 9.0], fold: [8.15, 8.75], headOut: [8.6, 9.0],
+const START = 155.975;   /* where the real-time play begins: 2:36 into the answer */
+const K = {wave: [0, .6], shotIn: [.15, .65], play: [.7, 4.215], slide: [7.0, 9.0], fold: [8.15, 8.75], headOut: [8.6, 9.0],
   b2: 9.5, row0: 9.9, rowGap: .38, part0: 11.7, partGap: .78, air: [17.1, 17.4], waveOut: [17.1, 17.6],
   b3: 16.5, prep: [16.5, 17.4], bin: [17.1, 17.65],
   st: [{lift: [17.7, 18.4], fly: [18.5, 19.7], word: [19.6, 20.05], close: [20.05, 20.8]}, {lift: [21.0, 21.7], fly: [21.8, 22.9], word: [22.8, 23.25], close: [23.25, 24.0]}, {lift: [24.2, 24.8], fly: [24.9, 25.8], word: [25.7, 26.15], close: [26.15, 26.85]}],
@@ -46,8 +46,27 @@ const K = {wave: [0, 1.2], shotIn: [1.2, 1.75], play: [1.8, 5.8], slide: [7.0, 9
   b6: 42.9, burr: [43.0, 43.5], za: {in: [43.7, 44.6], out: [48.1, 48.9]}, pc: {in: [44.5, 45.0], er: [45.0, 45.8], flip: [45.8, 46.25], d1: [46.25, 46.75], d2: [46.85, 47.35], seal: [47.5, 48.05], out: [47.4, 48.0], run: [49.0, 49.8], fade: [50.2, 50.8]},
   b7: 51.0, zb: {in: [51.3, 52.2], pv: [52.05, 52.4], p1: 52.4, cur0: 53.9, c1: 54.45, press: 55.05, drag: [55.05, 55.75], rel: 55.8, c2: 56.45, p2: 56.6, end: 59.1, pvOut: [59.15, 59.45], out: [59.55, 60.35]}, sty: [60.5, 61.9],
   b8: 64.2, fin: {in: [64.3, 65.0], vin: [64.75, 65.2], p0: 65.2, end: 67.077, fold: [67.0, 68.2], rec0: 121 * 1001 / 24000}, dur: 70.8};   /* rec0: where the line starts in the finished cut, seconds */
-/* the real-time play was cut from 5.2 s to 4 s (Dec 18): everything after it happens 1.2 s sooner */
-{ const sh = v => Array.isArray(v) ? v.map(sh) : v && typeof v === 'object' ? (Object.keys(v).forEach(k => v[k] = sh(v[k])), v) : typeof v === 'number' && v >= 6.9 ? +(v - 1.2).toFixed(3) : v; Object.keys(K).forEach(k => { if(k !== 'play') K[k] = sh(K[k]); }); }
+/* The times above are as first written. Since then (Dec 18): the footage starts at 0.7 s and plays 3.515 s ("I just made the UltraHacker nine thousand and hit go",
+   his pick; it was 1.8 s and 5.2 s, then 4 s, 2.4 s, 1.6 s), so everything after it happens 2.785 s sooner; "Understand the shape" is a second shorter; and "Take out the obvious"
+   (b3 to b4) runs a quarter faster. This block moves every later time to where it now is */
+{ const S1 = 7 - K.play[1], S2 = 1, A = 16.5 - S1 - S2, B = 27.8 - S1 - S2, F = .8;
+  const mv = v => { if(v < 6.9) return v; let x = v - S1 - (v >= 16.5 ? S2 : 0); if(x > B) x -= (B - A) * (1 - F); else if(x > A) x = A + (x - A) * F; return +x.toFixed(3); };
+  const sh = v => Array.isArray(v) ? v.map(sh) : v && typeof v === 'object' ? (Object.keys(v).forEach(k => v[k] = sh(v[k])), v) : typeof v === 'number' ? mv(v) : v;
+  Object.keys(K).forEach(k => { if(k !== 'play') K[k] = sh(K[k]); }); }
+/* "Take out the obvious", his pick (Dec 18): the timeline closes up while each group is in the air and finishes closing just as the last piece
+   drops into the bin; the next group follows sooner. Everything after the step moves earlier by what that saves */
+{ const end = K.st[2].close[1]; let a = K.st[0].lift[0];
+  const st = K.st.map(q => { const L = q.lift[1] - q.lift[0], F = q.fly[1] - q.fly[0], f0 = a + L + (q.fly[0] - q.lift[1]), f1 = f0 + F,
+    r = {lift: [a, a + L], fly: [f0, f1], close: [f0 + .1, f1], word: [f1 - (q.fly[1] - q.word[0]), f1 - (q.fly[1] - q.word[1])]}; a = r.word[1] + .12; return r; });
+  const D = +(end - st[2].word[1]).toFixed(3), sh = v => Array.isArray(v) ? v.map(sh) : v && typeof v === 'object' ? (Object.keys(v).forEach(k => v[k] = sh(v[k])), v) : typeof v === 'number' && v > end ? +(v - D).toFixed(3) : v;
+  Object.keys(K).forEach(k => { if(k !== 'st' && k !== 'play') K[k] = sh(K[k]); }); K.st = st; }
+/* into "Reorder clips" (his note, Dec 18): the timeline grows and moves up while the bin shrinks away, as one move, and the title changes with it */
+{ const b4 = K.b4, D = +(b4 - K.binOut[0]).toFixed(3), sh = v => Array.isArray(v) ? v.map(sh) : v && typeof v === 'object' ? (Object.keys(v).forEach(k => v[k] = sh(v[k])), v) : typeof v === 'number' && v >= b4 ? +(v - D).toFixed(3) : v;
+  Object.keys(K).forEach(k => { if(k !== 'play') K[k] = sh(K[k]); }); }
+/* the cutting itself runs a little quicker (his note, Dec 18): the five playhead runs are squeezed into 85% of their time and everything after them
+   moves earlier. The little guy's speed is untouched, so he falls a little further behind */
+{ const a = K.ps[0][0], e = K.ps[4][1], F = .85, D = +((e - a) * (1 - F)).toFixed(3), sh = v => Array.isArray(v) ? v.map(sh) : v && typeof v === 'object' ? (Object.keys(v).forEach(k => v[k] = sh(v[k])), v) : typeof v === 'number' && v > e ? +(v - D).toFixed(3) : v;
+  Object.keys(K).forEach(k => { if(k !== 'play' && k !== 'ps') K[k] = sh(K[k]); }); K.ps = K.ps.map(q => q.map(v => +(a + (v - a) * F).toFixed(3))); }
 const WORDS = ['bloopers', 'mistakes', 'tangents'];
 const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, ph = (t, q) => cl((t - q[0]) / (q[1] - q[0]));
 const eio = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, eout = t => 1 - Math.pow(1 - t, 3), ein = t => t * t * t, eback = t => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);
@@ -59,7 +78,7 @@ const FW = 30, FH = FW * 9 / 16, YP = 42, HOOKX = FW - .9, GAP = 1.4, LINK = 1.4
 const slideS = u => { const a = .45; return u < a ? u * u / (a * (2 - a)) : (2 * u - a) / (2 - a); };   /* speeds up, then holds its speed to the end */
 const headAt = t => lerp(START + cl(t - K.play[0], 0, K.play[1] - K.play[0]), SPAN, slideS(ph(t, K.slide)));
 const TUG = (() => { const dt = 1 / 240, n = Math.ceil(K.b2 / dt) + 2, hx = new Float32Array(n), hy = new Float32Array(n), le = new Float32Array(n), py = YP - 1.9, y0 = py - GAP;
-  let x = X0 + (START + 2) * S0 - FW / 2 + HOOKX, y = y0, vx = 0, vy = 0, lean = 0, hooked = false;
+  let x = X0 + (START + (K.play[1] - K.play[0]) / 2) * S0 - FW / 2 + HOOKX, y = y0, vx = 0, vy = 0, lean = 0, hooked = false;
   for(let i = 0; i < n; i++){ const t = i * dt, reel = eio(ph(t, K.fold)), L = LINK * (1 - reel), px = X0 + headAt(t) * S0, dx = px - x, dy = py - y, d = Math.hypot(dx, dy) || 1e-6, ux = dx / d, uy = dy / d;
     hx[i] = x; hy[i] = y; le[i] = lean; if(!hooked && px >= x) hooked = true;
     const pvx = (X0 + headAt(t + dt) * S0 - px) / dt, f = hooked && d > L ? Math.max(0, 520 * (d - L) + 34 * ((pvx - vx) * ux - vy * uy)) : 0;
@@ -68,7 +87,7 @@ const TUG = (() => { const dt = 1 / 240, n = Math.ceil(K.b2 / dt) + 2, hx = new 
     const ax = f * ux + rub - 4 * vx, ay = f * uy - 9 * vy - 160 * (1 - reel) * (y - (y0 - .25 * lean * (1 - reel)));
     vx += ax * dt; vy += ay * dt; x += vx * dt; y += vy * dt; }
   return t => { const fi = cl(t / dt, 0, n - 1.001), i = Math.floor(fi), u = fi - i; return [lerp(hx[i], hx[i + 1], u), lerp(hy[i], hy[i + 1], u), lerp(le[i], le[i + 1], u)]; }; })();
-const HEAD = ['Start with the raw footage, watch it through', 'Understand the shape of the argument', 'Take out the obvious', 'Reorder clips', 'Then you get truly aggressive (AKA cut like crazy)', 'Clean audio', 'Style picture', 'And you end up with the final product'];
+const HEAD = ['Watch the raw footage', 'Understand the shape of the argument', 'Take out the obvious', 'Reorder clips', 'Then you get truly aggressive (AKA cut like crazy)', 'Clean audio', 'Style picture', 'And you end up with the edited cut, ready for graphics'];
 
 /* ================= "cut like crazy": Question 1 through five of his saved cuts =================
    Each atom is a stretch of the recording [start s into the answer, length s, bits]. The bits say which cuts it is in:
@@ -97,14 +116,21 @@ const SCR = []; AT.forEach(o => o.ev.forEach(e => { if(e.dir > 0) return; const 
 SCR.sort((a, b) => a.tl - b.tl);
 /* the little guy with the little bin: he runs for wherever the next piece he can see is coming down. He is much slower than the cutting, so he is always behind.
    His path is worked out once, in small steps, so any moment can be drawn */
-const VG = 34;   /* his top speed, cqw a second: the cuts cross the stage at 60 to 90 */
-const GUY = (() => { const dt = 1 / 120, t0 = K.prep5[0], n = Math.ceil((K.dur - t0) / dt) + 2, xs = new Float32Array(n), vs = new Float32Array(n), lastTl = SCR[SCR.length - 1].tl; let x = -9, v = 0, si = 0;
+const VG = 42;   /* his top speed, cqw a second: the cuts cross the stage at 60 to 90 */
+const GUY = (() => { const dt = 1 / 120, t0 = K.prep5[0], n = Math.ceil((K.dur - t0) / dt) + 2, xs = new Float32Array(n), vs = new Float32Array(n), lastTl = SCR[SCR.length - 1].tl; let x = -9, v = 0, si = 0, dir = 1;
   for(let i = 0; i < n; i++){ const t = t0 + i * dt; xs[i] = x; vs[i] = v;
     while(si < SCR.length && SCR[si].tl < t){ SCR[si].caught = Math.abs(x - SCR[si].xl) < 2.3; SCR[si].bx = x; si++; }
-    let tx = x; const nx = SCR.find((e, j) => j >= si && e.te <= t + .12);   /* always the next one down, however far off it is */
-    if(nx) tx = nx.xl; else if(t > lastTl + .3) tx = x > 50 ? 116 : -16; else if(t < K.ps[0][0]) tx = lay(t).x0 + 2;
+    const fin = t > K.ps[4][1]; let tx = x; const nx = SCR.find((e, j) => j >= si && e.te <= t + .12 && (!fin || e.xl > x - 1.5));   /* after the last run he only looks ahead of him (his note, Dec 18) */   /* always the next one down, however far off it is */
+    if(nx) tx = nx.xl + 3 * Math.sin((nx.tl - t) * 9);   /* waiting under a piece he shuffles from foot to foot, and is under it as it lands */
+    else if(fin) tx = 116; else if(t < K.ps[0][0]) tx = lay(t).x0 + 2;
+    else { const f = SCR[si]; if(f && Math.abs(f.xl - x) > 8) dir = f.xl > x ? 1 : -1; if(x > 90) dir = -1; if(x < 10) dir = 1; tx = x + dir * 14; }   /* nothing in the air: he keeps scurrying, towards where the next piece will come down and on past it */
     const acc = cl(60 * (tx - x) - 12 * v, -170, 170); v = cl(v + acc * dt, -VG, VG); x += v * dt; }
   return {t0, dt, n, xs, vs, at: t => { const f = cl((t - t0) / dt, 0, n - 1.001), i = Math.floor(f), u = f - i; return [lerp(xs[i], xs[i + 1], u), lerp(vs[i], vs[i + 1], u)]; }}; })();
+
+/* "cut like crazy" ends a moment after the little guy has run off (his note, Dec 18); everything after it moves earlier by the wait that saves */
+{ let off = K.b6; for(let t = K.ps[4][1]; t < K.b6; t += .02){ const x = GUY.at(t)[0]; if(x < -8 || x > 108){ off = t; break; } }
+  const b6 = K.b6, down = Math.max(...SCR.map(e => e.te + (e.caught ? e.al : e.ag + .32))), D = +Math.max(0, b6 - Math.max(off + .35, down + .1)).toFixed(3),   /* and not before the last piece has landed and gone */ sh = v => Array.isArray(v) ? v.map(sh) : v && typeof v === 'object' ? (Object.keys(v).forEach(k => v[k] = sh(v[k])), v) : typeof v === 'number' && v >= b6 ? +(v - D).toFixed(3) : v;
+  Object.keys(K).forEach(k => { if(k !== 'play') K[k] = sh(K[k]); }); }
 
 /* ================= "Clean and style": the cut sent to Nate, piece by piece =================
    FIN: the 33 pieces of q1_final2 in order [start s into the answer, length s, punch-in size, crop corner if set].
@@ -138,11 +164,11 @@ const wav = st => (.3 + .7 * rnd(Math.floor(st / .07))) * (.45 + .55 * Math.abs(
 /* ================= the little card: what plays in the "Recent" row. Question 1's timeline; no footage, no words, no sound =================
    It opens from the finished bar back out to the raw recording, the bin takes bloopers, mistakes and tangents, two clips hop into place,
    and it gathers to the middle as the finished bar again, which is also where the opened page ends. */
-function runCard(cv){ const g = cv.getContext('2d'); let W = 0, Hc = 0, U = 1, t = 0, last = 0, raf = 0, hatch = null, seen = true;
+function runCard(cv){ const STEP = 1.2, CUT = 1.05;   /* rounds 1.2 s apart; the row closes while the pieces are in the air (his pick, Dec 18) */ const g = cv.getContext('2d'); let W = 0, Hc = 0, U = 1, t = 0, last = 0, raf = 0, hatch = null, seen = true;
   const X0c = 7, SWc = 86, Sc = SWc / SPAN, BHc = 6, RAWc = {}; BL.forEach(s => RAWc[s.i] = [X0c + s.a * Sc, Math.max(.3, s.d * Sc - .12)]);
   const D1 = mid(closed(1, Sc)), D2 = mid(closed(2, Sc)), D3 = mid(closed(3, Sc)), SBc = (SWc * .66 - 11 * G) / total(3), BAR = mid(closed(3, SBc, inArg)), LAY = [RAWc, D1, D2, D3];
   const BAR0 = (() => { const L = {}; let c = 0; inArg.forEach(s => { L[s.i] = [c, s.d * SBc]; c += s.d * SBc; }); Object.keys(L).forEach(k => L[k][0] += 50 - c / 2); return L; })();   /* the bar with no gaps */
-  const CK = {open: [0, .9], bin: [.9, 1.3], st: [0, 1, 2].map(k => { const t0 = 1.4 + k * 1.55; return {lift: [t0, t0 + .45], fly: [t0 + .4, t0 + 1.1], close: [t0 + 1.05, t0 + 1.5]}; }), binOut: [6.0, 6.4], grow: [6.3, 7.3], hop: [6.5, 7.3], seal: [7.3, 8.0], dur: 10.4};
+  const CK = {open: [0, .9], bin: [.9, 1.3], st: [0, 1, 2].map(k => { const t0 = 1.4 + k * STEP; return {lift: [t0, t0 + .45], fly: [t0 + .4, t0 + 1.1], close: [t0 + .5, t0 + 1.1]}; }), binOut: [6.0 - CUT, 6.4 - CUT], grow: [6.3 - CUT, 7.3 - CUT], hop: [6.5 - CUT, 7.3 - CUT], seal: [7.3 - CUT, 8.0 - CUT], dur: 10.4 - CUT};
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches, first = inArg[0].i, lastI = inArg[inArg.length - 1].i;
   const fit = () => { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; Hc = r.height; U = W / 100; cv.width = Math.round(W * d); cv.height = Math.round(Hc * d); g.setTransform(d, 0, 0, d, 0, 0);
     const p = document.createElement('canvas'); p.width = p.height = 12; const c = p.getContext('2d'); c.fillStyle = '#e6e6ea'; c.fillRect(0, 0, 12, 12); c.strokeStyle = '#b4b4ba'; c.lineWidth = 2.2; for(let i = -12; i < 24; i += 6){ c.beginPath(); c.moveTo(i, 12); c.lineTo(i + 12, 0); c.stroke(); } hatch = g.createPattern(p, 'repeat'); };
@@ -186,7 +212,10 @@ function runCard(cv){ const g = cv.getContext('2d'); let W = 0, Hc = 0, U = 1, t
 function runPanel(root, opts){
   const el = root.querySelector('.pn'), cv = el.querySelector('canvas'), g = cv.getContext('2d'), vid = el.querySelector('video'), pvw = el.querySelector('.pv'), pv = pvw.querySelector('video'), cb = pvw.querySelector('.cb'), cur = el.querySelector('.cur'), ring = cur.querySelector('b'), mn = el.querySelector('.mn'), sb = el.querySelector('.sb'), fvw = el.querySelector('.fv'), fv = fvw.querySelector('video'), hd = el.querySelector('.hd'), dash = [...el.querySelectorAll('.dash i')];
   const pp = root.querySelector('.pp'), sk = root.querySelector('.sk'), tl = root.querySelector('.tl'), T0 = opts.from || 0, T1 = opts.to || K.dur;
-  let W = 0, U = 1, t = T0, playing = !matchMedia('(prefers-reduced-motion:reduce)').matches, last = 0, raf = 0, beat = -1, hatch = null;
+  const rowT = i => K.b2 + .35 + i * .5, partT = p => K.b2 + 2.45 + p * .5;   /* his pick, Dec 18: numbers are tossed up from the recording, then the colours, half a second apart */
+  const ST = K.st, BO = K.binOut;
+  const HOP = NAMES.map((_, i) => { const b = BL.find(s => s.part === i); return RAW[b.i][0] + RAW[b.i][1] / 2; });   /* where each part first turns up in the recording */
+  let hdT = 0, W = 0, U = 1, t = T0, tc = T0, playing = !matchMedia('(prefers-reduced-motion:reduce)').matches, last = 0, raf = 0, beat = -1, hatch = null;
   const fit = () => { const r = el.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; U = W / 100; cv.width = Math.round(W * d); cv.height = Math.round(r.height * d); g.setTransform(d, 0, 0, d, 0, 0);
     const p = document.createElement('canvas'); p.width = p.height = 12; const c = p.getContext('2d'); c.fillStyle = '#e6e6ea'; c.fillRect(0, 0, 12, 12); c.strokeStyle = '#b4b4ba'; c.lineWidth = 2.2; for(let i = -12; i < 24; i += 6){ c.beginPath(); c.moveTo(i, 12); c.lineTo(i + 12, 0); c.stroke(); } hatch = g.createPattern(p, 'repeat'); };
   const rr = (x, y, w, h, r) => { g.beginPath(); const R = Math.min(r * U, w * U / 2, h * U / 2); if(g.roundRect) g.roundRect(x * U, y * U, w * U, h * U, R); else g.rect(x * U, y * U, w * U, h * U); };
@@ -318,7 +347,7 @@ function runPanel(root, opts){
     else { pvw.style.opacity = 0; cur.style.opacity = 0; if(!pv.paused) pv.pause(); }
     /* beat 8: the finished cut plays for a few seconds over its own timeline, then the frame and the timeline fold into the card */
     const out8 = eio(ph(t, [F8.fold[0], F8.fold[0] + .6])), pin8 = t >= K.b8 ? eout(ph(t, F8.vin)) * (1 - out8) : 0;
-    if(pin8 > 0){ const fw = 44, fh = fw * 9 / 16, fl = 50 - fw / 2, fy = lerp(31 + 13 - 2.6 - fh, top - 2.6 - fh, fo), c8 = cl(t - F8.p0, 0, F8.end - F8.p0), going = t >= F8.p0 && t < F8.end;
+    if(pin8 > 0){ const fw = 40, fh = fw * 9 / 16, fl = 50 - fw / 2, fy = lerp(31 + 13 - 2.6 - fh, top - 2.6 - fh, fo), c8 = cl(t - F8.p0, 0, F8.end - F8.p0), going = t >= F8.p0 && t < F8.end;
       fvw.style.width = fw * U + 'px'; fvw.style.height = fh * U + 'px'; fvw.style.transform = `translate(${fl * U}px,${fy * U}px) scale(${(lerp(.9, 1, eout(ph(t, F8.vin))) * (1 - .75 * out8)).toFixed(3)})`; fvw.style.opacity = pin8;
       const want = cl(c8, 0, (fv.duration || 1.87) - .04); if(playing && going){ if(fv.paused) fv.play().catch(() => {}); if(Math.abs(fv.currentTime - want) > .25) fv.currentTime = want; } else { if(!fv.paused) fv.pause(); if(Math.abs(fv.currentTime - want) > .04) fv.currentTime = want; }
       const hx = sx(L.x0 + (F8.rec0 + c8) / REAL[5] * L.w); g.globalAlpha = cl(pin8 * 2); g.fillStyle = '#e5322d'; g.fillRect(hx * U - .75, (top - 1.2) * U, 1.5, (H + 2.4) * U); g.beginPath(); g.moveTo((hx - .55) * U, (top - 1.9) * U); g.lineTo((hx + .55) * U, (top - 1.9) * U); g.lineTo(hx * U, (top - 1.1) * U); g.fill(); g.globalAlpha = 1;
@@ -326,17 +355,19 @@ function runPanel(root, opts){
     else { fvw.style.opacity = 0; if(!fv.paused) fv.pause(); }
     if(fo > .3){ const ta = cl((fo - .3) / .6); g.globalAlpha = ta; text('Most Asked Questions', 50 - CW / 2 + .4, CY + CH / 2 + 3.6, 2.9, '#1c1c1e', 'left', 600); text('In progress', 50 - CW / 2 + .4, CY + CH / 2 + 7.2, 2.2, '#8b8b8f'); g.globalAlpha = 1; } };
 
-  const frame = () => {
+  const frame = () => { t = tc;
     g.clearRect(0, 0, W, W * 9 / 16);
-    sb.classList.toggle('cue', (t > K.zb.p1 - 1.6 && t < K.zb.p1 + .5) || (t > K.fin.p0 - 1.4 && t < K.fin.p0 + .3));   /* the sound button asks for a tap just before footage that has sound */
-    const nb = t < K.b2 ? 0 : t < K.b3 ? 1 : t < K.b4 ? 2 : t < K.b5 ? 3 : t < K.b6 ? 4 : t < K.b7 ? 5 : t < K.b8 ? 6 : 7; if(nb !== beat){ beat = nb; hd.textContent = HEAD[nb]; hd.classList.remove('sw'); void hd.offsetWidth; hd.classList.add('sw'); dash.forEach((d, i) => d.classList.toggle('on', i === nb)); }
+
+    const nb = t < K.b2 ? 0 : t < K.b3 ? 1 : t < K.b4 ? 2 : t < K.b5 ? 3 : t < K.b6 ? 4 : t < K.b7 ? 5 : t < K.b8 ? 6 : 7; if(nb !== beat){ const first = beat < 0; beat = nb; dash.forEach((d, i) => d.classList.toggle('on', i === nb)); clearTimeout(hdT);
+      const put = () => { hd.textContent = HEAD[nb]; hd.classList.remove('out', 'sw'); void hd.offsetWidth; hd.classList.add('sw'); };
+      if(first || !playing) put(); else { hd.classList.remove('sw'); hd.classList.add('out'); hdT = setTimeout(put, 190); } }   /* the old title leaves to the left, the new one arrives from the right */
     const prep = eio(ph(t, K.prep)), open = eio(ph(t, K.open)), Y = lerp(lerp(42, 40, prep), 31, open);
 
     /* ---- beat 1: the recording as the editor shows it. It plays, then the playhead runs on to the end ---- */
     const wIn = ph(t, K.wave), wOut = 1 - ph(t, K.waveOut);
     if(wOut > 0) for(let i = 0; i < LOUD.length; i++){ const a = cl(wIn * 1.25 - i / LOUD.length) * 4; if(a <= 0) continue; const v = Math.max(.5, +LOUD[i] / 9 * BH) * cl(a); g.globalAlpha = wOut; g.fillStyle = '#b9b9bd'; rr(X0 + i / LOUD.length * SW, Y + (BH - v) / 2, .26, v, .2); g.fill(); }
     g.globalAlpha = 1;
-    const sIn = eout(ph(t, K.shotIn)), fold = eio(ph(t, K.fold)), at = headAt(t), px = X0 + at * S0, headA = cl((t - 1.0) / .3) * (1 - eio(ph(t, K.headOut)));
+    const sIn = eout(ph(t, K.shotIn)), fold = eio(ph(t, K.fold)), at = headAt(t), px = X0 + at * S0, headA = cl((t - (K.play[0] - .5)) / .3) * (1 - eio(ph(t, K.headOut)));
     const [kx, ky, kT] = TUG(t), va = sIn * (1 - cl((fold - .85) / .15));
     /* the playhead, its usual size. After the frame has been drawn into it, it keeps its speed and dissolves */
     if(headA > 0 && t < K.b2){ g.globalAlpha = headA; g.fillStyle = '#e5322d'; g.fillRect(px * U - .75, (Y - 1.2) * U, 1.5, (BH + 2.4) * U); g.beginPath(); g.moveTo((px - .55) * U, (Y - 1.9) * U); g.lineTo((px + .55) * U, (Y - 1.9) * U); g.lineTo(px * U, (Y - 1.1) * U); g.fill();
@@ -346,38 +377,41 @@ function runPanel(root, opts){
       vid.style.width = FW * U + 'px'; vid.style.height = FH * U + 'px'; vid.style.transformOrigin = `${HOOKX * U}px ${FH * U}px`;
       vid.style.transform = `translate(${(kx - HOOKX) * U}px,${(ky - FH) * U}px) skewX(${lean.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
       const bl = (kT * .08 + fold * .8) * U; vid.style.filter = bl > .15 ? `blur(${bl.toFixed(1)}px)` : 'none'; vid.style.opacity = va;
-      const want = cl(t - K.play[0], 0, (vid.duration || 5.7) - .05); if(playing && t >= K.play[0] && t < K.fold[1]){ if(vid.paused) vid.play().catch(() => {}); if(Math.abs(vid.currentTime - want) > .3) vid.currentTime = want; } else { if(!vid.paused) vid.pause(); if(Math.abs(vid.currentTime - want) > .05) vid.currentTime = want; } }
+      const want = cl(t - K.play[0], 0, (vid.duration || 5.25) - .05); if(playing && t >= K.play[0] && t < K.fold[1]){ if(vid.paused) vid.play().catch(() => {}); if(Math.abs(vid.currentTime - want) > .3) vid.currentTime = want; } else { if(!vid.paused) vid.pause(); if(Math.abs(vid.currentTime - want) > .05) vid.currentTime = want; } }
     else { vid.style.opacity = 0; if(!vid.paused) vid.pause(); }
 
     /* ---- beat 2: one sentence, then the four parts; the timeline takes their colours ---- */
     const oOut = 1 - prep;
     if(t >= K.b2 && oOut > 0){
-      NAMES.forEach((nm, i) => { const r = cl((t - (K.row0 + i * K.rowGap)) / .45); if(r <= 0) return; const y0 = 18.4 + i * 4.6; g.globalAlpha = oOut;
-        g.beginPath(); g.arc((X0 + 1.6) * U, y0 * U, 1.6 * eback(r) * U, 0, 7); g.fillStyle = COL[i]; g.fill(); text(String(i + 1), X0 + 1.6, y0 + .05, 1.7, '#fff', 'center', 600);
-        g.globalAlpha = cl(r * 1.4 - .3) * oOut; text(nm, X0 + 4.4, y0 + (1 - eout(r)) * .8, 2.15, '#1c1c1e'); }); g.globalAlpha = 1; }
+      NAMES.forEach((nm, i) => { const y0 = 18.4 + i * 4.6;
+        { const tp = t - rowT(i); if(tp <= 0) return;   /* the numbered dot pops up where the part begins, is tossed up to its row and settles; then its label */
+          const pop = eback(cl(tp / .22)), u = cl((tp - .22) / .6), k = 2.3 * u - 1.3 * u * u, sy = Y + BH / 2, x = lerp(HOP[i], X0 + 1.6, u), y = sy + (y0 - sy) * k, land = cl((tp - .82) / .3);
+          g.globalAlpha = oOut; g.beginPath(); g.arc(x * U, y * U, 1.6 * pop * (1 + .14 * Math.sin(land * Math.PI)) * U, 0, 7); g.fillStyle = COL[i]; g.fill(); text(String(i + 1), x, y + .05, 1.7, '#fff', 'center', 600);
+          const r2 = cl((tp - .76) / .45); if(r2 > 0){ g.globalAlpha = cl(r2 * 1.4 - .3) * oOut; text(nm, X0 + 4.4, y0 + (1 - eout(r2)) * .8, 2.15, '#1c1c1e'); } return; }
+      }); g.globalAlpha = 1; }
 
     /* ---- beat 3: the bin, then the blocks; what's cleared out goes in, the timeline closes up and zooms to fit ---- */
-    const binS = eback(ph(t, K.bin)) * (1 - ein(ph(t, K.binOut)));
+    const binS = eback(ph(t, K.bin)) * (1 - ein(ph(t, BO)));
     let gulp = 0, len = SPAN;
-    K.st.forEach((q, k) => { const gq = cl((t - q.fly[1] + .3) / .5); if(gq > 0 && gq < 1) gulp = Math.max(gulp, Math.sin(gq * Math.PI)); const gw = ph(t, [q.word[1] - .12, q.word[1] + .3]); if(gw > 0 && gw < 1) gulp = Math.max(gulp, .7 * Math.sin(gw * Math.PI)); len = lerp(len, total(k + 1), eio(ph(t, q.close))); });
+    ST.forEach((q, k) => { const gq = cl((t - q.fly[1] + .3) / .5); if(gq > 0 && gq < 1) gulp = Math.max(gulp, Math.sin(gq * Math.PI)); const gw = ph(t, [q.word[1] - .12, q.word[1] + .3]); if(gw > 0 && gw < 1) gulp = Math.max(gulp, .7 * Math.sin(gw * Math.PI)); len = lerp(len, total(k + 1), eio(ph(t, q.close))); });
     bin(false, binS, gulp);
     let right = X0 + SW;
     const reUp = eout(ph(t, K.re.up)), reGo = eio(ph(t, K.re.go)), reDown = eio(ph(t, K.re.down));
     if(t >= K.b2) BL.forEach(s => {
       if(!s.out && t >= K.c0) return;
-      const born = s.part < 0 ? K.air[0] + s.a / SPAN * .3 : K.part0 + s.part * K.partGap + s.a / SPAN * .45, grow = cl((t - born) / .4); if(grow <= 0) return;
+      const born = s.part < 0 ? K.air[0] + s.a / SPAN * .3 : partT(s.part) + s.a / SPAN * .45, grow = cl((t - born) / (s.part < 0 ? .4 : .3)); if(grow <= 0) return;
       let [x, w] = RAW[s.i], y = Y, alpha = 1, sc = 1;
       const L = [RAW, C1, C2, C3];
-      K.st.forEach((q, k) => { if(s.out && s.out <= k + 1) return; const a = L[k], c = L[k + 1]; if(!c[s.i] || t < q.close[0]) return; const pc = eio(ph(t, q.close)); x = lerp(a[s.i][0], c[s.i][0], pc); w = lerp(a[s.i][1], c[s.i][1], pc); });
+      ST.forEach((q, k) => { if(s.out && s.out <= k + 1) return; const a = L[k], c = L[k + 1]; if(!c[s.i] || t < q.close[0]) return; const pc = eio(ph(t, q.close)); x = lerp(a[s.i][0], c[s.i][0], pc); w = lerp(a[s.i][1], c[s.i][1], pc); });
       if(!s.out && open > 0){ x = lerp(C3[s.i][0], Z3[s.i][0], open); w = lerp(C3[s.i][1], Z3[s.i][1], open); }
-      if(s.out){ const q = K.st[s.out - 1], dl = (x - X0) / SW * .45, up = eout(cl((ph(t, q.lift) - dl) / .55)), fl = eio(cl((ph(t, q.fly) - dl) / .55));
+      if(s.out){ const q = ST[s.out - 1], dl = (x - X0) / SW * .45, up = eout(cl((ph(t, q.lift) - dl) / .55)), fl = eio(cl((ph(t, q.fly) - dl) / .55));
         if(fl >= 1) return; y = Y - 6.5 * up; if(fl > 0){ const tx = BX - w * .12, ty = BT + .9, mx = lerp(x, tx, .55), my = BT - 7.5, u = fl; x = (1 - u) * (1 - u) * x + 2 * u * (1 - u) * mx + u * u * tx; y = (1 - u) * (1 - u) * y + 2 * u * (1 - u) * my + u * u * ty; sc = 1 - .76 * u; alpha = 1 - cl((u - .9) / .1); }
         if(s.out === 2 && up > 0) alpha *= lerp(1, .72, up); }
       else if(t >= K.re.up[0]){ const to = RE[s.i]; if(movers.has(s.i)){ y = Y - 6.2 * reUp * (1 - reDown); x = lerp(x, to[0], reGo); } else x = lerp(x, to[0], eio(cl((ph(t, K.re.go) - .1) / .8))); }
       if(!s.out) right = s.i === kept[kept.length - 1].i ? x + w : right;
       block(s, x + w * (1 - sc) / 2, y + BH * (1 - sc) / 2, w * sc, BH * sc, alpha, eback(grow)); });
     /* the word for what's going in: it sits above the bin, then drops in too */
-    K.st.forEach((q, k) => { if(t < q.lift[0] - .1 || t >= q.word[1]) return; const a = cl((t - q.lift[0] + .1) / .3), d = ein(ph(t, q.word)); g.save(); g.globalAlpha = a * (1 - cl((d - .8) / .2)); g.translate(BX * U, lerp(BT - 3.6, BT + 1, d) * U); g.scale(1 - .7 * d, 1 - .7 * d);
+    ST.forEach((q, k) => { if(t < q.lift[0] - .1 || t >= q.word[1]) return; const a = cl((t - q.lift[0] + .1) / .3), d = ein(ph(t, q.word)); g.save(); g.globalAlpha = a * (1 - cl((d - .8) / .2)); g.translate(BX * U, lerp(BT - 3.6, BT + 1, d) * U); g.scale(1 - .7 * d, 1 - .7 * d);
       g.font = `500 ${(2.3 * U).toFixed(1)}px Inter, -apple-system, system-ui, sans-serif`; g.fillStyle = '#55565c'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(WORDS[k], 0, 0); g.restore(); });
     bin(true, binS, gulp);
     /* ---- beat 5: cut like crazy. Each run of the playhead is a round of cuts: pieces fly off as it reaches them, a few lines drop back in ---- */
@@ -400,15 +434,15 @@ function runPanel(root, opts){
         g.globalAlpha = cl((t - q[0]) / .06) * (1 - cl((t - q[1]) / .08)); g.fillStyle = '#e5322d'; g.fillRect(hx * U - .75, (Y - 1.2) * U, 1.5, (BH + 2.4) * U);
         g.beginPath(); g.moveTo((hx - .55) * U, (Y - 1.9) * U); g.lineTo((hx + .55) * U, (Y - 1.9) * U); g.lineTo(hx * U, (Y - 1.1) * U); g.fill(); g.globalAlpha = 1; }); }
     /* how much footage there is */
-    const la = cl((t - 1.0) / .4) * (t >= K.b6 ? 1 - Math.max(eio(ph(t, K.za.in)) * (1 - eio(ph(t, K.za.out))), eio(ph(t, K.zb.in)) * (1 - eio(ph(t, K.zb.out)))) : 1); if(t >= K.b6){ len = REAL[5]; const L6 = lay6(t); right = L6.x0 + L6.w; } const yR = t >= K.b8 ? Y + 13 * eio(ph(t, K.fin.in)) : Y, laF = la * (t >= K.b8 ? 1 - eio(ph(t, [K.fin.fold[0], K.fin.fold[0] + .4])) : 1); if(laF > 0){ g.globalAlpha = laF; text(mmss(len), t >= K.re.up[0] && t < K.c0 ? X0 + SW : right, yR + BH + 2.4, 1.9, '#8b8b8f', 'right'); g.globalAlpha = 1; }
+    const la = cl((t - .3) / .4) * (t >= K.b6 ? 1 - Math.max(eio(ph(t, K.za.in)) * (1 - eio(ph(t, K.za.out))), eio(ph(t, K.zb.in)) * (1 - eio(ph(t, K.zb.out)))) : 1); if(t >= K.b6){ len = REAL[5]; const L6 = lay6(t); right = L6.x0 + L6.w; } const yR = t >= K.b8 ? Y + 13 * eio(ph(t, K.fin.in)) : Y, laF = la * (t >= K.b8 ? 1 - eio(ph(t, [K.fin.fold[0], K.fin.fold[0] + .4])) : 1); if(laF > 0){ g.globalAlpha = laF; text(mmss(len), t >= K.re.up[0] && t < K.c0 ? X0 + SW : right, yR + BH + 2.4, 1.9, '#8b8b8f', 'right'); g.globalAlpha = 1; }
   };
-  const ui = () => { if(!sk) return; sk.value = t; tl.textContent = (t - T0).toFixed(1) + ' / ' + (T1 - T0).toFixed(1) + ' s'; pp.textContent = playing ? 'Pause' : 'Play'; };
-  const loop = now => { if(playing && vis){ t += Math.min(.1, (now - last) / 1000); if(t >= T1) t = T0; } last = now; frame(); ui(); raf = requestAnimationFrame(loop); };
+  const ui = () => { if(!sk) return; sk.value = tc; tl.textContent = (tc - T0).toFixed(1) + ' / ' + (T1 - T0).toFixed(1) + ' s'; pp.textContent = playing ? 'Pause' : 'Play'; };
+  const loop = now => { if(playing && vis){ tc += Math.min(.1, (now - last) / 1000); if(tc >= T1) tc = T0; } last = now; frame(); ui(); raf = requestAnimationFrame(loop); };
   let vis = true; const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; if(!vis){ [vid, pv, mn, fv].forEach(v => { if(!v.paused) v.pause(); }); } }); io.observe(el);
-  if(sk){ sk.min = T0; sk.max = T1; sk.step = .05; pp.onclick = () => { playing = !playing; }; sk.oninput = () => { playing = false; t = +sk.value; }; }
-  sb.onclick = () => { const on = sb.getAttribute('aria-pressed') !== 'true'; sb.setAttribute('aria-pressed', String(on)); pv.muted = !on; fv.muted = !on; };
+  if(sk){ sk.min = T0; sk.max = T1; sk.step = .05; pp.onclick = () => { playing = !playing; }; sk.oninput = () => { playing = false; tc = +sk.value; }; }
+  sb.onclick = () => { const on = sb.getAttribute('aria-pressed') !== 'true'; sb.setAttribute('aria-pressed', String(on)); vid.muted = !on; pv.muted = !on; fv.muted = !on; };
   fit(); const ro = new ResizeObserver(fit); ro.observe(el); if(!playing) t = T1 - .5; last = performance.now(); raf = requestAnimationFrame(loop);
-  return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); vid.pause(); pv.pause(); mn.pause(); fv.pause(); };
+  return () => { cancelAnimationFrame(raf); clearTimeout(hdT); ro.disconnect(); io.disconnect(); vid.pause(); pv.pause(); mn.pause(); fv.pause(); };
 }
 const livePanel = (attrs = '', bare = false, base = '') => `<div class="live" ${attrs}><div class="pn"><canvas></canvas><div class="dash"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="hd"></span><video muted playsinline preload="auto" src="${base}raw.mp4"></video><video class="mn" muted playsinline preload="auto" src="${base}minis.mp4"></video><div class="pv"><video muted playsinline preload="auto" src="${base}punch.mp4"></video><i class="cb"></i></div><div class="pv fv"><video muted playsinline preload="auto" src="${base}final.mp4"></video></div><button type="button" class="sb" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path class="on" d="M15 9.2a4 4 0 010 5.6M17.4 6.9a7.3 7.3 0 010 10.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="off" d="M15.2 9.6l5 4.8m0-4.8l-5 4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><i class="cur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v17l4.6-4.2 3 6.6 2.8-1.3-3-6.5 6.2-.2z" fill="#1c1c1e" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><b></b></i></div>
   ${bare ? '' : `<div class="ctl"><button type="button" class="pp">Pause</button><input class="sk" type="range" min="0" value="0" aria-label="Move through the animation"><span class="tl"></span></div>`}</div>`;
