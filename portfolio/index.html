@@ -81,14 +81,12 @@ html.js body.in .ar.dr{animation-name:drop;animation-duration:.7s}
 .nc.n2{transform:translateY(11px) scale(.94);background:rgba(250,250,250,.94);box-shadow:0 10px 30px rgba(35,61,56,.10)}
 .nums.fan .n2{transform:translateY(74px)}
 
-/* my role, exploded */
-/* my role: a card that opens the dark band. The final video's first frame comes apart into its real layers, says each line of the role inside the card, then folds back */
 /* ---------- Recent: a row of cards that slides sideways, after the "Latest Work" row on marvinschwaibold.com (studied Dec 18).
    What it takes from his: the card in focus is full size and its neighbours sit at 88%, by how far each centre is from the
    middle of the screen (full size there, 88% from 42% of the screen's width away); the row catches softly with each card in
    the middle; a small mark top right, the name bottom left over a dark fade. A wide card (3:2) from 600px, a tall one (6:7)
    on a phone. The row starts on the text margin, so "Recent" and the first card share an edge. ---------- */
-.rec{margin:0 0 72px}
+.rec{margin:0 0 104px}
 .recrow{--cw:min(300px,calc(100vw - 88px));--edge:var(--pad);display:grid;grid-auto-flow:column;grid-auto-columns:var(--cw);gap:8px;align-items:start;
   overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;padding:20px var(--edge) 12px;scroll-padding-inline:var(--edge);scrollbar-width:none;overscroll-behavior-x:contain}
 .recrow::-webkit-scrollbar{display:none}
@@ -111,11 +109,28 @@ html.js body.in .ar.dr{animation-name:drop;animation-duration:.7s}
 /* the film's thumbnail in its card. a (the default): edge to edge from the top, its foot running into black where the name sits
    (a phone's taller card trims its sides a little). b and c: the whole thumbnail, floating; c lays it over a blurred copy of itself */
 .rcd .bl{position:absolute;left:-12%;top:-12%;width:124%;height:124%;object-fit:cover;opacity:0}
-.rcd .th{position:absolute;display:block;left:16px;top:calc(50% - 40px);width:calc(100% - 32px);height:auto;translate:0 -50%;border-radius:8px;box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08);transition:scale .7s cubic-bezier(.2,.8,.2,1)}
-.rcd[data-thumb=c] .bl{opacity:1}
-.rcd[data-thumb=a] .rcc{background:#000}
-.rcd[data-thumb=a] .rcc::after{display:none}
-.rcd[data-thumb=a] .th{left:50%;top:0;width:auto;height:72%;max-width:none;translate:-50% 0;border-radius:0;box-shadow:none;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
+.rcd .th{position:absolute;display:block;left:16px;top:calc(50% - 40px);width:calc(100% - 32px);aspect-ratio:16/9;translate:0 -50%;border-radius:8px;box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08);transition:scale .7s cubic-bezier(.2,.8,.2,1)}
+.rcd .th img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.rcd[data-thumb=c] .bl,.rcd[data-thumb=e] .bl{opacity:1}
+/* d, e, f: as it looks on YouTube. The film's length sits on the thumbnail and its numbers under the name (d on black, e over the
+   blurred copy, f edge to edge with the numbers as one quiet line). The numbers are read from media/recent/unplug-stats.json */
+.dur{display:none;position:absolute;right:6px;bottom:6px;padding:2px 5px;border-radius:5px;background:rgba(0,0,0,.78);color:#fff;font:500 12px/1.3 -apple-system,BlinkMacSystemFont,system-ui,Inter,sans-serif;font-style:normal;font-variant-numeric:tabular-nums}
+.rcs{display:none;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:8px;font-size:14px;line-height:1.3;color:rgba(255,255,255,.72);text-shadow:none;font-variant-numeric:tabular-nums}
+.rcs .sv{margin-right:2px}
+.rcs .sd,.rcs .sl,.rcs .sm{display:none}
+.rcs .chp{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px 0 9px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-weight:500;font-size:13px}
+.rcs svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.rcd[data-thumb=d] .rcs,.rcd[data-thumb=e] .rcs,.rcd[data-thumb=f] .rcs{display:flex}
+.rcd[data-thumb=d] .dur,.rcd[data-thumb=e] .dur{display:block}
+.rcd[data-thumb=d] .th,.rcd[data-thumb=e] .th{top:calc(50% - 37px)}
+.rcd[data-thumb=f] .rcs{display:block;margin-top:4px;font-size:13.5px;white-space:nowrap}
+.rcd[data-thumb=f] .rcs .chp{display:none}
+.rcd[data-thumb=f] .rcs .sl,.rcd[data-thumb=f] .rcs .sm{display:inline}
+.rcd[data-thumb=f] .rcs .sl::before,.rcd[data-thumb=f] .rcs .sm::before{content:" · "}
+.rcd[data-thumb=a] .rcc,.rcd[data-thumb=f] .rcc{background:#000}
+.rcd[data-thumb=a] .rcc::after,.rcd[data-thumb=f] .rcc::after{display:none}
+.rcd[data-thumb=a] .th,.rcd[data-thumb=f] .th{left:50%;top:0;width:auto;height:72%;translate:-50% 0;border-radius:0;box-shadow:none;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
+.rcd[data-thumb=f] .th{height:64%}
 @media (hover:hover){.rcd[data-open]:hover .th{scale:1.025}.rcd[data-open]:hover .e1{transform:translate(1.5px,-1.5px)}.rcd[data-open]:hover .e2{transform:translate(-1.5px,1.5px)}}
 .rcd[data-open]:active .th{scale:.99}
 .rec .recsw{margin:4px auto 0}
@@ -124,77 +139,28 @@ html.js body.in .ar.dr{animation-name:drop;animation-duration:.7s}
   .rcd{aspect-ratio:3/2}
   .rcc{border-radius:20px;clip-path:inset(0 round 20px)}
   .rcd .th{left:13%;width:74%;top:calc(50% - 30px);border-radius:10px}
-  .rcd[data-thumb=a] .th{left:0;width:100%;height:auto;translate:none;-webkit-mask-image:linear-gradient(#000 90%,transparent);mask-image:linear-gradient(#000 90%,transparent)}
+  .rcd[data-thumb=d] .th,.rcd[data-thumb=e] .th{left:17%;width:66%;top:calc(50% - 38px)}
+  .rcd[data-thumb=a] .th,.rcd[data-thumb=f] .th{left:0;width:100%;height:auto;translate:none;-webkit-mask-image:linear-gradient(#000 90%,transparent);mask-image:linear-gradient(#000 90%,transparent)}
+  .rcd[data-thumb=f] .th{-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
+  .rcd[data-thumb=f] .rct{bottom:28px}
+  .rcs .sd{display:inline}
+  .rcd[data-thumb=f] .rcs{font-size:15px}
 }
 @media (min-width:1000px){
   .rct{left:40px;right:40px;bottom:40px}
   .rcx{right:18px;top:18px}
   .rcp{left:20px;top:20px}
   .rcd .th{top:calc(50% - 40px)}
+  .rcd[data-thumb=d] .th,.rcd[data-thumb=e] .th{left:15%;width:70%;top:calc(50% - 44px)}
+  .dur{right:8px;bottom:8px;font-size:13px}
+  .rcd[data-thumb=f] .rct{bottom:30px}
 }
 @media (prefers-reduced-motion:reduce){.rcp i{animation:none}}
-.rband{margin-bottom:104px}
-.role{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0}
-.rstage{position:relative;border-radius:16px;overflow:hidden;background:#161618;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
-.rstage::after{content:"";position:absolute;inset:auto 0 0;height:44%;background:linear-gradient(transparent,rgba(0,0,0,.66));pointer-events:none}
-.stage3d{height:400px;perspective:1000px;display:grid;place-items:center}
-.planes{position:relative;width:min(66%,360px);aspect-ratio:16/9;margin-top:-52px;transform-style:preserve-3d}
-.pl{position:absolute;inset:0;border-radius:5px;outline:1px solid transparent;outline-offset:-1px;transition:outline-color .35s,opacity .35s}
-.pl.base{background:#222}
-.pl img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
-.pl .it{position:absolute;display:block;height:auto;transition:opacity .3s}
-.pl.base img.b0{opacity:0;transition:opacity .4s}
-.role.p0 .pl.base img.b0{opacity:1}
-/* --g: how much glass shows, 1 when open, 0 by the time the stack is nearly shut (set with the spring), so no grey panes sit on the landed picture */
-.role.exp .pl:not(.base){background-color:rgba(255,255,255,calc(.05*var(--g,1)));box-shadow:0 0 0 1px rgba(255,255,255,calc(.2*var(--g,1)))}
-.role.lit .pl:not(.hl){opacity:.34}
-.role.lit .pl.base:not(.hl){opacity:.6}
-.pl.hl{outline-color:rgba(255,255,255,.95)}
-.role.exp .pl.hl:not(.base){background-color:rgba(255,255,255,calc(.1*var(--g,1)))}
-/* the finish: as it folds, the title and cards go back into the picture (the name tag stays: it is on screen when the film starts);
-   the footage sheet has quietly become the film's first frame (.p0), so the film starts from the very picture that landed */
-.role.shut .pl .it:not(.keep){opacity:0}
-.role.fold .pl.x{opacity:0!important}   /* the cuts and the sources leave as soon as it starts to fold */
-.rvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:5px;opacity:0;pointer-events:none;transform:translateZ(1px);transition:opacity .18s}
-.role.fin .rvid{opacity:1;transition:opacity .25s}
-.rpill,.rco{font:600 10px/1 -apple-system,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;font-style:normal;color:#fff;background:rgba(255,255,255,.18);border-radius:4px;padding:3px 5px;white-space:nowrap}
-.rpill{position:absolute;left:14px;top:14px;z-index:1;border-radius:999px;padding:5px 9px;font-size:11px;background:rgba(255,255,255,.14)}
-.rco{margin-left:8px;vertical-align:2px}
-.rcap{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;margin:0;color:#fff;pointer-events:none}
-.rcl{display:block;font-size:17px;line-height:1.3;max-width:27em;text-wrap:pretty}
-.rcl .rch{opacity:.7}
-.rcl.num{padding-left:1.25em;text-indent:-1.25em}
-.rcl .rcn{display:inline-block;width:1.25em;text-indent:0;opacity:.55;font-variant-numeric:tabular-nums}
-@keyframes rsay{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-.rcl.in{animation:rsay .32s cubic-bezier(.215,.61,.355,1) both}
-@keyframes rland{from{opacity:0;transform:translateY(14%) scale(.92)}to{opacity:1;transform:none}}
-.role.go .pl .it{animation:rland .5s cubic-bezier(.2,1.5,.4,1) both;animation-delay:var(--d,0s)}
-.rpm{margin:0;font-size:15px}
-/* preview only: the switches for trying timings */
+/* small switches for trying options on the preview (never on the live site) */
 .rsw{margin:6px 0 0;font-size:12px;color:rgba(255,255,255,.55)}
 .rsw p{margin:0 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .rsw button{font:inherit;color:#fff;background:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 13px;cursor:pointer}
 .rsw button.on{background:#fff;color:#111;border-color:#fff;font-weight:600}
-/* the lines as a list: for screen readers always, and on screen when motion is turned off (nothing plays then) */
-.rlist{list-style:none;margin:0;padding:0;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.rlist li{padding:3px 0}
-.rlist li .g{margin-left:6px}
-@media (min-width:640px){
-  .stage3d{height:420px}
-  .planes{width:min(56%,400px)}
-}
-@media (min-width:1000px){
-  .role{gap:16px}
-  .stage3d{height:500px}
-  .planes{width:min(47%,390px)}
-  .rcap{left:22px;right:22px;bottom:20px}
-  .rpill{left:20px;top:20px}
-}
-@media (prefers-reduced-motion:reduce){
-  .role.go .pl .it{animation:none}
-  .rcap{display:none}
-  .rlist{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;list-style:decimal;padding-left:1.3em}
-  .rlist li::marker{color:var(--grey)}
 }
 .badge{display:inline-block;font:600 10px/1 -apple-system,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:4px;padding:3px 5px;margin-right:8px;vertical-align:2px}
 /* the label column fits the longest label, "Title and thumbnail by", on one line */
@@ -294,7 +260,7 @@ blockquote cite{display:block;margin-top:4px;font-style:normal;color:var(--grey)
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
 
 /* ===== pass 4 ===== */
-#player,#role,#nums,#reels,#sift,#reelsh,#ana,#gfx,#about,#contact{scroll-margin-top:72px}
+#player,#recent,#nums,#reels,#sift,#reelsh,#ana,#gfx,#about,#contact{scroll-margin-top:72px}
 
 /* the hour card gets room before the dark band */
 .sheet.one{padding-bottom:64px}
@@ -389,7 +355,7 @@ blockquote{margin-bottom:40px}
    so the card growing into the story is one continuous move */
 .ana{margin-top:72px}
 /* Take Sifter: a light card on the dark band; its cover is the idea itself, moving: takes as recorded, then grouped by idea.
-   It sits after My role; the Reels heading keeps the space it had (104px) below it */
+   It sits after Recent; the Reels heading keeps the space it had (104px) below it */
 .sift{margin-bottom:104px}
 .cv.ts{margin:0;background:#f5f5f6;color:#1c1c1e;aspect-ratio:16/10;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
 .cv.ts::after{display:none}
@@ -514,9 +480,10 @@ body.preview #pv{display:block}
   <div class="recrow" id="recrow" role="group" aria-label="Recent work. Slide sideways, or use the arrow keys." tabindex="0">
    <button type="button" class="rcd" id="rc1" data-thumb="a" data-open="unplug/" data-flood="#121214" data-name="Unfortunately, We Can't Just Unplug It" aria-haspopup="dialog" aria-label="Unfortunately, We Can't Just Unplug It. Open it to see my role in the film.">
     <span class="rcc">
-     <span class="rcm"><img class="bl" src="media/recent/unplug-thumb-blur.jpg" alt=""><img class="th" src="media/recent/unplug-thumb-960.jpg" width="960" height="540" alt="The film's thumbnail: Nate Soares at his desk giving a thumbs up, under the words A.I. Doom, Answered"></span>
+     <span class="rcm"><img class="bl" src="media/recent/unplug-thumb-blur.jpg" alt=""><span class="th"><img src="media/recent/unplug-thumb-960.jpg" width="960" height="540" alt="The film's thumbnail: Nate Soares at his desk giving a thumbs up, under the words A.I. Doom, Answered"><i class="dur" aria-hidden="true">15:53</i></span></span>
      <span class="rcx ca ex" aria-hidden="true"><svg viewBox="0 0 18 18"><path class="e1" d="M10.5 3h4.5v4.5"/><path class="e2" d="M7.5 15H3v-4.5"/></svg></span>
-     <span class="rct"><b>Unfortunately, We Can’t Just Unplug It</b></span>
+     <span class="rct"><b>Unfortunately, We Can’t Just Unplug It</b>
+      <span class="rcs" id="rcs" data-views="283832" data-likes="4011" data-comments="763" hidden><span class="sv"><span data-n="views">283K</span> views</span><span class="sd"> · Nov 16, 2026</span><span class="sl"><span data-n="likes">4K</span> likes</span><span class="sm"><span data-n="comments">763</span> comments</span><span class="chp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7.2 7.6 2.3c.9 0 1.6.7 1.6 1.6l-.3 2.3h3.2c.8 0 1.4.7 1.2 1.5l-.9 4.3c-.1.6-.6 1-1.2 1H5M5 7.2V13M5 7.2H2.6V13H5"/></svg><span data-n="likes">4K</span></span><span class="chp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7.6H7.4L4.6 13.4v-2.3H2.5z"/></svg><span data-n="comments">763</span></span></span></span>
     </span>
    </button>
    <div class="rcd" id="rc2" role="group" aria-label="Most Asked Questions Part 2. In progress.">
@@ -526,31 +493,6 @@ body.preview #pv{display:block}
      <span class="rct"><b>Most Asked Questions Part&nbsp;2</b></span>
     </span>
    </div>
-  </div>
- </div>
- <div class="wide rband">
-  <div class="role" id="role">
-   <div class="rstage"><span class="rpill">My role</span>
-    <div class="stage3d"><div class="planes" id="planes">
-    <div class="pl base" data-g="0"><img class="bg" src="media/role/plate.jpg" alt="The opening of the film: Nate Soares at his desk, the title and the ten questions around him"><img class="bg b0" src="media/role/plate0.jpg" alt=""></div>
-    <div class="pl x" data-g="1"><img class="bg" src="media/role/cuts.png" alt=""></div>
-    <div class="pl x" data-g="2"><img class="bg" src="media/role/research.png" alt=""></div>
-    <div class="pl" data-g="3 4"><img class="it keep" src="media/role/name.png" alt="" style="left:2.917%;top:7.037%;width:11.146%;--d:0.000s"><img class="it" src="media/role/t_most.png" alt="" style="left:25.312%;top:5.926%;width:11.458%;--d:0.000s"><img class="it" src="media/role/t_asked.png" alt="" style="left:36.979%;top:5.741%;width:14.479%;--d:0.417s"><img class="it" src="media/role/t_questions.png" alt="" style="left:51.667%;top:5.741%;width:23.125%;--d:0.709s"><img class="it" src="media/role/t_about.png" alt="" style="left:52.812%;top:13.519%;width:9.062%;--d:0.709s"><img class="it" src="media/role/t_ai.png" alt="" style="left:61.771%;top:13.519%;width:3.854%;--d:0.709s"><img class="it" src="media/role/t_doom.png" alt="" style="left:65.521%;top:13.333%;width:9.375%;--d:0.709s"></div>
-    <div class="pl" data-g="3 4"><img class="it" src="media/role/q03.png" alt="" style="left:1.979%;top:17.222%;width:20.729%;--d:0.959s"><img class="it" src="media/role/q01.png" alt="" style="left:81.667%;top:21.296%;width:15.208%;--d:1.084s"><img class="it" src="media/role/q02.png" alt="" style="left:3.125%;top:32.778%;width:19.896%;--d:1.168s"></div>
-    <div class="pl" data-g="3 4"><img class="it" src="media/role/q09.png" alt="" style="left:77.604%;top:36.481%;width:20.417%;--d:1.251s"><img class="it" src="media/role/q07.png" alt="" style="left:1.979%;top:48.148%;width:25.417%;--d:1.376s"><img class="it" src="media/role/q10.png" alt="" style="left:81.146%;top:51.852%;width:15.729%;--d:1.418s"></div>
-    <div class="pl" data-g="3 4"><img class="it" src="media/role/q04.png" alt="" style="left:3.125%;top:63.148%;width:30.938%;--d:1.460s"><img class="it" src="media/role/q08.png" alt="" style="left:71.667%;top:67.222%;width:26.354%;--d:1.543s"><img class="it" src="media/role/q06.png" alt="" style="left:1.979%;top:78.889%;width:23.229%;--d:1.585s"><img class="it" src="media/role/q05.png" alt="" style="left:78.646%;top:82.593%;width:18.229%;--d:1.627s"></div>
-    <video class="rvid" src="media/role/finish.mp4" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>
-    </div></div>
-    <p class="rcap" aria-hidden="true"><span class="rcl">Unfortunately, We Can’t Just Unplug It</span></p>
-   </div>
-   <ol class="rlist">
-    <li>Footage of Nate <span class="g">the team</span></li>
-    <li>Editing and pacing on three sections <span class="g">me</span></li>
-    <li>Supporting research <span class="g">me</span></li>
-    <li>All graphics <span class="g">me</span></li>
-    <li>All motion <span class="g">me</span></li>
-   </ol>
-   <p class="g rpm">And project manager for parts of the production.</p>
   </div>
  </div>
  <div class="wide sift" id="sift"><button class="cv ts" id="tcard" aria-haspopup="dialog" aria-label="Take Sifter. Structure the footage in the order of the argument, not the order it was recorded. Try it!"><span class="ca ex" aria-hidden="true"><svg viewBox="0 0 18 18"><path class="e1" d="M10.5 3h4.5v4.5"/><path class="e2" d="M7.5 15H3v-4.5"/></svg></span><span class="tt"><b>Take Sifter</b><span class="mono">Structure the footage in the order of the argument, not the order it was recorded. Try it!</span></span><span class="tsv" aria-hidden="true"></span></button></div>
@@ -688,125 +630,21 @@ if(PREVIEW) document.body.classList.add('preview');
   addEventListener('popstate', e => { const id = e.state && e.state.recent, c = id && cards.find(x => x.id === id && x.dataset.open); if(c && !cur) show(c, true); else if(!c && cur){ pushed = false; hide(true); } });
   addEventListener('keydown', e => { if(e.key === 'Escape' && cur) hide(); });
 
-  /* preview only: three ways for the thumbnail to live in the first card (never on the live site) */
-  if(PREVIEW){ const c1 = $('#rc1'), opts = [['a', 'Edge to edge'], ['b', 'Whole, floating'], ['c', 'Whole, on its own blur']];
-    let v = (location.search.match(/[?&]thumb=([abc])/) || [])[1]; try{ v = v || localStorage.getItem('recentThumb'); }catch(e){}
+  /* the film's numbers on its card: the ones written into the page, then the latest from the stats file if it can be read */
+  { const box = $('#rcs'), short = n => n >= 1e6 ? (Math.floor(n / 1e5) / 10) + 'M' : n >= 1e4 ? Math.floor(n / 1e3) + 'K' : n >= 1e3 ? (Math.floor(n / 100) / 10) + 'K' : String(n);
+    const put = d => ['views', 'likes', 'comments'].forEach(k => { const n = +d[k]; if(n > 0) $$(`[data-n=${k}]`, box).forEach(e => e.textContent = short(n)); });
+    box.hidden = false; put(box.dataset);
+    fetch(HERE + 'media/recent/unplug-stats.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => d && put(d)).catch(() => {}); }
+
+  /* preview only: ways for the thumbnail to live in the first card (never on the live site) */
+  if(PREVIEW){ const c1 = $('#rc1'), opts = [['a', 'Edge to edge'], ['b', 'Whole, floating'], ['c', 'Whole, on its own blur'], ['d', 'YouTube look, on black'], ['e', 'YouTube look, on its own blur'], ['f', 'Edge to edge, with the numbers']];
+    let v = (location.search.match(/[?&]thumb=([a-f])/) || [])[1]; try{ v = v || localStorage.getItem('recentThumb'); }catch(e){}
     if(opts.some(o => o[0] === v)) c1.dataset.thumb = v;
     const sw = document.createElement('div'); sw.className = 'wrap rsw recsw';
     sw.innerHTML = '<p>Preview only · thumbnail ' + opts.map(o => `<button type="button" data-v="${o[0]}">${o[1]}</button>`).join('') + '</p>';
     const mark = () => $$('button', sw).forEach(b => { const on = c1.dataset.thumb === b.dataset.v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     sw.onclick = e => { const b = e.target.closest('button'); if(!b) return; c1.dataset.thumb = b.dataset.v; try{ localStorage.setItem('recentThumb', b.dataset.v); }catch(e){} mark(); };
     mark(); $('#recent').appendChild(sw); }
-}
-
-/* ---------- my role: the frame comes apart into its layers ---------- */
-{
-  /* A frame from the final video's opening (0:04), in its real layers. It plays on its own clock, however the page is scrolled:
-     - it starts as soon as the still picture is wholly on screen, at any scroll speed, tilting and coming apart;
-     - the lines of the role are then said one at a time inside the card, each lighting its sheets from the bottom up
-       and staying long enough to read (HOLD);
-     - on "All motion" the title and the ten cards land again, in the film's own order and timing (start frames from the
-       project file);
-     - then the sheets fold back, the title and cards going back into the picture, and the folded frame plays three
-       seconds of the final video itself (media/role/finish.mp4: its title and cards landing). Neither join shows:
-       the footage sheet has two stills, the film's first frame (plate0.jpg, swapped in under the glass during
-       "All motion") and its last (plate.jpg, the frame the sheets are made from), so the film starts from the
-       picture that landed and ends on the picture that comes apart. The film plays once the fold has come to rest.
-       set.finish 'film5' (the default): "All motion" is not replayed in the open stack; the title and cards lift off the
-       sheets, the stack folds, and the film's own landing is line 5. 'after': the replay first, then the fold and the film;
-     - LOOP: it then comes apart again, for as long as it is on screen.
-     It starts over from the top once the card has left the screen.
-     The move is a spring worked out from the clock (the same on every screen). It stops on its mark with no recoil
-     (set.settle 'none', Tanner's lean, and how Marvin lands anything big); 'open' and 'both' let it go a little past.
-     On the preview only, switches under the card flip these (PREVIEW; never on the live site).
-     The hour figure above used to wait for this block to finish. It comes first on the page now, so it is told straight away. */
-  const box = $('#role'); box.dataset.filled = 1; dispatchEvent(new Event('rolefilled'));
-  const LINES = [['Footage of Nate', '', 'the team'], ['Editing and pacing on three sections', '', 'me'], ['Supporting research', 'sources for the cards', 'me'],
-    ['All graphics', 'the title, ten cards', 'me'], ['All motion', 'each lands on its beat', 'me']];
-  const HOLD = [1000, 1400, 1400, 1300, 2300], OPEN = 1000, SHUT = 850, CLIP_AT = {film5: 420, after: 800}, BLUR = 2.5, LANDED = 2.7, REST = 1400, TICK = 1000 / 60;
-  /* [damping, speed] of the spring. Damping 1 stops dead on the mark; .7 goes about 5% past, .75 about 3% */
-  const SPR = {open: {both: [.7, 5.2], open: [.7, 5.2], none: [1, 6.5]}, shut: {both: [.75, 7.5], open: [1, 9], none: [1, 9]}};
-  const BUMP = {none: [.05, .553], open: [.08, .74], both: [.08, .74]};   /* the lit sheet's lift: [pull, drag]; 'none' stops dead */
-  const set = {timing: 'loop', settle: 'none', finish: 'film5', blur: 'on'};
-  const stage = $('.rstage', box), planes = $('#planes'), pls = $$('.pl', planes), line = $('.rcl', box), vid = $('.rvid', box), s3d = $('.stage3d', box), n = pls.length, END = LINES.length;
-  const inG = (p, h) => p.dataset.g.split(' ').includes(String(h));
-  let x = 0, run = false, cur = -1, phase = 'idle', ph = 0, shown = 0, prev = 0, acc = 0, seen = false, gone = true, ended = false, up = 0, rewound = false;
-  let s0 = 0, s1 = 0, sT = 0, sZ = 1, sW = 6.5, live = false, kind = '', lastX = 0;          /* the spring: from, to, start time, damping, speed */
-  const bump = pls.map(() => ({x: 0, v: 0}));
-  function say(h){ const on = h >= 0 && h < END;
-    line.innerHTML = on ? `<span class="rcn">${h + 1}</span>` + LINES[h][0] + (LINES[h][1] ? ` <span class="rch">· ${LINES[h][1]}</span>` : '') + `<i class="rco">${LINES[h][2]}</i>` : h >= END ? 'The final video' : 'Unfortunately, We Can’t Just Unplug It';
-    line.classList.toggle('num', on);
-    if(!RM && h >= 0){ line.classList.remove('in'); void line.offsetWidth; line.classList.add('in'); } }
-  function light(h, replay = true){ const on = h >= 0 && h < END; box.classList.toggle('lit', on); pls.forEach(p => p.classList.toggle('hl', on && inG(p, h))); say(h);
-    if(h === 4 && replay && !RM){ box.classList.remove('go'); void box.offsetWidth; box.classList.add('go', 'p0'); } }
-  function apply(){ const e = x, f = Math.max(e, 0), sp = planes.offsetWidth * .56, gap = sp / (n - 1);   /* e may run a little past 0 or 1; the sheets never cross */
-    planes.style.transform = `translateY(${sp * .37 * e}px) scale(${1 + .3 * (1 - e)}) rotateX(${55 * e}deg) rotateZ(${-34 * e}deg)`;
-    pls.forEach((p, i) => { p.style.transform = `translateZ(${(i * gap + bump[i].x * gap * .45) * f + i * .05}px)`;   /* the 0.05px keeps the sheets in order when they lie flat */
-      if(p.classList.contains('x')) p.style.opacity = f < .34 ? clamp(f * 3) : ''; });   /* the cuts and the sources are not part of the picture: they fade as it closes */
-    box.style.setProperty('--g', clamp((f - .12) / .4).toFixed(3));
-    box.classList.toggle('exp', e > .02); }
-  function go(to, k){ kind = k; [sZ, sW] = SPR[k][set.settle]; s0 = x; s1 = to; sT = performance.now(); live = true; }
-  function spring(now){ const t = (now - sT) / 1000, wd = sW * Math.sqrt(Math.max(1 - sZ * sZ, 0));
-    const env = sZ >= 1 ? Math.exp(-sW * t) * (1 + sW * t) : Math.exp(-sZ * sW * t) * (Math.cos(wd * t) + sZ * sW / wd * Math.sin(wd * t));
-    x = s1 - (s1 - s0) * env; if(t > 2){ x = s1; live = false; } }
-  function hideClip(){ box.classList.remove('fin', 'shut', 'fold', 'p0'); }
-  function dim(){ box.classList.remove('lit'); pls.forEach(p => p.classList.remove('hl')); }
-  function rest(){ phase = 'idle'; cur = -1; x = lastX = 0; live = false; s3d.style.filter = ''; bump.forEach(b => b.x = b.v = 0); vid.pause(); hideClip(); box.classList.remove('go'); light(-1); apply(); }
-  function open(){ phase = 'open'; ph = 0; cur = -1; rewound = false; go(1, 'open'); if(vid.readyState < 2) vid.load(); }
-  function fold(){ phase = 'shut'; ph = 0; box.classList.remove('go'); box.classList.add('shut', 'fold'); go(0, 'shut'); }
-  /* The film is only shown once a frame from its start is really on its way to the screen. (A phone that is asked to rewind a
-     finished film goes on showing its last frame until it plays: shown early, the title and cards flashed back.) */
-  function clip(){ phase = 'clip'; ph = 0; ended = false; up = 0; try { vid.currentTime = 0; } catch(e){}
-    const show = () => { if(phase === 'clip' && !up){ box.classList.add('fin'); up = performance.now(); } };
-    if(vid.requestVideoFrameCallback){ const cb = (now, m) => { if(phase !== 'clip') return; if(m.mediaTime < .3) show(); else vid.requestVideoFrameCallback(cb); }; vid.requestVideoFrameCallback(cb); }
-    else { const tu = () => { if(!vid.paused && vid.currentTime > 0 && vid.currentTime < .5){ show(); vid.removeEventListener('timeupdate', tu); } }; vid.addEventListener('timeupdate', tu); }
-    const p = vid.play(); if(p && p.catch) p.catch(() => { if(phase === 'clip') stall(); }); }
-  function stall(){ hideClip(); phase = 'rest'; ph = 0; }   /* a phone saving power will not play it: rest on the finished frame instead */
-  function finish(){ if(set.finish === 'film5') say(END); hideClip(); if(set.timing === 'loop') open(); else phase = 'done'; }   /* the film fades off the sheets as they start to move */
-  vid.addEventListener('ended', () => ended = true);
-  /* where the card is: has it left the screen, and is the still picture (it sits in the upper part of the card) wholly on it */
-  function look(){ const r = stage.getBoundingClientRect(), vh = innerHeight, H = r.height;
-    gone = r.bottom <= 0 || r.top >= vh;
-    seen = vh < H * .55 ? !gone : r.top + H * .12 >= 0 && r.top + H * .62 <= vh; }
-  function aim(){ look();
-    if(gone){ if(phase !== 'idle' || x) rest(); return; }
-    if(phase === 'idle' && seen) open();
-    if(!run){ run = true; prev = 0; requestAnimationFrame(step); } }
-  function tick(){ let m = false;
-    pls.forEach((p, i) => { const b = bump[i], to = p.classList.contains('hl') ? 1 : 0, [k, d] = BUMP[set.settle]; b.v += (to - b.x) * k; b.v *= d; b.x += b.v; if(Math.abs(to - b.x) > .002 || Math.abs(b.v) > .002) m = true; });
-    return m; }
-  function step(t){ const dt = prev ? Math.min(t - prev, 50) : TICK; prev = t; ph += dt;
-    const was = live; if(live) spring(performance.now());
-    /* the fold is smeared a little while it is moving fast (up to BLUR px), so it runs into the film without a hard frame between */
-    const sm = was && kind === 'shut' && set.blur === 'on' ? Math.min(BLUR, Math.abs(x - lastX) / dt * 900) : 0; s3d.style.filter = sm > .15 ? `blur(${sm.toFixed(2)}px)` : ''; lastX = x;
-    let moving = false; acc = Math.min(acc + dt, TICK * 4); while(acc >= TICK){ moving = tick(); acc -= TICK; }
-    if(phase === 'open'){ if(ph >= OPEN){ phase = 'lines'; cur = 0; shown = 0; light(0); }
-      if(!rewound && ph > 400){ rewound = true; try { vid.currentTime = 0; } catch(e){} } }
-    else if(phase === 'lines'){ if((shown += dt) >= HOLD[cur]){ cur++; shown = 0;
-      if(cur === 4 && set.finish === 'film5'){ dim(); say(4); fold(); }   /* "All motion" is the film itself: in one move the title and cards leave the sheets and the stack folds onto the footage... */
-      else { light(cur); if(cur === 3 && set.finish === 'film5') box.classList.add('p0'); if(cur >= END) fold(); } } }
-    else if(phase === 'shut'){ if(ph >= CLIP_AT[set.finish]) clip(); }                                   /* ...the film is already running as it comes to rest... */
-    else if(phase === 'clip'){ if(up && performance.now() - up > 450) box.classList.remove('shut', 'fold', 'p0');   /* under the film: the graphics come back and the footage sheet returns to the last frame */
-      if(set.finish === 'film5' && cur === 4 && vid.currentTime >= LANDED){ cur = END; say(END); }    /* ...and land for real, on their beats */
-      if(ended || ph > 6000) finish(); else if(!up && ph > 1500) stall(); }
-    else if(phase === 'rest'){ if(ph >= REST) finish(); }
-    if(!live && s3d.style.filter) s3d.style.filter = '';
-    if(was || moving) apply();
-    if(live || moving || (phase !== 'idle' && phase !== 'done' && !gone)) requestAnimationFrame(step); else run = false; }
-  if(RM){ x = 1; apply(); addEventListener('resize', apply); }   /* nothing plays: the sheets sit apart and the list below says the lines */
-  else {
-    addEventListener('scroll', aim, {passive: true});
-    addEventListener('resize', () => { apply(); aim(); }); apply();
-    if(PREVIEW){   /* switches for trying the timings on a real phone */
-      const rows = [['timing', 'roleTiming', [['once', 'Plays once'], ['loop', 'Loops']]], ['settle', 'roleSettle', [['none', 'No recoil'], ['open', 'On opening'], ['both', 'Both']]], ['finish', 'roleFinish', [['after', 'Replay, then film'], ['film5', 'Film is line 5']]], ['blur', 'roleBlur', [['off', 'No blur'], ['on', 'Blur on the fold']]]];
-      const sw = document.createElement('div'); sw.className = 'rsw';
-      sw.innerHTML = rows.map(([k, key, opts]) => { try { const s = localStorage.getItem(key); if(opts.some(o => o[0] === s)) set[k] = s; } catch(e){}
-        return `<p>Preview only · ${k} ` + opts.map(o => `<button type="button" data-k="${k}" data-key="${key}" data-v="${o[0]}">${o[1]}</button>`).join('') + '</p>'; }).join('');
-      const mark = () => $$('button', sw).forEach(b => { const on = set[b.dataset.k] === b.dataset.v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-      sw.onclick = e => { const b = e.target.closest('button'); if(!b) return; set[b.dataset.k] = b.dataset.v; try { localStorage.setItem(b.dataset.key, b.dataset.v); } catch(e){} mark(); rest(); aim(); };
-      mark(); box.appendChild(sw); }
-    aim();
-  }
 }
 
 /* the hour's numbers: lengths, the pieces of raw the film uses, and where the graphics sit */
@@ -1014,7 +852,7 @@ setInk(INK);
   const C = [
     ['The film', '#player', im('film-poster.jpg')],
     ['An hour into 16 minutes', '#nums', im('ix-hour.jpg')],
-    ['My role, layer by layer', '#role', im('ix-role.jpg')],
+    ['Recent', '#recent', im('recent/unplug-thumb-960.jpg')],
     ['Take Sifter', '#sift', im('ix-sift.jpg')],
     ['Reels', '#reelsh', sp(['q1-poster.jpg', 'q4-poster.jpg', 'q9-poster.jpg'])],
     ['Anatomy of a Reel', '#ana', `<span class="im" style="background:#cf6a32 url(write-up/media/nate_a.webp) 130% 100%/72% no-repeat"></span>`],

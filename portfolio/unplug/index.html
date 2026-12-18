@@ -21,7 +21,7 @@
 :root{color-scheme:dark;--bg:#121214;--ink:#ececec;--grey:#8e8e93;--line:rgba(255,255,255,.1);--pad:22px}
 *{box-sizing:border-box}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
-body{margin:0;font:400 17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Inter,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;font:400 17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Inter,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
 a{color:inherit}
 :focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
 .g{color:var(--grey)}
@@ -31,52 +31,118 @@ h1,h2{font-size:inherit;font-weight:500;margin:0}
   box-shadow:0 10px 28px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.1);font-size:14px;font-weight:500;transition:transform .3s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
 .back:active{transform:scale(.95)}
 .back.away{transform:translateY(-70px);opacity:0;pointer-events:none}
-.pg{max-width:calc(640px + 2*var(--pad));margin:0 auto;padding:max(76px,calc(env(safe-area-inset-top) + 64px)) var(--pad) max(72px,calc(env(safe-area-inset-bottom) + 56px))}
-.thumb{position:relative;display:block;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08);text-decoration:none}
+.pg{max-width:calc(820px + 2*var(--pad));margin:0 auto;padding:max(72px,calc(env(safe-area-inset-top) + 60px)) var(--pad) max(72px,calc(env(safe-area-inset-bottom) + 56px))}
+/* the film: its thumbnail (a link to YouTube), its name */
+.film{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.thumb{position:relative;display:block;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 18px 44px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);text-decoration:none}
 .thumb img{display:block;width:100%;height:auto;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 @media (hover:hover){.thumb:hover img{transform:scale(1.015)}}
-.name{margin:22px 0 0}
 .name p{margin:2px 0 0}
-.name .yt{margin-top:14px;display:flex;gap:14px;align-items:baseline}
+.name .yt{margin-top:12px;display:flex;gap:14px;align-items:baseline}
 .yt a{text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:4px}
 .yt i{font-style:normal;margin-left:6px;color:var(--grey)}
-.role{margin:44px 0 0}
-.rows{list-style:none;margin:12px 0 0;padding:0}
+/* my role: the film's opening frame comes apart into its layers (moved here from the portfolio page), then the same in words */
+.pg .role{margin:28px 0 0}
+.lists{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;margin:28px 0 0}
+.rows{list-style:none;margin:10px 0 0;padding:0}
 .rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
 .rows li:last-child{border-bottom:1px solid var(--line)}
 .rows .who{color:var(--grey)}
 .rows .who.me{color:var(--ink)}
-.also{margin:36px 0 0}
-.prod{margin:36px 0 0}
-/* each row arrives in turn */
 .in{opacity:0;transform:translateY(10px);animation:in .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
 @keyframes in{to{opacity:1;transform:none}}
-@media (min-width:1000px){
-  .pg{max-width:1100px;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:0 56px;align-items:start;padding-top:max(96px,calc(50vh - 300px))}
-  .pic{position:sticky;top:96px}
-  .role{margin-top:0}
+.role{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0}
+.rstage{position:relative;border-radius:16px;overflow:hidden;background:#161618;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.rstage::after{content:"";position:absolute;inset:auto 0 0;height:44%;background:linear-gradient(transparent,rgba(0,0,0,.66));pointer-events:none}
+.stage3d{height:400px;perspective:1000px;display:grid;place-items:center}
+.planes{position:relative;width:min(66%,360px);aspect-ratio:16/9;margin-top:-52px;transform-style:preserve-3d}
+.pl{position:absolute;inset:0;border-radius:5px;outline:1px solid transparent;outline-offset:-1px;transition:outline-color .35s,opacity .35s}
+.pl.base{background:#222}
+.pl img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.pl .it{position:absolute;display:block;height:auto;transition:opacity .3s}
+.pl.base img.b0{opacity:0;transition:opacity .4s}
+.role.p0 .pl.base img.b0{opacity:1}
+/* --g: how much glass shows, 1 when open, 0 by the time the stack is nearly shut (set with the spring), so no grey panes sit on the landed picture */
+.role.exp .pl:not(.base){background-color:rgba(255,255,255,calc(.05*var(--g,1)));box-shadow:0 0 0 1px rgba(255,255,255,calc(.2*var(--g,1)))}
+.role.lit .pl:not(.hl){opacity:.34}
+.role.lit .pl.base:not(.hl){opacity:.6}
+.pl.hl{outline-color:rgba(255,255,255,.95)}
+.role.exp .pl.hl:not(.base){background-color:rgba(255,255,255,calc(.1*var(--g,1)))}
+/* the finish: as it folds, the title and cards go back into the picture (the name tag stays: it is on screen when the film starts);
+   the footage sheet has quietly become the film's first frame (.p0), so the film starts from the very picture that landed */
+.role.shut .pl .it:not(.keep){opacity:0}
+.role.fold .pl.x{opacity:0!important}   /* the cuts and the sources leave as soon as it starts to fold */
+.rvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:5px;opacity:0;pointer-events:none;transform:translateZ(1px);transition:opacity .18s}
+.role.fin .rvid{opacity:1;transition:opacity .25s}
+.rpill,.rco{font:600 10px/1 -apple-system,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;font-style:normal;color:#fff;background:rgba(255,255,255,.18);border-radius:4px;padding:3px 5px;white-space:nowrap}
+.rpill{position:absolute;left:14px;top:14px;z-index:1;border-radius:999px;padding:5px 9px;font-size:11px;background:rgba(255,255,255,.14)}
+.rco{margin-left:8px;vertical-align:2px}
+.rcap{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;margin:0;color:#fff;pointer-events:none}
+.rcl{display:block;font-size:17px;line-height:1.3;max-width:27em;text-wrap:pretty}
+.rcl .rch{opacity:.7}
+.rcl.num{padding-left:1.25em;text-indent:-1.25em}
+.rcl .rcn{display:inline-block;width:1.25em;text-indent:0;opacity:.55;font-variant-numeric:tabular-nums}
+@keyframes rsay{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.rcl.in{animation:rsay .32s cubic-bezier(.215,.61,.355,1) both}
+@keyframes rland{from{opacity:0;transform:translateY(14%) scale(.92)}to{opacity:1;transform:none}}
+.role.go .pl .it{animation:rland .5s cubic-bezier(.2,1.5,.4,1) both;animation-delay:var(--d,0s)}
+@media (min-width:640px){
+  .stage3d{height:420px}
+  .planes{width:min(56%,400px)}
 }
-@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}.in{opacity:1;transform:none}}
+@media (min-width:1000px){
+  .role{gap:16px}
+  .stage3d{height:500px}
+  .planes{width:min(47%,390px)}
+  .rcap{left:22px;right:22px;bottom:20px}
+  .rpill{left:20px;top:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .role.go .pl .it{animation:none}
+  .rcap{display:none}
+}
+@media (max-width:760px){:root{--pad:18px}}
+@media (min-width:760px){
+  .film{grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:center}
+  .lists{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}.in{opacity:1;transform:none;animation:none}.rcl.in{animation:none}}
 </style>
 </head>
 <body>
 <a class="back" id="back" href="../"><span aria-hidden="true">←</span>Portfolio</a>
 
 <main class="pg">
- <div class="pic">
-  <a class="thumb in" href="https://www.youtube.com/watch?v=9U-FdOWTxPw" target="_blank" rel="noopener" aria-label="Watch Unfortunately, We Can't Just Unplug It on YouTube, 15 minutes 53 seconds">
+ <header class="film in">
+  <a class="thumb" href="https://www.youtube.com/watch?v=9U-FdOWTxPw" target="_blank" rel="noopener" aria-label="Watch Unfortunately, We Can't Just Unplug It on YouTube, 15 minutes 53 seconds">
    <img src="../media/recent/unplug-thumb.jpg" width="1280" height="720" alt="The film's thumbnail: Nate Soares at his desk giving a thumbs up, under the words A.I. Doom, Answered">
   </a>
-  <div class="name in" style="--d:.08s">
+  <div class="name">
    <h1>Unfortunately, We Can’t Just Unplug It</h1>
    <p class="g">Nate Soares answers some of the most common questions about AI risk.</p>
    <p class="yt"><a href="https://www.youtube.com/watch?v=9U-FdOWTxPw" target="_blank" rel="noopener">Watch on YouTube<i aria-hidden="true">↗</i></a><span class="g">15:53</span></p>
   </div>
+ </header>
+
+ <div class="role in" id="role" style="--d:.1s">
+   <div class="rstage"><span class="rpill">My role</span>
+    <div class="stage3d"><div class="planes" id="planes">
+    <div class="pl base" data-g="0"><img class="bg" src="../media/role/plate.jpg" alt="The opening of the film: Nate Soares at his desk, the title and the ten questions around him"><img class="bg b0" src="../media/role/plate0.jpg" alt=""></div>
+    <div class="pl x" data-g="1"><img class="bg" src="../media/role/cuts.png" alt=""></div>
+    <div class="pl x" data-g="2"><img class="bg" src="../media/role/research.png" alt=""></div>
+    <div class="pl" data-g="3 4"><img class="it keep" src="../media/role/name.png" alt="" style="left:2.917%;top:7.037%;width:11.146%;--d:0.000s"><img class="it" src="../media/role/t_most.png" alt="" style="left:25.312%;top:5.926%;width:11.458%;--d:0.000s"><img class="it" src="../media/role/t_asked.png" alt="" style="left:36.979%;top:5.741%;width:14.479%;--d:0.417s"><img class="it" src="../media/role/t_questions.png" alt="" style="left:51.667%;top:5.741%;width:23.125%;--d:0.709s"><img class="it" src="../media/role/t_about.png" alt="" style="left:52.812%;top:13.519%;width:9.062%;--d:0.709s"><img class="it" src="../media/role/t_ai.png" alt="" style="left:61.771%;top:13.519%;width:3.854%;--d:0.709s"><img class="it" src="../media/role/t_doom.png" alt="" style="left:65.521%;top:13.333%;width:9.375%;--d:0.709s"></div>
+    <div class="pl" data-g="3 4"><img class="it" src="../media/role/q03.png" alt="" style="left:1.979%;top:17.222%;width:20.729%;--d:0.959s"><img class="it" src="../media/role/q01.png" alt="" style="left:81.667%;top:21.296%;width:15.208%;--d:1.084s"><img class="it" src="../media/role/q02.png" alt="" style="left:3.125%;top:32.778%;width:19.896%;--d:1.168s"></div>
+    <div class="pl" data-g="3 4"><img class="it" src="../media/role/q09.png" alt="" style="left:77.604%;top:36.481%;width:20.417%;--d:1.251s"><img class="it" src="../media/role/q07.png" alt="" style="left:1.979%;top:48.148%;width:25.417%;--d:1.376s"><img class="it" src="../media/role/q10.png" alt="" style="left:81.146%;top:51.852%;width:15.729%;--d:1.418s"></div>
+    <div class="pl" data-g="3 4"><img class="it" src="../media/role/q04.png" alt="" style="left:3.125%;top:63.148%;width:30.938%;--d:1.460s"><img class="it" src="../media/role/q08.png" alt="" style="left:71.667%;top:67.222%;width:26.354%;--d:1.543s"><img class="it" src="../media/role/q06.png" alt="" style="left:1.979%;top:78.889%;width:23.229%;--d:1.585s"><img class="it" src="../media/role/q05.png" alt="" style="left:78.646%;top:82.593%;width:18.229%;--d:1.627s"></div>
+    <video class="rvid" src="../media/role/finish.mp4" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>
+    </div></div>
+    <p class="rcap" aria-hidden="true"><span class="rcl">Unfortunately, We Can’t Just Unplug It</span></p>
+   </div>
  </div>
 
- <div class="txt">
-  <section class="role in" style="--d:.16s" aria-label="My role">
-   <h2>My role</h2>
+ <div class="lists in" style="--d:.2s">
+  <section aria-label="The five layers">
+   <h2>The five layers</h2>
    <ol class="rows">
     <li><span>Footage of Nate</span><span class="who">the team</span></li>
     <li><span>Editing and pacing on three sections</span><span class="who me">me</span></li>
@@ -85,23 +151,127 @@ h1,h2{font-size:inherit;font-weight:500;margin:0}
     <li><span>All motion</span><span class="who me">me</span></li>
    </ol>
   </section>
-  <section class="also in" style="--d:.24s" aria-label="Also mine">
+  <section aria-label="Also mine">
    <h2>Also</h2>
    <ul class="rows">
-    <li><span>Project manager for parts of the production</span><span class="who me">me</span></li>
+    <li><span>Project manager for the graphics phase</span><span class="who me">me</span></li>
     <li><span>Title and thumbnail</span><span class="who me">me</span></li>
    </ul>
   </section>
-  <p class="g prod in" style="--d:.32s" id="prod">Produced by Elwyn Foote.</p>
  </div>
 </main>
 
 <script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+
 /* the way back: inside the portfolio it closes the page (the button, or Escape); on its own it is a link to the portfolio */
-{ const b = document.getElementById('back'), framed = window.parent !== window; let ly = 0;
+{ const b = $('#back'), framed = window.parent !== window; let ly = 0;
   const close = () => parent.postMessage({story: 'close'}, '*');
   addEventListener('scroll', () => { const y = scrollY; b.classList.toggle('away', y > 140 && y > ly); ly = y; }, {passive: true});
   if(framed){ b.addEventListener('click', e => { e.preventDefault(); close(); }); addEventListener('keydown', e => { if(e.key === 'Escape') close(); }); } }
+
+/* ---------- my role: the frame comes apart into its layers ---------- */
+{
+  /* A frame from the final video's opening (0:04), in its real layers. It plays on its own clock, however the page is scrolled:
+     - it starts as soon as the still picture is wholly on screen, at any scroll speed, tilting and coming apart;
+     - the lines of the role are then said one at a time inside the card, each lighting its sheets from the bottom up
+       and staying long enough to read (HOLD);
+     - on "All motion" the title and the ten cards land again, in the film's own order and timing (start frames from the
+       project file);
+     - then the sheets fold back, the title and cards going back into the picture, and the folded frame plays three
+       seconds of the final video itself (media/role/finish.mp4: its title and cards landing). Neither join shows:
+       the footage sheet has two stills, the film's first frame (plate0.jpg, swapped in under the glass during
+       "All motion") and its last (plate.jpg, the frame the sheets are made from), so the film starts from the
+       picture that landed and ends on the picture that comes apart. The film plays once the fold has come to rest.
+       set.finish 'film5' (the default): "All motion" is not replayed in the open stack; the title and cards lift off the
+       sheets, the stack folds, and the film's own landing is line 5. 'after': the replay first, then the fold and the film;
+     - LOOP: it then comes apart again, for as long as it is on screen.
+     It starts over from the top once the card has left the screen.
+     The move is a spring worked out from the clock (the same on every screen). It stops on its mark with no recoil
+     (set.settle 'none', Tanner's lean, and how Marvin lands anything big); 'open' and 'both' let it go a little past.
+     It lived on the portfolio page itself until Dec 18, 2026; it now plays here, inside the film's opened card. */
+  const box = $('#role');
+  const LINES = [['Footage of Nate', '', 'the team'], ['Editing and pacing on three sections', '', 'me'], ['Supporting research', 'sources for the cards', 'me'],
+    ['All graphics', 'the title, ten cards', 'me'], ['All motion', 'each lands on its beat', 'me']];
+  const HOLD = [1000, 1400, 1400, 1300, 2300], OPEN = 1000, SHUT = 850, CLIP_AT = {film5: 420, after: 800}, BLUR = 2.5, LANDED = 2.7, REST = 1400, TICK = 1000 / 60;
+  /* [damping, speed] of the spring. Damping 1 stops dead on the mark; .7 goes about 5% past, .75 about 3% */
+  const SPR = {open: {both: [.7, 5.2], open: [.7, 5.2], none: [1, 6.5]}, shut: {both: [.75, 7.5], open: [1, 9], none: [1, 9]}};
+  const BUMP = {none: [.05, .553], open: [.08, .74], both: [.08, .74]};   /* the lit sheet's lift: [pull, drag]; 'none' stops dead */
+  const set = {timing: 'loop', settle: 'none', finish: 'film5', blur: 'on'};
+  const stage = $('.rstage', box), planes = $('#planes'), pls = $$('.pl', planes), line = $('.rcl', box), vid = $('.rvid', box), s3d = $('.stage3d', box), n = pls.length, END = LINES.length;
+  const inG = (p, h) => p.dataset.g.split(' ').includes(String(h));
+  let x = 0, run = false, cur = -1, phase = 'idle', ph = 0, shown = 0, prev = 0, acc = 0, seen = false, gone = true, ended = false, up = 0, rewound = false;
+  let s0 = 0, s1 = 0, sT = 0, sZ = 1, sW = 6.5, live = false, kind = '', lastX = 0;          /* the spring: from, to, start time, damping, speed */
+  const bump = pls.map(() => ({x: 0, v: 0}));
+  function say(h){ const on = h >= 0 && h < END;
+    line.innerHTML = on ? `<span class="rcn">${h + 1}</span>` + LINES[h][0] + (LINES[h][1] ? ` <span class="rch">· ${LINES[h][1]}</span>` : '') + `<i class="rco">${LINES[h][2]}</i>` : h >= END ? 'The final video' : 'Unfortunately, We Can’t Just Unplug It';
+    line.classList.toggle('num', on);
+    if(!RM && h >= 0){ line.classList.remove('in'); void line.offsetWidth; line.classList.add('in'); } }
+  function light(h, replay = true){ const on = h >= 0 && h < END; box.classList.toggle('lit', on); pls.forEach(p => p.classList.toggle('hl', on && inG(p, h))); say(h);
+    if(h === 4 && replay && !RM){ box.classList.remove('go'); void box.offsetWidth; box.classList.add('go', 'p0'); } }
+  function apply(){ const e = x, f = Math.max(e, 0), sp = planes.offsetWidth * .56, gap = sp / (n - 1);   /* e may run a little past 0 or 1; the sheets never cross */
+    planes.style.transform = `translateY(${sp * .37 * e}px) scale(${1 + .3 * (1 - e)}) rotateX(${55 * e}deg) rotateZ(${-34 * e}deg)`;
+    pls.forEach((p, i) => { p.style.transform = `translateZ(${(i * gap + bump[i].x * gap * .45) * f + i * .05}px)`;   /* the 0.05px keeps the sheets in order when they lie flat */
+      if(p.classList.contains('x')) p.style.opacity = f < .34 ? clamp(f * 3) : ''; });   /* the cuts and the sources are not part of the picture: they fade as it closes */
+    box.style.setProperty('--g', clamp((f - .12) / .4).toFixed(3));
+    box.classList.toggle('exp', e > .02); }
+  function go(to, k){ kind = k; [sZ, sW] = SPR[k][set.settle]; s0 = x; s1 = to; sT = performance.now(); live = true; }
+  function spring(now){ const t = (now - sT) / 1000, wd = sW * Math.sqrt(Math.max(1 - sZ * sZ, 0));
+    const env = sZ >= 1 ? Math.exp(-sW * t) * (1 + sW * t) : Math.exp(-sZ * sW * t) * (Math.cos(wd * t) + sZ * sW / wd * Math.sin(wd * t));
+    x = s1 - (s1 - s0) * env; if(t > 2){ x = s1; live = false; } }
+  function hideClip(){ box.classList.remove('fin', 'shut', 'fold', 'p0'); }
+  function dim(){ box.classList.remove('lit'); pls.forEach(p => p.classList.remove('hl')); }
+  function rest(){ phase = 'idle'; cur = -1; x = lastX = 0; live = false; s3d.style.filter = ''; bump.forEach(b => b.x = b.v = 0); vid.pause(); hideClip(); box.classList.remove('go'); light(-1); apply(); }
+  function open(){ phase = 'open'; ph = 0; cur = -1; rewound = false; go(1, 'open'); if(vid.readyState < 2) vid.load(); }
+  function fold(){ phase = 'shut'; ph = 0; box.classList.remove('go'); box.classList.add('shut', 'fold'); go(0, 'shut'); }
+  /* The film is only shown once a frame from its start is really on its way to the screen. (A phone that is asked to rewind a
+     finished film goes on showing its last frame until it plays: shown early, the title and cards flashed back.) */
+  function clip(){ phase = 'clip'; ph = 0; ended = false; up = 0; try { vid.currentTime = 0; } catch(e){}
+    const show = () => { if(phase === 'clip' && !up){ box.classList.add('fin'); up = performance.now(); } };
+    if(vid.requestVideoFrameCallback){ const cb = (now, m) => { if(phase !== 'clip') return; if(m.mediaTime < .3) show(); else vid.requestVideoFrameCallback(cb); }; vid.requestVideoFrameCallback(cb); }
+    else { const tu = () => { if(!vid.paused && vid.currentTime > 0 && vid.currentTime < .5){ show(); vid.removeEventListener('timeupdate', tu); } }; vid.addEventListener('timeupdate', tu); }
+    const p = vid.play(); if(p && p.catch) p.catch(() => { if(phase === 'clip') stall(); }); }
+  function stall(){ hideClip(); phase = 'rest'; ph = 0; }   /* a phone saving power will not play it: rest on the finished frame instead */
+  function finish(){ if(set.finish === 'film5') say(END); hideClip(); if(set.timing === 'loop') open(); else phase = 'done'; }   /* the film fades off the sheets as they start to move */
+  vid.addEventListener('ended', () => ended = true);
+  /* where the card is: has it left the screen, and is the still picture (it sits in the upper part of the card) wholly on it */
+  function look(){ const r = stage.getBoundingClientRect(), vh = innerHeight, H = r.height;
+    gone = r.bottom <= 0 || r.top >= vh;
+    seen = vh < H * .55 ? !gone : r.top + H * .12 >= 0 && r.top + H * .62 <= vh; }
+  function aim(){ look();
+    if(gone){ if(phase !== 'idle' || x) rest(); return; }
+    if(phase === 'idle' && seen) open();
+    if(!run){ run = true; prev = 0; requestAnimationFrame(step); } }
+  function tick(){ let m = false;
+    pls.forEach((p, i) => { const b = bump[i], to = p.classList.contains('hl') ? 1 : 0, [k, d] = BUMP[set.settle]; b.v += (to - b.x) * k; b.v *= d; b.x += b.v; if(Math.abs(to - b.x) > .002 || Math.abs(b.v) > .002) m = true; });
+    return m; }
+  function step(t){ const dt = prev ? Math.min(t - prev, 50) : TICK; prev = t; ph += dt;
+    const was = live; if(live) spring(performance.now());
+    /* the fold is smeared a little while it is moving fast (up to BLUR px), so it runs into the film without a hard frame between */
+    const sm = was && kind === 'shut' && set.blur === 'on' ? Math.min(BLUR, Math.abs(x - lastX) / dt * 900) : 0; s3d.style.filter = sm > .15 ? `blur(${sm.toFixed(2)}px)` : ''; lastX = x;
+    let moving = false; acc = Math.min(acc + dt, TICK * 4); while(acc >= TICK){ moving = tick(); acc -= TICK; }
+    if(phase === 'open'){ if(ph >= OPEN){ phase = 'lines'; cur = 0; shown = 0; light(0); }
+      if(!rewound && ph > 400){ rewound = true; try { vid.currentTime = 0; } catch(e){} } }
+    else if(phase === 'lines'){ if((shown += dt) >= HOLD[cur]){ cur++; shown = 0;
+      if(cur === 4 && set.finish === 'film5'){ dim(); say(4); fold(); }   /* "All motion" is the film itself: in one move the title and cards leave the sheets and the stack folds onto the footage... */
+      else { light(cur); if(cur === 3 && set.finish === 'film5') box.classList.add('p0'); if(cur >= END) fold(); } } }
+    else if(phase === 'shut'){ if(ph >= CLIP_AT[set.finish]) clip(); }                                   /* ...the film is already running as it comes to rest... */
+    else if(phase === 'clip'){ if(up && performance.now() - up > 450) box.classList.remove('shut', 'fold', 'p0');   /* under the film: the graphics come back and the footage sheet returns to the last frame */
+      if(set.finish === 'film5' && cur === 4 && vid.currentTime >= LANDED){ cur = END; say(END); }    /* ...and land for real, on their beats */
+      if(ended || ph > 6000) finish(); else if(!up && ph > 1500) stall(); }
+    else if(phase === 'rest'){ if(ph >= REST) finish(); }
+    if(!live && s3d.style.filter) s3d.style.filter = '';
+    if(was || moving) apply();
+    if(live || moving || (phase !== 'idle' && phase !== 'done' && !gone)) requestAnimationFrame(step); else run = false; }
+  if(RM){ x = 1; apply(); addEventListener('resize', apply); }   /* nothing plays: the sheets sit apart and the list below says the lines */
+  else {
+    addEventListener('scroll', aim, {passive: true});
+    addEventListener('resize', () => { apply(); aim(); }); apply();
+    aim();
+  }
+}
 </script>
 </body>
 </html>
