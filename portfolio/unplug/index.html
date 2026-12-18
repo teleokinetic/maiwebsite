@@ -32,24 +32,26 @@ h1,h2{font-size:inherit;font-weight:500;margin:0}
 .back:active{transform:scale(.95)}
 .back.away{transform:translateY(-70px);opacity:0;pointer-events:none}
 .pg{max-width:calc(820px + 2*var(--pad));margin:0 auto;padding:max(72px,calc(env(safe-area-inset-top) + 60px)) var(--pad) max(72px,calc(env(safe-area-inset-bottom) + 56px))}
-/* on top: what this was and that I helped make it, beside the way out to YouTube. Then the opening frame coming apart into its
-   layers (moved here from the portfolio page) with my role as a list beside it; the list follows the animation line by line */
-.head{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
-.lede{margin:10px 0 0;font-size:clamp(20px,2.3vw,24px);line-height:1.32;letter-spacing:-.012em;max-width:26em;text-wrap:pretty}
-.watch{display:grid;gap:10px;align-content:start;text-decoration:none;font-size:15px}
-.thumb{display:block;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 18px 44px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08)}
+/* One line on top, then the video on the left (its thumbnail is the way to YouTube) with my role as a plain list on the right,
+   then the video's opening frame coming apart into its layers (moved here from the portfolio page).
+   The list is set the way the rows on marvinschwaibold.com are (measured Nov 24 and 28, and again Dec 18): one size and one
+   weight for everything, no bullets and no rules, grey kept for the second things, the rows well apart, each line arriving
+   a beat after the one above it (a small rise, coming into focus). */
+h1{font-weight:500}
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;margin:22px 0 0}
+.watch{display:grid;gap:12px;align-content:start;text-decoration:none}
+.thumb{display:block;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08)}
 .thumb img{display:block;width:100%;height:auto;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.wt{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.wt{display:flex;justify-content:space-between;gap:14px;align-items:baseline;color:var(--grey)}
+.wt > span:first-child{color:var(--ink)}
 .wt i{font-style:normal;margin-left:6px;color:var(--grey)}
-@media (hover:hover){.watch:hover .thumb img{transform:scale(1.02)}.watch:hover .wt > span:first-child{text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:4px}}
-.work{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin:36px 0 0}
-.mine h2{color:var(--grey);font-weight:400}
-.did{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
-.did li{position:relative;padding-left:22px;font-size:20px;line-height:1.25;font-weight:500;letter-spacing:-.01em;text-wrap:balance}
-.did li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);transition:background .3s,box-shadow .3s,transform .5s cubic-bezier(.2,.9,.3,1.4)}
-.did li.on::before{background:#fff;box-shadow:inset 0 0 0 1.5px #fff;transform:scale(1.25)}
-.in{opacity:0;transform:translateY(10px);animation:in .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
-@keyframes in{to{opacity:1;transform:none}}
+@media (hover:hover){.watch:hover .thumb img{transform:scale(1.015)}.watch:hover .wt > span:first-child{text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:4px}}
+.mine h2{font-weight:400;color:var(--grey)}
+.did{list-style:none;margin:8px 0 0;padding:0}
+.did li{padding:9px 0;line-height:1.4;text-wrap:balance}
+.pg .role{margin:56px 0 0}
+.in{opacity:0;animation:in 1.1s cubic-bezier(.16,.84,.3,1) var(--d,0s) both}
+@keyframes in{from{opacity:0;transform:translateY(12px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 .role{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0}
 .rstage{position:relative;border-radius:16px;overflow:hidden;background:#161618;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
 .rstage::after{content:"";position:absolute;inset:auto 0 0;height:44%;background:linear-gradient(transparent,rgba(0,0,0,.66));pointer-events:none}
@@ -102,34 +104,43 @@ h1,h2{font-size:inherit;font-weight:500;margin:0}
 }
 @media (max-width:760px){:root{--pad:18px}}
 @media (min-width:760px){
-  .head{grid-template-columns:minmax(0,1fr) 240px;gap:56px;align-items:end}
+  .top{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:56px;align-items:start}
+  .did li{padding:10px 0}
 }
 @media (min-width:1000px){
-  .pg{max-width:calc(1040px + 2*var(--pad))}
-  .work{grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:center}
-  .did{gap:16px}
-  .did li{font-size:22px}
+  .pg{max-width:calc(1000px + 2*var(--pad))}
+  body{font-size:18px}
+  .top{gap:72px}
+  .pg .role{margin-top:72px}
 }
-@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}.in{opacity:1;transform:none;animation:none}.rcl.in{animation:none}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}.in{opacity:1;transform:none;filter:none;animation:none}.rcl.in{animation:none}}
 </style>
 </head>
 <body>
 <a class="back" id="back" href="../"><span aria-hidden="true">←</span>Portfolio</a>
 
 <main class="pg">
- <header class="head in">
-  <div class="say">
-   <h1>Unfortunately, We Can’t Just Unplug It</h1>
-   <p class="lede">I helped make this video, where Nate Soares answers some of the most common questions about AI risk. It was my first time working on a video like this. Here’s what I was responsible for.</p>
-  </div>
-  <a class="watch" href="https://www.youtube.com/watch?v=9U-FdOWTxPw" target="_blank" rel="noopener" aria-label="Watch Unfortunately, We Can't Just Unplug It on YouTube, 15 minutes 53 seconds">
-   <span class="thumb"><img src="../media/recent/unplug-thumb.jpg" width="1280" height="720" alt="The film's thumbnail: Nate Soares at his desk giving a thumbs up, under the words A.I. Doom, Answered"></span>
+ <h1 class="in">I helped make this video!</h1>
+
+ <div class="top">
+  <a class="watch in" style="--d:.06s" href="https://www.youtube.com/watch?v=9U-FdOWTxPw" target="_blank" rel="noopener" aria-label="Watch the video on YouTube: Unfortunately, We Can't Just Unplug It, 15 minutes 53 seconds">
+   <span class="thumb"><img src="../media/recent/unplug-thumb.jpg" width="1280" height="720" alt="The video's thumbnail: Nate Soares at his desk giving a thumbs up, under the words A.I. Doom, Answered"></span>
    <span class="wt"><span>Watch on YouTube<i aria-hidden="true">↗</i></span><span class="g">15:53</span></span>
   </a>
- </header>
+  <section class="mine" aria-label="My role">
+   <h2 class="in" style="--d:.1s">My role</h2>
+   <ul class="did">
+    <li class="in" style="--d:.13s">Editing and pacing on three sections</li>
+    <li class="in" style="--d:.16s">Supporting research</li>
+    <li class="in" style="--d:.19s">All graphics</li>
+    <li class="in" style="--d:.22s">All motion</li>
+    <li class="in" style="--d:.25s">Project manager for the graphics phase</li>
+    <li class="in" style="--d:.28s">Title and thumbnail</li>
+   </ul>
+  </section>
+ </div>
 
- <div class="work in" style="--d:.1s">
-  <div class="role" id="role">
+ <div class="role in" id="role" style="--d:.34s">
    <div class="rstage">
     <div class="stage3d"><div class="planes" id="planes">
     <div class="pl base" data-g="0"><img class="bg" src="../media/role/plate.jpg" alt="The opening of the film: Nate Soares at his desk, the title and the ten questions around him"><img class="bg b0" src="../media/role/plate0.jpg" alt=""></div>
@@ -141,20 +152,8 @@ h1,h2{font-size:inherit;font-weight:500;margin:0}
     <div class="pl" data-g="3 4"><img class="it" src="../media/role/q04.png" alt="" style="left:3.125%;top:63.148%;width:30.938%;--d:1.460s"><img class="it" src="../media/role/q08.png" alt="" style="left:71.667%;top:67.222%;width:26.354%;--d:1.543s"><img class="it" src="../media/role/q06.png" alt="" style="left:1.979%;top:78.889%;width:23.229%;--d:1.585s"><img class="it" src="../media/role/q05.png" alt="" style="left:78.646%;top:82.593%;width:18.229%;--d:1.627s"></div>
     <video class="rvid" src="../media/role/finish.mp4" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>
     </div></div>
-    <p class="rcap" aria-hidden="true"><span class="rcl">Unfortunately, We Can’t Just Unplug It</span></p>
+    <p class="rcap" aria-hidden="true"><span class="rcl"></span></p>
    </div>
-  </div>
-  <section class="mine" aria-label="My role">
-   <h2>My role</h2>
-   <ul class="did" id="did">
-    <li data-h="1">Editing and pacing on three sections</li>
-    <li data-h="2">Supporting research</li>
-    <li data-h="3">All graphics</li>
-    <li data-h="4">All motion</li>
-    <li>Project manager for the graphics phase</li>
-    <li>Title and thumbnail</li>
-   </ul>
-  </section>
  </div>
 </main>
 
@@ -168,9 +167,6 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const close = () => parent.postMessage({story: 'close'}, '*');
   addEventListener('scroll', () => { const y = scrollY; b.classList.toggle('away', y > 140 && y > ly); ly = y; }, {passive: true});
   if(framed){ b.addEventListener('click', e => { e.preventDefault(); close(); }); addEventListener('keydown', e => { if(e.key === 'Escape') close(); }); } }
-
-/* the list of what I did follows the animation: the line being said in the picture is the one marked in the list */
-addEventListener('roleline', e => $$('#did li').forEach(li => li.classList.toggle('on', +li.dataset.h === e.detail)));
 
 /* ---------- my role: the frame comes apart into its layers ---------- */
 {
@@ -206,8 +202,8 @@ addEventListener('roleline', e => $$('#did li').forEach(li => li.classList.toggl
   let x = 0, run = false, cur = -1, phase = 'idle', ph = 0, shown = 0, prev = 0, acc = 0, seen = false, gone = true, ended = false, up = 0, rewound = false;
   let s0 = 0, s1 = 0, sT = 0, sZ = 1, sW = 6.5, live = false, kind = '', lastX = 0;          /* the spring: from, to, start time, damping, speed */
   const bump = pls.map(() => ({x: 0, v: 0}));
-  function say(h){ const on = h >= 0 && h < END; dispatchEvent(new CustomEvent('roleline', {detail: h}));
-    line.innerHTML = on ? `<span class="rcn">${h + 1}</span>` + LINES[h][0] + (LINES[h][1] ? ` <span class="rch">· ${LINES[h][1]}</span>` : '') + (LINES[h][2] ? `<i class="rco">${LINES[h][2]}</i>` : '') : h >= END ? 'The final video' : 'Unfortunately, We Can’t Just Unplug It';
+  function say(h){ const on = h >= 0 && h < END;
+    line.innerHTML = on ? `<span class="rcn">${h + 1}</span>` + LINES[h][0] + (LINES[h][1] ? ` <span class="rch">· ${LINES[h][1]}</span>` : '') + (LINES[h][2] ? `<i class="rco">${LINES[h][2]}</i>` : '') : h >= END ? 'The final video' : '';
     line.classList.toggle('num', on);
     if(!RM && h >= 0){ line.classList.remove('in'); void line.offsetWidth; line.classList.add('in'); } }
   function light(h, replay = true){ const on = h >= 0 && h < END; box.classList.toggle('lit', on); pls.forEach(p => p.classList.toggle('hl', on && inG(p, h))); say(h);
