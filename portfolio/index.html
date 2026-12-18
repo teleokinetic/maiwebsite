@@ -254,6 +254,7 @@ body.sheet-open{overflow:hidden}
 
 .story p{color:var(--grey)}
 .story .em{color:var(--ink)}
+.story a{text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:4px}
 .story.scrollink .em{color:inherit}
 .story.scrollink span{transition:color .25s,font-weight .25s}
 .contact{padding-top:84px;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
@@ -444,9 +445,11 @@ body.preview #pv{display:block}
  <section class="about wrap" id="about" aria-label="About">
   <h2 style="margin-bottom:12px">About</h2>
   <div class="story" id="story">
-   <p>I trained as an actor at Florida State and spent my spare time working on film-school sets. Then I spent years teaching movement, a job that is mostly about noticing small things.</p>
-   <p>In August 2026 I started weekly calls with my friend Elwyn to learn how to make good videos. I had never opened DaVinci Resolve. <span class="em">I learned editing, graphics and motion from zero</span>, delivered my first paid edit in October, and my first long-form project in November.</p>
-   <p>Something I've learned that I love about this work is that it's deeply rooted in perception. When I'm choosing between two graphics or two pieces of research, often what I'm doing feels more like sampling two different foods to see which one I like better. Conceptual clarity plays a part. My sense of the whole argumentative thrust plays a part, but so does a sense of feeling: getting really sensitive to when something doesn't “feel right.” And then making sure I articulate that as clearly as possible and make a change.</p>
+   <p>Hi, I’m Tanner.</p>
+   <p>I like history podcasts, movement, meditation, and (you guessed it) making videos.</p>
+   <p>I wanted to make good videos largely because I wanted to be useful. I think AI safety may be one of the most important projects of our time, so I started to ask: How can I contribute?</p>
+   <p>Video is a powerful medium for social change. I knew I had rough but good instincts for video editing. I knew I had a lot of training in theatre and film. And I knew I loved paying attention to small details in my work as an educator and movement teacher.</p>
+   <p>So I hopped on a call with my friend Elwyn in August 2026 to learn how to make good videos. My idea was to do a part-time apprenticeship, but the apprenticeship soon turned into actual work. When we started, I’d never opened DaVinci Resolve. By October, I delivered my first paid edit to MIRI. On November 16, 2026, my <a href="https://www.youtube.com/watch?v=9U-FdOWTxPw" target="_blank" rel="noopener">first long-form project</a> was published.</p>
   </div>
  </section>
 </div>
@@ -799,14 +802,14 @@ new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if(n.tagN
 /* ---------- preview notes (not shown on tannerholman.space) ---------- */
 if(PREVIEW){
   const Q = [
-    {id: 'ink', t: 'Ink emphasis in About', pick: 'Done your way: the story darkens as you scroll, and “I learned editing, graphics and motion from zero” turns bold as it does.', seg: ['phrase:One phrase', 'scroll:Darkens as you scroll']},
+    {id: 'ink', t: 'Ink emphasis in About', pick: 'The story darkens as you scroll. The Dec 18 copy has no bold phrase, so “One phrase” shows it all in grey.', seg: ['phrase:One phrase', 'scroll:Darkens as you scroll']},
     {id: 'poster', t: 'What the film poster shows', pick: 'Done: the loop opens on Nate for 3 seconds (1:34 in the film), then the forecast chart builds.'},
     {id: 'ftitle', t: 'Film title: YouTube’s title or “Most Asked Questions”', pick: 'YouTube’s title, so it matches what a hirer sees when they tap.'},
     {id: 'font', t: 'Type', pick: 'Apple’s system font, as you noted; Inter stands in on Windows and Android. Weights, greys and margins unchanged, since you picked Keep.'},
     {id: 'sections', t: 'Editing and pacing on how many sections', pick: 'Done: “three sections”, your word on Dec 2.'},
     {id: 'raw', t: 'Raw footage on the page', pick: 'The Take Sifter demo plays 12 raw camera clips of Nate. You have Elwyn and Nate’s OK (Dec 2).'},
     {id: 'reels', t: 'Tapping a reel', pick: 'Plays the full reel here, with sound. Add links to Nate’s posts once you have them.'},
-    {id: 'taste', t: 'Last About paragraph', pick: 'Your words from your grant notes, whole (Dec 2).'},
+    {id: 'taste', t: 'About copy', pick: 'Your Dec 18 rewrite, word for word. “first long-form project” links to the film on YouTube.'},
     {id: 'quote', t: 'Elwyn’s quote', pick: 'Hidden until you send it (Dec 2). The block is still in the page, above “Write to me”.'},
     {id: 'ending', t: 'Ending wording', pick: '“Write to me at” with your email. Tap Comment, then tap it to edit in place.'},
     {id: 'numbers', t: 'Numbers card', pick: 'Your read of YouTube on Nov 25: 135K views, 523 comments, eight days in. Refresh before going live.'}
