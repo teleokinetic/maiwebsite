@@ -943,6 +943,12 @@ if(PREVIEW){
    feet stay planted until the body has moved on, then step. On a phone it goes to where you last tapped ---------- */
 {
   const QUICK = true;   /* the brisker chase (Tanner's pick); false is the slower, more lifelike one */
+  /* SNAP (a trial, on the preview only for now; Tanner, Dec 18: "a bit smoother and a bit more responsive ... it waits a
+     little too long ... take out some of the exaggeration"): it answers the pointer at once, from a rest as well; it does
+     not tire or stop to think in the middle of a chase; its speed follows how far away the pointer is, without steps; it
+     keeps its attention for as long as the pointer keeps moving; and its surge, sway and tail are toned down (EX) */
+  const SNAP = PREVIEW, EX = SNAP ? .62 : 1;
+  const chaseV = d => clamp(36 + (d - 40) * .95, 36, 230);
   const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gbtn'; btn.textContent = 'Unleash the alligator'; $('.endc').append(btn);   /* shown with Reduce Motion too: it only moves once someone asks it to */
   const cv = document.createElement('canvas'); cv.id = 'gator'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv); const g = cv.getContext('2d');
   const R = (a, b) => a + Math.random() * (b - a), wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), PI2 = Math.PI * 2;
@@ -1224,7 +1230,7 @@ function drawGator(g, pose) {
 
   /* ---- deciding what to do ---- */
   function go(x, y, v, o = {}){ const p = home ? {x, y} : inView(x, y); plan = {x: p.x, y: p.y, v, t0: last, run: v > 95, runEnd: 0, walked: 0, pauseAt: R(140, 300), ...o}; plan.runEnd = last + R(1.3, 2.3); st = 'go'; }
-  const keen = now => pt.has && now < interest && now - pt.moved < 30;  // paying attention to the pointer?
+  const keen = now => pt.has && (SNAP ? now - pt.moved < 9 : now < interest && now - pt.moved < 30);  // paying attention to the pointer?
   function think(now){ const h = sp[0], dx = pt.x - h.x, dy = pt.y - h.y, d = Math.hypot(dx, dy);
     if(home){ /* put away: it bolts for whichever side of the screen it can clear soonest (the time to wheel round counts as well as
          the distance), straight across, with no rests; steer() ends it once the whole animal is past the edge */
@@ -1238,31 +1244,34 @@ function drawGator(g, pose) {
       const a = th + R(-1.1, 1.1), l = R(30, 130); go(h.x + Math.cos(a) * l, h.y + Math.sin(a) * l, l < 55 ? 10 : R(26, 34)); return; }
     if(d <= STAND + 8){ if(!arrived) arrived = now; if(interest === Infinity) interest = now + R(14, 20); // attention runs out while it watches
       st = 'watch'; until = now + (now - arrived < 3 ? R(1.2, 2.2) : R(5, 9)); return; }
-    arrived = 0; go(pt.x, pt.y, d > (QUICK ? 240 : 380) ? R(140, 175) : d > 80 ? (QUICK ? R(46, 56) : R(30, 40)) : 10, {chase: true}); }
+    arrived = 0; go(pt.x, pt.y, SNAP ? chaseV(d) : d > (QUICK ? 240 : 380) ? R(140, 175) : d > 80 ? (QUICK ? R(46, 56) : R(30, 40)) : 10, {chase: true}); }
   // stop where it can: a point ahead at braking distance, then rest
   const halt = (rest, why) => { const b = vBase * vBase / (2 * DEC) + 2; plan = {x: hd.x + Math.cos(th) * b, y: hd.y + Math.sin(th) * b, v: vBase, after: rest, why}; st = 'go'; };
   function arrive(now){ const p = plan; plan = null; vDes = 0;
     if(p.home){ st = 'gone'; return; }
     if(p.after){ st = 'rest'; until = now + p.after; return; }
-    think(now); if(st === 'go') { st = 'pause'; until = now + R(.3, .8); } }
+    think(now); if(st === 'go') { st = 'pause'; until = now + (SNAP ? R(.06, .16) : R(.3, .8)); } }
 
   /* ---- each frame: behaviour sets a wanted speed and heading ---- */
   function steer(dt, now){ const h = sp[0];
     if(st === 'gone'){ vDes = 0; if(vBase < .5) stop(); return; }
     if(st === 'go'){
-      if(!plan.chase && !plan.home && !plan.why && pt.moved > plan.t0 + .4 && keen(now)){ think(now); if(st !== 'go') return; } // a fresh pointer wins over a stroll
-      if(plan.chase && pt.has){ const dx = pt.x - h.x, dy = pt.y - h.y, d = Math.hypot(dx, dy) || 1; const p = inView(pt.x - dx / d * STAND, pt.y - dy / d * STAND); plan.x = p.x; plan.y = p.y; }
+      if(!plan.chase && !plan.home && (SNAP || !plan.why) && pt.moved > plan.t0 + (SNAP ? .05 : .4) && keen(now)){ think(now); if(st !== 'go') return; } // a fresh pointer wins over a stroll
+      if(plan.chase && pt.has){ const dx = pt.x - h.x, dy = pt.y - h.y, d = Math.hypot(dx, dy) || 1; const p = inView(pt.x - dx / d * STAND, pt.y - dy / d * STAND); plan.x = p.x; plan.y = p.y;
+        if(SNAP) plan.v += (chaseV(d) - plan.v) * Math.min(1, dt * 5); }   // further away, faster; closing in, slower: no steps
       const dx = plan.x - hd.x, dy = plan.y - hd.y, d = Math.hypot(dx, dy), off = wrap(Math.atan2(dy, dx) - th);
       plan.walked += vBase * dt;
       if(d < 3 || (Math.abs(off) > 2 && d < 25) || (plan.chase && Math.hypot(pt.x - h.x, pt.y - h.y) < STAND + 3)){ arrive(now); return; }
       if(plan.home){ const W = document.documentElement.clientWidth, c = sp[8];   // off the side of the screen, tail and all (or scrolled well out of sight): gone
         if(sp.every(q => q.x < -22 || q.x > W + 22) || c.y < scrollY - 120 || c.y > scrollY + innerHeight + 120){ stop(); return; } }
-      if(plan.run && !plan.home && now > plan.runEnd){ halt(QUICK ? R(.7, 1.3) : R(1.8, 3.4), 'tired'); return; } // a burst cannot last: stop, rest, go again
-      if(!plan.why && plan.walked > plan.pauseAt && d > 70 && !plan.home && Math.random() < dt){ halt(R(.6, 1.8), 'pause'); return; } // stop-and-go
+      if(plan.run && !plan.home && !SNAP && now > plan.runEnd){ halt(QUICK ? R(.7, 1.3) : R(1.8, 3.4), 'tired'); return; } // a burst cannot last: stop, rest, go again
+      if(!plan.why && plan.walked > plan.pauseAt && d > 70 && !plan.home && !(SNAP && plan.chase) && Math.random() < dt){ halt(R(.6, 1.8), 'pause'); return; } // stop-and-go
       turnTo(off, dt);
-      vDes = Math.min(plan.v, Math.sqrt(2 * DEC * d) + 3) * clamp(1.4 - .6 * Math.abs(off), .3, 1);
+      vDes = Math.min(plan.v, Math.sqrt(2 * DEC * d) + 3) * (SNAP ? clamp(1.4 - .45 * Math.abs(off), .55, 1) : clamp(1.4 - .6 * Math.abs(off), .3, 1));   // SNAP: it keeps more of its speed through a turn, so it comes round sooner
       return; }
     vDes = 0;
+    /* SNAP: a pointer that has just moved, and is not right beside it, is answered now, whatever it was doing */
+    if(SNAP && st !== 'turn' && pt.has && now - pt.moved < .3 && Math.hypot(pt.x - h.x, pt.y - h.y) > STAND + 16){ arrived = 0; think(now); if(st === 'go') return; vDes = 0; }
     const off = pt.has ? wrap(Math.atan2(pt.y - h.y, pt.x - h.x) - th) : 0;
     look += (clamp(st === 'watch' || st === 'turn' ? off : 0, -.5, .5) - look) * Math.min(1, dt * 3);  // swing the head toward it
     if(st === 'turn'){ vDes = 9; turnTo(off, dt); if(Math.abs(off) < .3){ st = 'watch'; } return; }
@@ -1288,14 +1297,14 @@ function drawGator(g, pose) {
     const G = GAITS[gait], k = Math.min(1, dt * 3); for(const key in G) gp[key] += (G[key] - gp[key]) * k;
     /* lift first, then go; settle onto the belly once it has been still a while */
     still = vBase < .5 ? still + dt : 0;
-    const liftTo = vDes > 0 ? gp.lift : still > .6 ? 0 : lift; lift += clamp(liftTo - lift, -dt * 1.1, dt * 2.6);
-    const ready = vDes === 0 || lift >= gp.lift * .8 || vBase > 1;
+    const liftTo = vDes > 0 ? gp.lift : still > .6 ? 0 : lift; lift += clamp(liftTo - lift, -dt * 1.1, dt * (SNAP ? 6 : 2.6));
+    const ready = vDes === 0 || lift >= gp.lift * (SNAP ? .3 : .8) || vBase > 1;
     vBase += clamp((ready ? vDes : 0) - vBase, -DEC * 1.6 * dt, ACC * (home ? 2.4 : 1) * dt); vBase = Math.max(0, vBase);
     /* the body moves only as the planted feet push: a surge after each footfall */
     // stride grows with speed, but a whole stance must fit inside the leg's reach
     const out = gp.out * REACH, S = Math.min(gp.S * clamp(Math.sqrt(vBase / gp.v), .75, 1.15), 2 * Math.sqrt((.86 * REACH) ** 2 - out * out) / gp.duty), ph = clk % 1;
     const p4 = (1 + Math.cos(PI2 * 4 * (ph - .07))) ** 2 / 1.5, p2 = 1 + gp.p2 * Math.cos(PI2 * 2 * (ph - (gp.duty + 1) / 2));
-    spd = vBase * (gp.p4 * p4 + (1 - gp.p4) * p2);
+    spd = vBase * (1 + (gp.p4 * p4 + (1 - gp.p4) * p2 - 1) * EX);
     hd.x += Math.cos(th) * spd * dt; hd.y += Math.sin(th) * spd * dt; sHead += spd * dt;
     if(sHead - track[track.length - 1].s >= 1){ track.push({x: hd.x, y: hd.y, s: sHead}); if(track[1].s < sHead - 110) track.shift(); }
     // the legs step for the ground the hips cover: forward travel plus the sideways swing of a turn
@@ -1308,7 +1317,7 @@ function drawGator(g, pose) {
   const [H0, H1] = GATOR_SHAPE.HIPS, base = [...Array(N)].map(() => ({x: 0, y: 0})), turn = new Float32Array(N - 1);
   function body(){
     for(let j = 0; j < N; j++){ const p = trackAt(sHead - j * GAP); base[j].x = p.x; base[j].y = p.y; }
-    const psi = PI2 * clk, B = gp.bend * act, Bt = B * Math.cos(psi), T = gp.tail * act;
+    const psi = PI2 * clk, B = gp.bend * act * EX, Bt = B * Math.cos(psi), T = gp.tail * act * EX;
     for(let j = 0; j < N - 1; j++){ const u = j + .5;
       // at left-front touchdown the shoulders turn right and the hips left: the trunk bows out on the left
       const d = u < H0 ? Bt * (-.35 + 1.35 * u / H0) + look * Math.max(0, 1 - u / (H0 - .5)) / 2.2
