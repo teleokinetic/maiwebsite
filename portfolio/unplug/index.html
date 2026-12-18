@@ -31,7 +31,12 @@ h1,h2{font-size:inherit;font-weight:500;margin:0}
   box-shadow:0 10px 28px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.1);font-size:14px;font-weight:500;transition:transform .3s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
 .back:active{transform:scale(.95)}
 .back.away{transform:translateY(-70px);opacity:0;pointer-events:none}
-.pg{max-width:calc(820px + 2*var(--pad));margin:0 auto;padding:max(72px,calc(env(safe-area-inset-top) + 60px)) var(--pad) max(72px,calc(env(safe-area-inset-bottom) + 56px))}
+.foot{margin:88px 0 0;text-align:center}
+.foot a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;color:var(--grey);text-decoration:none;font-size:15px;border-radius:999px;transition:color .16s}
+.foot a:active{transform:scale(.97)}
+@media (hover:hover){.foot a:hover{color:#fff}}
+.foot a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pg{max-width:calc(820px + 2*var(--pad));margin:0 auto;padding:max(72px,calc(env(safe-area-inset-top) + 60px)) var(--pad) max(96px,calc(env(safe-area-inset-bottom) + 80px))}
 /* One line on top, then the video on the left (its thumbnail is the way to YouTube) with my role as a plain list on the right,
    then the video's opening frame coming apart into its layers (moved here from the portfolio page).
    The list is set the way the rows on marvinschwaibold.com are (measured Nov 24 and 28, and again Dec 18): one size and one
@@ -52,10 +57,6 @@ h1{font-weight:500}
 /* The animation sits below the first screen. Two things lead the eye down to it (after molly.studio, studied Dec 18, in this
    page's own terms): light spills up from it in the colours of the frame it takes apart, shifting slowly the way a screen lights
    a dark room; and it arrives small and grows to full size as it is scrolled into view. */
-.psw{position:fixed;left:14px;bottom:14px;z-index:41;margin:0;font-size:12px;color:var(--grey);display:none;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;background:rgba(30,30,33,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.psw button{font:inherit;color:#fff;background:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 12px;cursor:pointer}
-.psw button.on{background:#fff;color:#111;border-color:#fff;font-weight:600}
-@media (min-width:760px){.psw{display:flex}}
 .arrive{position:relative;margin:56px 0 0}
 .pg .role{position:relative;margin:0;transform-origin:50% 0;will-change:transform}
 .spill{position:absolute;left:-8%;right:-8%;top:-190px;height:420px;pointer-events:none;opacity:var(--sp,1);transition:opacity .4s}
@@ -126,9 +127,8 @@ h1{font-weight:500}
   /* the video and "My role" side by side, centred in the first screen; the animation starts below it,
      and its light reaches up to the foot of that screen */
   .pg{padding-top:0}
-  .top{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:56px;align-items:start;align-content:center;min-height:100svh;padding:84px 0 72px}
+  .top{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:56px;align-items:start;align-content:center;min-height:100svh;padding:84px 0 calc(72px + 10svh)}   /* a touch above the middle */
   .mine{margin-top:47px}
-  .pg[data-pos=up] .top{padding-bottom:calc(72px + 10svh)}
   .arrive{margin-top:40px}
   .spill{top:-330px;height:620px}
 }
@@ -143,7 +143,7 @@ h1{font-weight:500}
 <body>
 <a class="back" id="back" href="../"><span aria-hidden="true">←</span>Portfolio</a>
 
-<main class="pg" id="pg" data-pos="mid">
+<main class="pg">
  <div class="top">
   <div class="hero">
    <h1 class="in">I helped make this video!</h1>
@@ -176,6 +176,7 @@ h1{font-weight:500}
    </div>
  </div>
  </div>
+ <p class="foot"><a href="../" id="back2"><span aria-hidden="true">←</span>Portfolio</a></p>
 </main>
 
 <script>
@@ -183,11 +184,12 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 
-/* the way back: inside the portfolio it closes the page (the button, or Escape); on its own it is a link to the portfolio */
+/* the way back: inside the portfolio it closes the page (the button, or Escape); on its own it is a link to the portfolio.
+   The button leaves as you scroll down and comes back the moment you scroll up; the same link waits at the foot of the page. */
 { const b = $('#back'), framed = window.parent !== window; let ly = 0;
   const close = () => parent.postMessage({story: 'close'}, '*');
   addEventListener('scroll', () => { const y = scrollY; b.classList.toggle('away', y > 140 && y > ly); ly = y; }, {passive: true});
-  if(framed){ b.addEventListener('click', e => { e.preventDefault(); close(); }); addEventListener('keydown', e => { if(e.key === 'Escape') close(); }); } }
+  if(framed){ [b, $('#back2')].forEach(a => a.addEventListener('click', e => { e.preventDefault(); close(); })); addEventListener('keydown', e => { if(e.key === 'Escape') close(); }); } }
 
 /* the animation arrives: it starts at 82% and grows to full size as it is scrolled up the screen, following the scroll with a
    little weight; the light it casts upward dims as it takes its place. With reduced motion it is simply there. */
@@ -199,16 +201,6 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const step = () => { s += (to - s) * .16; if(Math.abs(to - s) < .0005) s = to; role.style.transform = s === 1 ? '' : `scale(${s.toFixed(4)})`;
     if(s !== to) requestAnimationFrame(step); else on = false; };
   addEventListener('scroll', aim, {passive: true}); addEventListener('resize', aim); role.style.transform = RM ? '' : `scale(${s})`; aim(); }
-
-/* preview only: the first screen centred, or sitting a little higher (never on the live site) */
-if(location.hostname !== 'tannerholman.space'){ const pg = $('#pg'), opts = [['mid', 'Centred'], ['up', 'A little higher']];
-  let v = (location.search.match(/[?&]pos=(mid|up)/) || [])[1]; try{ v = v || localStorage.getItem('unplugPos'); }catch(e){}
-  if(opts.some(o => o[0] === v)) pg.dataset.pos = v;
-  const sw = document.createElement('p'); sw.className = 'psw';
-  sw.innerHTML = 'Preview only · first screen ' + opts.map(o => `<button type="button" data-v="${o[0]}">${o[1]}</button>`).join('');
-  const mark = () => $$('button', sw).forEach(b => { const y = pg.dataset.pos === b.dataset.v; b.classList.toggle('on', y); b.setAttribute('aria-pressed', y); });
-  sw.onclick = e => { const b = e.target.closest('button'); if(!b) return; pg.dataset.pos = b.dataset.v; try{ localStorage.setItem('unplugPos', b.dataset.v); }catch(e){} mark(); dispatchEvent(new Event('resize')); scrollTo(0, 0); };
-  mark(); document.body.appendChild(sw); }
 
 /* ---------- my role: the frame comes apart into its layers ---------- */
 {
