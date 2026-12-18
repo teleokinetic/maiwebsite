@@ -146,22 +146,8 @@ html.js body.in .ar.dr{animation-name:drop;animation-duration:.7s}
   .rlist{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;list-style:decimal;padding-left:1.3em}
   .rlist li::marker{color:var(--grey)}
 }
-.crows{list-style:none;margin:40px 0 0;padding:0}
-.crows > li{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line);padding:11px 0}
-.crows > li:not(.srcrow){grid-template-columns:120px minmax(0,1fr);gap:10px}
-.crows .g{font-size:inherit}
-.srcrow button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;cursor:pointer}
-.srcrow button > .g{grid-column:1;font-size:14px;color:#b0b0b4}
-.srcrow button i{grid-row:1;grid-column:2;align-self:center;font-style:normal;font-size:20px;color:var(--grey);transition:transform .3s}
-.srcrow button[aria-expanded=true] i{transform:rotate(45deg)}
 .badge{display:inline-block;font:600 10px/1 -apple-system,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:4px;padding:3px 5px;margin-right:8px;vertical-align:2px}
-.srcl{list-style:none;margin:8px 0 0;padding:0}
 /* the label column fits the longest label, "Title and thumbnail by", on one line */
-.srcl > li{display:grid;grid-template-columns:186px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid #f2f2f3}
-@media (max-width:379px){.srcl > li{grid-template-columns:120px minmax(0,1fr)}}
-.srcl a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:9px 0;border-top:1px solid #f2f2f3;text-decoration:none}
-.srcl a .g{grid-column:1;font-size:13px;color:#b0b0b4}
-.srcl a i{grid-row:1/span 2;grid-column:2;align-self:center;font-style:normal;color:var(--grey)}
 
 
 
@@ -291,7 +277,6 @@ blockquote cite{display:block;margin-top:4px;font-style:normal;color:var(--grey)
   .halo{inset:8% 6% -3%;filter:blur(60px)}
   .player{border-radius:24px}
   .player .chip{left:20px;bottom:20px}
-  .crows{margin-top:56px}
   .cv .tt{left:28px;right:28px;bottom:24px}
   .cv .ca{right:24px;top:20px}
   .top{padding-top:44px}
@@ -359,25 +344,7 @@ blockquote{margin-bottom:40px}
 .endp i.on{opacity:1}
 /* on a phone "Copied" would wrap onto a line of its own and hold that line open; there it sits above the end of the address instead */
 @media (max-width:480px){.endp i{position:absolute;right:0;bottom:100%;margin:0 0 2px}}
-/* an instant print of me comes out beside it when the ending scrolls into view. It arrives the way his hover preview does:
-   a 1.2 s spring that swings past and settles at -4.9 degrees, growing from 95%, the picture inside from 97% */
-.hi{display:block;position:absolute;left:calc(100% - 26px);bottom:-14px;width:164px;aspect-ratio:164/232;pointer-events:none;z-index:3}
-.hip{position:absolute;inset:0;border-radius:4px;background:#fff;padding:7px 7px 30px;box-shadow:0 34px 50px -20px rgba(0,0,0,.4),0 4px 12px rgba(0,0,0,.14);transform-origin:50% 50%;transform:rotate(0deg) scale(.95);opacity:0;transition:transform 1.2s linear(0.0000, 0.1402, 0.4477, 0.7771, 1.0345, 1.1817, 1.2240, 1.1917, 1.1225, 1.0489, 0.9915, 0.9590, 0.9498, 0.9573, 0.9728, 0.9893, 1.0021, 1.0093, 1.0112, 1.0095, 1.0060, 1.0023, 0.9995, 0.9979, 1),opacity .2s cubic-bezier(.215,.61,.355,1)}
-.hi.on .hip{transform:rotate(-4.9deg) scale(1);opacity:1}
-.hip .pfr{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:#222}
-.hip img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(.97);transition:transform 1s cubic-bezier(.215,.61,.355,1)}
-.hi.on .hip img{transform:scale(1)}
-/* "me" flush with the photo's left edge, halfway up the white foot. The white line starts where the word ends, so the word reads
-   straight into it: one arc that sweeps right to left over my dark shirt and stops just short of my chin */
-.hip svg{position:absolute;left:7px;top:7px;width:calc(100% - 14px);height:calc(100% - 37px);overflow:visible}
-.hip text{font:600 13.5px Inter,system-ui,sans-serif;letter-spacing:-.02em;fill:#1c1c1e;opacity:0;transition:opacity .3s ease-out}
-.hip path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;stroke-dashoffset:90;transition:stroke-dashoffset .4s ease-out}
-.hi.on text{opacity:1;transition-delay:.45s}.hi.on path{stroke-dashoffset:0;transition-delay:.85s}
-@media (max-width:760px){.hi{left:auto;right:6px;bottom:auto;top:calc(100% + 2px);width:112px}}
 @media (min-width:761px){.contact blockquote{max-width:26em}}
-/* while the quote is hidden the photo hangs from the address line, clear of the dates above it */
-@media (min-width:761px){.contact blockquote[hidden] + .endc .hi{bottom:auto;top:-44px}}
-@media (max-width:340px){.hi{width:92px}}
 .upd{margin:16px 0 0;color:var(--grey)}
 /* the alligator: a quiet text button under the contact lines, and the small canvas that travels with the animal */
 .gbtn{display:block;margin:6px 0 -10px;padding:10px 0;border:0;background:none;font:inherit;color:var(--grey);text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:4px;cursor:pointer}
@@ -488,7 +455,7 @@ body.preview #pv{display:block}
 <div class="sheet one" id="sheet1">
  <header class="top wrap">
   <h1 class="ar">Tanner Holman</h1>
-  <p class="ar" style="--d:.12s">Editing, research, graphics, and motion.</p>
+  <p class="ar" style="--d:.12s">Video editor, visual designer &amp; educator</p>
  </header>
 
  <section class="wrap" aria-label="The long-form film">
@@ -506,15 +473,6 @@ body.preview #pv{display:block}
    <button class="nc n1" id="numsb" aria-expanded="false" aria-label="135K views, 523 comments in the first 8 days. Tap to see how an hour of raw footage became the film"><b>135K views · 523 comments</b><span>in the first 8d</span></button>
   </div>
 
-  <ul class="crows">
-   <li class="srcrow"><button id="srcb" aria-expanded="false" aria-controls="srcl"><span>Credits</span><i aria-hidden="true">+</i></button>
-    <ul class="srcl" id="srcl" hidden>
-     <li><span>Produced by</span><span class="g">Elwyn Foote</span></li>
-     <li><span>Edited by</span><span class="g">Elwyn Foote and Tanner Holman</span></li>
-     <li><span>Graphics by</span><span class="g">Tanner Holman</span></li>
-     <li><span>Title and thumbnail by</span><span class="g">Tanner Holman</span></li>
-    </ul></li>
-  </ul>
  </section>
 
 </div>
@@ -575,9 +533,8 @@ body.preview #pv{display:block}
  <section class="contact wrap" id="contact" aria-label="Contact">
   <blockquote hidden><span class="tbd">“[Elwyn's quote]”</span><cite>Elwyn Foote, producer at MIRI</cite></blockquote>
   <div class="endc">
-   <p class="endp">Write to me at <button type="button" id="mailb" aria-label="Copy my email address: tannerholman97@gmail.com">tannerholman97@gmail.com</button><i id="mails" aria-live="polite">Copied</i>
-    <span class="hi" aria-hidden="true"><span class="hip"><span class="pfr"><img src="media/me.jpg" alt="" loading="lazy"></span><svg viewBox="0 0 100 133" preserveAspectRatio="none"><text x="0.6" y="147.4">me</text><path d="M19.5 131.5A19 19 0 0 0 29.5 105M29.5 105l-.5 6.4M29.5 105l5.5 3.2"/></svg></span></span></p>
-   <p class="upd">Updated Dec 5, 2026</p>
+   <p class="endp">Write to me at <button type="button" id="mailb" aria-label="Copy my email address: tannerholman97@gmail.com">tannerholman97@gmail.com</button><i id="mails" aria-live="polite">Copied</i></p>
+   <p class="upd">Updated Dec 18, 2026</p>
   </div>
  </section>
 </div>
@@ -628,8 +585,6 @@ if(PREVIEW) document.body.classList.add('preview');
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = 'Unfortunately, We Can\'t Just Unplug It';
     p.innerHTML = ''; p.appendChild(f); p.style.cursor = 'default'; };
 }
-/* sources: a row that opens in place */
-{ const b = $('#srcb'), l = $('#srcl'); b.onclick = () => { const o = l.hidden; l.hidden = !o; b.setAttribute('aria-expanded', o); }; }
 /* numbers card: tap fans the stack, and the card behind plays how the hour became the film (HOUR, below) */
 { const n = $('#nums'), b = $('#numsb'); let tm = 0; b.onclick = () => { const on = n.classList.toggle('fan'); b.setAttribute('aria-expanded', on); clearTimeout(tm);
     if(on){ HOUR.reset(); tm = setTimeout(HOUR.replay, 420); } else tm = setTimeout(HOUR.reset, 550); }; }
@@ -995,13 +950,11 @@ setInk(INK);
     b.classList.toggle('away', small.matches && d > 0 && y > 240 && !ix.classList.contains('open')); }, {passive: true});
 }
 
-/* ---------- the ending: tapping the address copies it (or opens the mail app where copying is not allowed). The photo comes
-   out when the ending scrolls into view and tucks back when it leaves, so it greets you each time ---------- */
+/* ---------- the ending: tapping the address copies it (or opens the mail app where copying is not allowed) ---------- */
 {
-  const p = $('.endp'), st = $('#mails'), hi = $('.hi', p), ADDR = 'tannerholman97@gmail.com'; let tm, th;
+  const st = $('#mails'), ADDR = 'tannerholman97@gmail.com'; let tm;
   $('#mailb').onclick = () => { const done = () => { st.classList.add('on'); clearTimeout(tm); tm = setTimeout(() => st.classList.remove('on'), 1800); };
     (navigator.clipboard ? navigator.clipboard.writeText(ADDR) : Promise.reject()).then(done, () => { location.href = 'mailto:' + ADDR; }); };
-  new IntersectionObserver(es => es.forEach(e => { clearTimeout(th); if(e.isIntersecting) th = setTimeout(() => hi.classList.add('on'), RM ? 0 : 350); else hi.classList.remove('on'); }), {threshold: .9}).observe(p);
 }
 
 /* the Take Sifter demo opens in a frame that takes the keyboard, and a key pressed in a frame never reaches this page:
@@ -1022,7 +975,7 @@ if(PREVIEW){
     {id: 'taste', t: 'Last About paragraph', pick: 'Your words from your grant notes, whole (Dec 2).'},
     {id: 'quote', t: 'Elwyn’s quote', pick: 'Hidden until you send it (Dec 2). The block is still in the page, above “Write to me”.'},
     {id: 'index', t: 'Index cards: titles, order, pictures', pick: 'Yours to edit. Open the index, tap Comment, then tap a title to change its words in place. For order or a different picture, pin a note on the card.'},
-    {id: 'ending', t: 'Ending wording', pick: '“Write to me at” with your email, and “Updated Dec 5, 2026”. Tap Comment, then tap either to edit in place.'},
+    {id: 'ending', t: 'Ending wording', pick: '“Write to me at” with your email, and “Updated Dec 18, 2026”. Tap Comment, then tap either to edit in place.'},
     {id: 'numbers', t: 'Numbers card', pick: 'Your read of YouTube on Nov 25: 135K views, 523 comments, eight days in. Refresh before going live.'}
   ];
   const btn = $('#pvb'), pane = $('#pvp'), list = $('#pvlist');
