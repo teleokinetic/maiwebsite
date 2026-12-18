@@ -268,7 +268,7 @@ blockquote cite{display:block;margin-top:4px;font-style:normal;color:var(--grey)
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
 
 /* ===== pass 4 ===== */
-#player,#recent,#nums,#reels,#sift,#reelsh,#gfx,#about,#contact{scroll-margin-top:72px}
+#player,#recent,#nums,#reels,#reelsh,#gfx,#about,#contact{scroll-margin-top:72px}
 
 /* the hour card gets room before the dark band */
 .sheet.one{padding-bottom:64px}
@@ -434,7 +434,6 @@ body.preview #pv{display:block}
    </div>
   </div>
  </div>
- <div class="wide sift" id="sift"><button class="cv ts" id="tcard" aria-haspopup="dialog" aria-label="Take Sifter. Structure the footage in the order of the argument, not the order it was recorded. Try it!"><span class="ca ex" aria-hidden="true"><svg viewBox="0 0 18 18"><path class="e1" d="M10.5 3h4.5v4.5"/><path class="e2" d="M7.5 15H3v-4.5"/></svg></span><span class="tt"><b>Take Sifter</b><span class="mono">Structure the footage in the order of the argument, not the order it was recorded. Try it!</span></span><span class="tsv" aria-hidden="true"></span></button></div>
  <div class="wide" id="reelsh"><h2 style="margin-bottom:0">Reels</h2></div>
  <div class="rail" id="rail">
   <button class="rc" data-q="1"><span class="rv"><img src="media/q1-poster.jpg" alt=""><video data-src="media/q1-loop.mp4" muted loop playsinline preload="none"></video><span class="rt"><b>How can something so error-prone be so dangerous?</b></span><span class="chip"><i></i>Watch</span></span></button>
@@ -577,16 +576,6 @@ if(PREVIEW) document.body.classList.add('preview');
     const put = d => ['views', 'likes', 'comments'].forEach(k => { const n = +d[k]; if(n > 0) $$(`[data-n=${k}]`, box).forEach(e => e.textContent = short(n)); });
     box.hidden = false; put(box.dataset);
     fetch(HERE + 'media/recent/unplug-stats.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => d && put(d)).catch(() => {}); }
-
-  /* preview only: ways for the thumbnail to live in the first card (never on the live site) */
-  if(PREVIEW){ const c1 = $('#rc1'), opts = [['a', 'Edge to edge'], ['b', 'Whole, floating'], ['c', 'Whole, on its own blur'], ['d', 'YouTube look, on black'], ['e', 'YouTube look, on its own blur'], ['f', 'Edge to edge, with the numbers']];
-    let v = (location.search.match(/[?&]thumb=([a-f])/) || [])[1]; try{ v = v || localStorage.getItem('recentThumb'); }catch(e){}
-    if(opts.some(o => o[0] === v)) c1.dataset.thumb = v;
-    const sw = document.createElement('div'); sw.className = 'wrap rsw recsw';
-    sw.innerHTML = '<p>Preview only · thumbnail ' + opts.map(o => `<button type="button" data-v="${o[0]}">${o[1]}</button>`).join('') + '</p>';
-    const mark = () => $$('button', sw).forEach(b => { const on = c1.dataset.thumb === b.dataset.v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    sw.onclick = e => { const b = e.target.closest('button'); if(!b) return; c1.dataset.thumb = b.dataset.v; try{ localStorage.setItem('recentThumb', b.dataset.v); }catch(e){} mark(); };
-    mark(); $('#recent').appendChild(sw); }
 }
 
 /* the hour's numbers: lengths, the pieces of raw the film uses, and where the graphics sit */
@@ -1312,7 +1301,6 @@ function drawGator(g, pose) {
     get gait(){ return vBase < .5 && !feet.some(f => f.sw) ? 'rest' : gait; }, get pose(){ return pose; }, steps};
 }
 </script>
-<script src="take-sifter/open.js" defer></script>
 <script data-goatcounter="https://tannerholman.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
