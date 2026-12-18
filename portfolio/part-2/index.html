@@ -161,5 +161,7 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const io = new IntersectionObserver(es => { if(!es.some(e => e.isIntersecting) || stop) return; io.disconnect(); stop = Part2.story(el, {base: 'media/'}); }, {rootMargin: '0px 0px 160px 0px'});
   io.observe(el); addEventListener('pagehide', () => { try{ stop && stop(); }catch(e){} }); }
 </script>
+<!-- the way down: a chevron and the alligator (a trial, preview only for now; see the file) -->
+<script src="../gator-cue.js"></script>
 </body>
 </html>
