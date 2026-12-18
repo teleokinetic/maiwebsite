@@ -350,9 +350,8 @@ blockquote{margin-bottom:40px}
 /* on a phone "Copied" would wrap onto a line of its own and hold that line open; there it sits above the end of the address instead */
 @media (max-width:480px){.endp i{position:absolute;right:0;bottom:100%;margin:0 0 2px}}
 @media (min-width:761px){.contact blockquote{max-width:26em}}
-.upd{margin:16px 0 0;color:var(--grey)}
 /* the alligator: a quiet text button under the contact lines, and the small canvas that travels with the animal */
-.gbtn{display:block;margin:6px 0 -10px;padding:10px 0;border:0;background:none;font:inherit;color:var(--grey);text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:4px;cursor:pointer}
+.gbtn{display:block;margin:10px 0 -10px;padding:10px 0;border:0;background:none;font:inherit;color:var(--grey);text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:4px;cursor:pointer}
 .gbtn[hidden]{display:none}
 #gator{position:absolute;left:0;top:0;z-index:55;pointer-events:none;display:none;will-change:transform}
 #gator.on{display:block}
@@ -535,7 +534,6 @@ body.preview #pv{display:block}
   <blockquote hidden><span class="tbd">“[Elwyn's quote]”</span><cite>Elwyn Foote, producer at MIRI</cite></blockquote>
   <div class="endc">
    <p class="endp">Write to me at <button type="button" id="mailb" aria-label="Copy my email address: tannerholman97@gmail.com">tannerholman97@gmail.com</button><i id="mails" aria-live="polite">Copied</i></p>
-   <p class="upd">Updated Dec 18, 2026</p>
   </div>
  </section>
 </div>
@@ -918,7 +916,7 @@ if(PREVIEW){
     {id: 'taste', t: 'Last About paragraph', pick: 'Your words from your grant notes, whole (Dec 2).'},
     {id: 'quote', t: 'Elwyn’s quote', pick: 'Hidden until you send it (Dec 2). The block is still in the page, above “Write to me”.'},
     {id: 'index', t: 'Index cards: titles, order, pictures', pick: 'Yours to edit. Open the index, tap Comment, then tap a title to change its words in place. For order or a different picture, pin a note on the card.'},
-    {id: 'ending', t: 'Ending wording', pick: '“Write to me at” with your email, and “Updated Dec 18, 2026”. Tap Comment, then tap either to edit in place.'},
+    {id: 'ending', t: 'Ending wording', pick: '“Write to me at” with your email. Tap Comment, then tap it to edit in place.'},
     {id: 'numbers', t: 'Numbers card', pick: 'Your read of YouTube on Nov 25: 135K views, 523 comments, eight days in. Refresh before going live.'}
   ];
   const btn = $('#pvb'), pane = $('#pvp'), list = $('#pvlist');
@@ -999,7 +997,7 @@ if(PREVIEW){
    feet stay planted until the body has moved on, then step. On a phone it goes to where you last tapped ---------- */
 {
   const QUICK = true;   /* the brisker chase (Tanner's pick); false is the slower, more lifelike one */
-  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gbtn'; btn.textContent = 'Unleash the alligator'; $('.upd').after(btn);   /* shown with Reduce Motion too: it only moves once someone asks it to */
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gbtn'; btn.textContent = 'Unleash the alligator'; $('.endc').append(btn);   /* shown with Reduce Motion too: it only moves once someone asks it to */
   const cv = document.createElement('canvas'); cv.id = 'gator'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv); const g = cv.getContext('2d');
   const R = (a, b) => a + Math.random() * (b - a), wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), PI2 = Math.PI * 2;
   /* ---- how it is drawn: from above (swap in a new drawing by replacing what is between the markers) ---- */
