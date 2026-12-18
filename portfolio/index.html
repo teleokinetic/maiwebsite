@@ -301,6 +301,32 @@ body.sheet-open{overflow:hidden}
 @media (max-width:760px){.hi{width:112px}}
 @media (max-width:340px){.hi{width:92px}}
 @media (prefers-reduced-motion:reduce){.hip,.hi.on .hip{transform:rotate(3.5deg);filter:none;transition:opacity .2s}}
+/* ---------- about: "AI safety may be one of the most important projects of our time" is a link to Neel Nanda's post.
+   Resting the pointer on it sends a screenshot of the post out of the words, the way "I'm Tanner" sends out the photo;
+   leaving tucks it back. The script sets left/top (where it rests) and --ox/--oy (the point in the words it flies out of
+   and back into). .xi is the piece that moves. The flight is the photo's, a little slower for a bigger card: it swings
+   past and settles at -1.5 degrees. Two yellow boxes are laid over the picture as a highlighter (the picture file is
+   not changed) and sweep left to right once it has landed. ---------- */
+.xl{-webkit-tap-highlight-color:transparent}
+.xl:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:3px}
+.xp{display:block;position:absolute;left:0;top:0;width:400px;max-width:100%;z-index:4;pointer-events:none}
+.xp.tap.on{pointer-events:auto}
+.xi{display:block;transform-origin:var(--ox,50%) var(--oy,130%);transform:rotate(10deg) scale(.04);opacity:0;filter:blur(4px);
+  transition:transform .2s cubic-bezier(.5,0,.9,.4),opacity .16s ease-in,filter .16s}
+.xp.on .xi{transform:rotate(-1.5deg) scale(1);opacity:1;filter:blur(0);
+  transition:transform .52s cubic-bezier(.18,1.22,.32,1),opacity .12s ease-out,filter .22s ease-out}
+.story .xc{display:block;position:relative;text-decoration:none;border-radius:12px;overflow:hidden;background:#fff;
+  box-shadow:0 34px 50px -20px rgba(0,0,0,.4),0 4px 12px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.06)}
+.xc img{display:block;width:100%;height:auto}
+/* the highlighter: boxes as shares of the picture (856 x 520), so they hold at any size. --d: when each sweep starts, --s: how long it takes */
+.xc .hl{position:absolute;background:#ffec3d;mix-blend-mode:multiply;border-radius:2px;transform-origin:0 50%;transform:scaleX(0)}
+.xc .hl.a{left:16.939%;top:54.038%;width:72.430%;height:8.462%;--d:.46s;--s:.2s}
+.xc .hl.b{left:2.570%;top:63.269%;width:77.453%;height:8.462%;--d:.68s;--s:.21s}
+.xp.on .hl{transform:scaleX(1);transition:transform var(--s) linear var(--d)}
+@media (prefers-reduced-motion:reduce){
+  .xi,.xp.on .xi{transform:rotate(-1.5deg);filter:none;transition:opacity .2s}
+  .xc .hl,.xp.on .hl{transform:none;transition:none}
+}
 .story.scrollink .em{color:inherit}
 .story.scrollink span{transition:color .25s,font-weight .25s}
 .contact{padding-top:84px;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
@@ -471,9 +497,10 @@ body.preview #pv{display:block}
   <h2 style="margin-bottom:12px">About</h2>
   <div class="story" id="story">
    <span class="hi" id="mepic" aria-hidden="true"><span class="hip"><span class="pfr"><img src="media/me.jpg" alt="" loading="lazy"></span></span></span>
+   <span class="xp" id="xpop"><span class="xi"><a class="xc" href="https://x.com/NeelNanda5/status/2134011578966216936" target="_blank" rel="noopener" tabindex="-1"><img src="media/neel-post.png" width="856" height="520" alt="Post by Neel Nanda on X, Dec 18, 2026, with two sentences highlighted. Opens the post." loading="eager"><span class="hl a"></span><span class="hl b"></span></a></span></span>
    <p>Hi, <button type="button" class="meb" id="meb" aria-expanded="false" aria-label="I’m Tanner. Show a photo of me">I’m Tanner</button>.</p>
    <p>I like history podcasts, movement, meditation, and (you guessed it) making videos.</p>
-   <p>I wanted to make good videos largely because I wanted to be useful. I think AI safety may be one of the most important projects of our time, so I started to ask: How can I contribute?</p>
+   <p>I wanted to make good videos largely because I wanted to be useful. I think <a class="xl" id="xl" href="https://x.com/NeelNanda5/status/2134011578966216936" target="_blank" rel="noopener">AI safety may be one of the most important projects of our time</a>, so I started to ask: How can I contribute?</p>
    <p>Video is a powerful medium for social change. I knew I had rough but good instincts for video editing. I knew I had a lot of training in theatre and film. And I knew I loved paying attention to small details in my work as an educator and movement teacher.</p>
    <p>So I hopped on a call with my friend Elwyn in August 2026 to learn how to make good videos. My idea was to do a part-time apprenticeship, but the apprenticeship soon turned into actual work. When we started, I’d never opened DaVinci Resolve. By October, I delivered my first paid edit to MIRI. On November 16, 2026, my <a href="https://www.youtube.com/watch?v=9U-FdOWTxPw" target="_blank" rel="noopener">first long-form project</a> was published.</p>
   </div>
@@ -829,12 +856,49 @@ setInk(INK);
   const place = () => { const st = $('#story').getBoundingClientRect(), r = b.getBoundingClientRect(), w = hi.offsetWidth, h = hi.offsetHeight,
       t = ($$('.w', b).find(x => /Tanner/.test(x.textContent)) || b).getBoundingClientRect(), left = Math.min(r.right - st.left + (innerWidth < 500 ? 22 : 36), st.width - w), top = r.top + r.height / 2 - st.top - h * .62;
     hi.style.left = left + 'px'; hi.style.top = top + 'px'; hi.style.setProperty('--dx', (left - (t.left + t.width / 2 - st.left)) + 'px'); hi.style.setProperty('--oy', (r.top + r.height / 2 - st.top - top) + 'px'); };
-  const set = on => { if(on) place(); hi.classList.toggle('on', on); b.setAttribute('aria-expanded', on); };
+  const set = on => { if(on){ place(); window.tuckPost && tuckPost(); } hi.classList.toggle('on', on); b.setAttribute('aria-expanded', on); };
   { b.addEventListener('pointerenter', e => { if(e.pointerType !== 'mouse') return; hov = true; set(true); });
     b.addEventListener('pointerleave', e => { if(e.pointerType !== 'mouse') return; hov = false; set(false); });
     b.addEventListener('click', e => { e.stopPropagation(); if(hov) return; set(!hi.classList.contains('on')); });
     b.addEventListener('focus', () => { if(b.matches(':focus-visible')) set(true); }); b.addEventListener('blur', () => { if(!hov) set(false); });
     addEventListener('click', () => set(false)); addEventListener('keydown', e => { if(e.key === 'Escape') set(false); }); addEventListener('resize', () => { if(hi.classList.contains('on')) place(); }); } }
+
+/* ---------- about: resting the pointer on the "AI safety…" link sends a screenshot of Neel Nanda's post out of the words,
+   above the line; leaving tucks it back. A mouse click, or Enter, opens the post (it is a plain link). Without a mouse a
+   tap sends the card out instead of opening the link, and the card is then the link; a tap on the words again, or
+   anywhere else, or Escape, tucks it back. The keyboard's focus shows it too. Opening it tucks the photo of Tanner back,
+   and the photo's script calls tuckPost() when it opens, so only one of the two is ever out. ---------- */
+{ const a = $('#xl'), xp = $('#xpop'), story = $('#story'); let hov = false, byTap = false, last = 'mouse';
+  /* where it rests: over the phrase, centred on its longest line, inside the column, its foot 14px above the first line.
+     If that would run off the top of the screen it goes under the last line (or stays above when there is even less room
+     below). It flies out of the middle of the longest line. */
+  /* (page chat, Dec 18: once the scroll ink has split the words into spans, Chrome gives one box per word, so the boxes
+     are joined back into lines here; Safari already gives one per line) */
+  const place = () => { const st = story.getBoundingClientRect(), rs = [...a.getClientRects()].filter(r => r.width > 2).reduce((L, r) => { const l = L[L.length - 1];
+      if(l && Math.abs(l.top - r.top) < r.height / 2){ l.left = Math.min(l.left, r.left); l.right = Math.max(l.right, r.right); l.top = Math.min(l.top, r.top); l.bottom = Math.max(l.bottom, r.bottom); l.width = l.right - l.left; l.height = l.bottom - l.top; }
+      else L.push({left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height}); return L; }, []); if(!rs.length) return;
+    const first = rs[0], lastR = rs[rs.length - 1], wide = rs.reduce((m, r) => r.width > m.width ? r : m, first), W = xp.offsetWidth, H = xp.offsetHeight, gap = 14;
+    const cx = wide.left + wide.width / 2 - st.left, left = Math.max(0, Math.min(cx - W / 2, st.width - W));
+    const below = innerHeight - lastR.bottom, up = first.top - H - gap > 6 || (below - H - gap <= 6 && first.top > below), top = up ? first.top - st.top - H - gap : lastR.bottom - st.top + gap;
+    xp.style.left = left + 'px'; xp.style.top = top + 'px'; xp.style.setProperty('--ox', (cx - left) + 'px'); xp.style.setProperty('--oy', (wide.top + wide.height / 2 - st.top - top) + 'px'); };
+  const set = on => { if(on === xp.classList.contains('on')) return;
+    if(on){ place(); $('#mepic').classList.remove('on'); $('#meb').setAttribute('aria-expanded', false); } else byTap = false;
+    xp.classList.toggle('on', on); };
+  window.tuckPost = () => set(false);
+  a.addEventListener('pointerdown', e => { last = e.pointerType; });
+  a.addEventListener('pointerenter', e => { if(e.pointerType !== 'mouse') return; hov = true; set(true); });
+  a.addEventListener('pointerleave', e => { if(e.pointerType !== 'mouse') return; hov = false; set(false); });
+  a.addEventListener('click', e => { e.stopPropagation(); if(!(e.detail > 0 && last !== 'mouse')) return;   /* mouse or keyboard: the link opens the post */
+    e.preventDefault(); const on = !xp.classList.contains('on'); xp.classList.add('tap'); set(on); byTap = on; });
+  a.addEventListener('focus', () => { if(a.matches(':focus-visible')) set(true); });
+  a.addEventListener('blur', () => { if(!hov && !byTap) set(false); });
+  $('.xc', xp).addEventListener('click', e => e.stopPropagation());
+  addEventListener('click', () => set(false)); addEventListener('keydown', e => { if(e.key === 'Escape') set(false); });
+  /* (page chat, Dec 18: Safari's engine does not always send a click for a tap on plain text, so a finger going down
+     anywhere but the words or the card tucks it back too) */
+  addEventListener('pointerdown', e => { if(e.pointerType !== 'mouse' && !(e.target.closest && e.target.closest('#xl,#xpop'))) set(false); });
+  addEventListener('resize', () => { if(xp.classList.contains('on')) place(); });
+  if(window.ResizeObserver) new ResizeObserver(() => { if(xp.classList.contains('on')) place(); }).observe(xp); }
 
 /* ---------- the ending: tapping the address copies it (or opens the mail app where copying is not allowed) ---------- */
 {
