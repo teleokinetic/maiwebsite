@@ -45,15 +45,9 @@ button{font:inherit;color:inherit}
 .sheet.mid{border-radius:14px;padding-bottom:84px}
 .reels.two{margin-top:-14px;padding-top:100px}
 .reels.two::before{display:none}   /* it tucks 14px under the About sheet itself; the tall dark backing would cover the band above */
-.reels.two .wallh{margin-top:0}
 .sheet.end > .contact{padding-top:64px}
-/* preview only: About before the reels (the reels then open the second dark band, above the wall) */
-body.aup #reels .rec{margin-bottom:0}
-body.aup .reels.two .wallh{margin-top:84px}
-.osw{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:52;margin:0;max-width:calc(100vw - 28px);font-size:12px;color:rgba(255,255,255,.7);display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border-radius:18px;background:rgba(30,30,33,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.osw button{font:inherit;color:#fff;background:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 12px;cursor:pointer}
-.osw button.on{background:#fff;color:#111;border-color:#fff;font-weight:600}
-@media (max-width:760px){.osw{bottom:calc(64px + env(safe-area-inset-bottom))}}
+/* the first dark band holds only Recent, so the row needs no room under it beyond the band's own */
+#reels .rec{margin-bottom:0}
 
 /* arrival: name and line fade up, the film rises, the numbers card drops in last */
 @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -83,7 +77,9 @@ html.js body.in .ar.dr{animation-name:drop;animation-duration:.7s}
 .fcap .g{grid-column:1}
 .fcap i{grid-row:1;grid-column:2;font-style:normal;color:var(--grey)}
 @media (hover:hover){.fcap:hover b{text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:3px}}
-.nums{position:relative;margin:18px 0 0;width:100%;max-width:360px;height:84px;transition:height .45s}
+.nums{position:relative;margin:18px auto 0;width:100%;max-width:360px;height:84px;transition:height .45s}
+/* under a pointer it opens the way the floating cards on marvinschwaibold.com do: on hover, quickly (his slide is 0.18s, plain ease) */
+.nums.hov{transition:height .22s ease}.nums.hov .nc{transition:transform .22s ease}
 .nc{display:block;width:100%;text-align:left;border:0;font:inherit;color:inherit;text-decoration:none;cursor:pointer}
 .n2{pointer-events:none}.nums.fan .n2{pointer-events:auto}
 .arr{color:var(--grey);font-weight:400}
@@ -413,14 +409,14 @@ body.preview #pv{display:block}
   <a class="fcap ar" style="--d:.45s" href="https://www.youtube.com/watch?v=9U-FdOWTxPw" target="_blank" rel="noopener"><b>Unfortunately, We Can't Just Unplug It</b><i aria-hidden="true">↗</i><span class="g">Nate Soares answers some of the most common questions about AI risk.</span></a>
   <div class="nums ar dr" style="--d:.9s" id="nums">
    <div class="nc n2 hfc" role="img" aria-label="An hour into 16 minutes: 1 hour 9 minutes 45 seconds of raw footage was edited down to a final video of 15 minutes 53 seconds, with 81 graphics"><span class="hb" id="hb" aria-hidden="true"></span></div>
-   <button class="nc n1" id="numsb" aria-expanded="false" aria-label="135K views, 523 comments in the first 8 days. Tap to see how an hour of raw footage became the film"><b>135K views · 523 comments</b><span>in the first 8d</span></button>
+   <button class="nc n1" id="numsb" aria-expanded="false" aria-label="135K views, 523 comments in the first 8 days. Hover or tap to see how an hour of raw footage became the film"><b>135K views · 523 comments</b><span>in the first 8d</span></button>
   </div>
 
  </section>
 
 </div>
 
-<section class="reels" id="reels" aria-label="Reels">
+<section class="reels" id="reels" aria-label="Recent">
  <div class="rec" id="recent">
   <div class="wrap"><h2 style="margin-bottom:0">Recent</h2></div>
   <div class="recrow" id="recrow" role="group" aria-label="Recent work. Slide sideways, or use the arrow keys." tabindex="0">
@@ -441,12 +437,6 @@ body.preview #pv{display:block}
    </div>
   </div>
  </div>
- <div class="wide" id="reelsh"><h2 style="margin-bottom:0">Reels</h2></div>
- <div class="rail" id="rail">
-  <button class="rc" data-q="1"><span class="rv"><img src="media/q1-poster.jpg" alt=""><video data-src="media/q1-loop.mp4" muted loop playsinline preload="none"></video><span class="rt"><b>How can something so error-prone be so dangerous?</b></span><span class="chip"><i></i>Watch</span></span></button>
-  <button class="rc" data-q="4"><span class="rv"><img src="media/q4-poster.jpg" alt=""><video data-src="media/q4-loop.mp4" muted loop playsinline preload="none"></video><span class="rt"><b>How does AI kill us if it's an online thing?</b></span><span class="chip"><i></i>Watch</span></span></button>
-  <button class="rc" data-q="9"><span class="rv"><img src="media/q9-poster.jpg" alt=""><video data-src="media/q9-loop.mp4" muted loop playsinline preload="none"></video><span class="rt"><b>Who can we trust about AI?</b></span><span class="chip"><i></i>Watch</span></span></button>
- </div>
 </section>
 <div class="fv" id="fv" role="dialog" aria-modal="true" aria-label="Focus view"><div class="fs"></div><div class="fct"></div><div class="fb"><div class="fm"></div><p class="fc"></p></div><button class="fx" aria-label="Close">✕</button><button class="fp" aria-label="Previous">←</button><button class="fn" aria-label="Next">→</button></div>
 
@@ -461,8 +451,14 @@ body.preview #pv{display:block}
  </section>
 </div>
 
-<section class="reels two" id="work2" aria-label="Graphics and motion">
- <div class="wide wallh" id="gfx"><h2>Graphics and motion</h2><p class="g" style="margin:0">From the film and the reels. Tap one to see it larger.</p></div>
+<section class="reels two" id="work2" aria-label="Reels, graphics and motion">
+ <div class="wide" id="reelsh"><h2 style="margin-bottom:0">Reels</h2></div>
+ <div class="rail" id="rail">
+  <button class="rc" data-q="1"><span class="rv"><img src="media/q1-poster.jpg" alt=""><video data-src="media/q1-loop.mp4" muted loop playsinline preload="none"></video><span class="rt"><b>How can something so error-prone be so dangerous?</b></span><span class="chip"><i></i>Watch</span></span></button>
+  <button class="rc" data-q="4"><span class="rv"><img src="media/q4-poster.jpg" alt=""><video data-src="media/q4-loop.mp4" muted loop playsinline preload="none"></video><span class="rt"><b>How does AI kill us if it's an online thing?</b></span><span class="chip"><i></i>Watch</span></span></button>
+  <button class="rc" data-q="9"><span class="rv"><img src="media/q9-poster.jpg" alt=""><video data-src="media/q9-loop.mp4" muted loop playsinline preload="none"></video><span class="rt"><b>Who can we trust about AI?</b></span><span class="chip"><i></i>Watch</span></span></button>
+ </div>
+ <div class="wide wallh" id="gfx"><h2>Graphics and motion</h2></div>
  <div class="wall" id="wall"></div>
 </section>
 
@@ -520,9 +516,14 @@ if(PREVIEW) document.body.classList.add('preview');
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = 'Unfortunately, We Can\'t Just Unplug It';
     p.innerHTML = ''; p.appendChild(f); p.style.cursor = 'default'; };
 }
-/* numbers card: tap fans the stack, and the card behind plays how the hour became the film (HOUR, below) */
-{ const n = $('#nums'), b = $('#numsb'); let tm = 0; b.onclick = () => { const on = n.classList.toggle('fan'); b.setAttribute('aria-expanded', on); clearTimeout(tm);
-    if(on){ HOUR.reset(); tm = setTimeout(HOUR.replay, 420); } else tm = setTimeout(HOUR.reset, 550); }; }
+/* numbers card: hovering it (or a tap) fans the stack, and the card behind plays how the hour became the film (HOUR, below) */
+{ const n = $('#nums'), b = $('#numsb'); let tm = 0, hov = false;
+  const set = on => { if(n.classList.contains('fan') === on) return; n.classList.toggle('fan', on); b.setAttribute('aria-expanded', on); clearTimeout(tm);
+    if(on){ HOUR.reset(); tm = setTimeout(HOUR.replay, hov ? 220 : 420); } else tm = setTimeout(HOUR.reset, 550); };
+  /* a mouse opens it by hovering the stack and closes it by leaving; a tap or the keyboard toggles it, as before */
+  n.addEventListener('pointerenter', e => { if(e.pointerType !== 'mouse') return; hov = true; n.classList.add('hov'); set(true); });
+  n.addEventListener('pointerleave', e => { if(e.pointerType !== 'mouse') return; set(false); hov = false; });
+  b.onclick = () => { if(hov) return; n.classList.remove('hov'); set(!n.classList.contains('fan')); }; }
 
 /* ---------- Recent: the row of cards. The one nearest the middle of the screen is in focus (full size); the rest sit smaller.
    Tapping a card that is not in focus brings it to the middle; tapping the one in focus opens it to fill the page, the way
@@ -881,18 +882,6 @@ if(PREVIEW){
   const loopPlace = () => { place(); requestAnimationFrame(loopPlace); }; requestAnimationFrame(loopPlace);
   renderPins();
 }
-
-/* preview only: two places for About, to compare (never on the live site). "Before the reels" moves the Reels heading and its
-   row to the top of the second dark band, so the order reads Recent, About, Reels, Graphics and motion */
-if(PREVIEW){ const b1 = $('#reels'), b2 = $('#work2'), h = $('#reelsh'), rail = $('#rail'), opts = [['down', 'About after the reels'], ['up', 'About before the reels']];
-  let v = (location.search.match(/[?&]about=(up|down)/) || [])[1]; try{ v = v || localStorage.getItem('aboutAt'); }catch(e){}
-  const sw = document.createElement('p'); sw.className = 'osw';
-  sw.innerHTML = 'Preview only ' + opts.map(o => `<button type="button" data-v="${o[0]}">${o[1]}</button>`).join('');
-  const set = (k, jump) => { const up = k === 'up'; if(up) b2.prepend(h, rail); else b1.append(h, rail); document.body.classList.toggle('aup', up);
-    $$('button', sw).forEach(b => { const on = b.dataset.v === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    dispatchEvent(new Event('resize')); if(jump) $('#recent').scrollIntoView({block: 'start'}); };
-  sw.onclick = e => { const b = e.target.closest('button'); if(!b) return; try{ localStorage.setItem('aboutAt', b.dataset.v); }catch(e){} set(b.dataset.v, true); };
-  document.body.appendChild(sw); set(v === 'up' ? 'up' : 'down'); }
 
 /* ---------- the alligator. Seen from above, drawn in flat shapes. It moves the way the spider on Marvin's page was
    found to move: in bursts whose length and speed depend on how far away the pointer is; it stops short, turns to face
