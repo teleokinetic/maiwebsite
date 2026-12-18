@@ -1011,7 +1011,7 @@ if(PREVIEW){
      little too long ... take out some of the exaggeration"): it answers the pointer at once, from a rest as well; it does
      not tire or stop to think in the middle of a chase; its speed follows how far away the pointer is, without steps; it
      keeps its attention for as long as the pointer keeps moving; and its surge, sway and tail are toned down (EX) */
-  const SNAP = PREVIEW, EX = SNAP ? .62 : 1;
+  const SNAP = true, EX = SNAP ? .62 : 1;
   const chaseV = d => clamp(36 + (d - 40) * .95, 36, 230);
   const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gbtn'; btn.textContent = 'Unleash the alligator'; $('.endc').append(btn);   /* shown with Reduce Motion too: it only moves once someone asks it to */
   const cv = document.createElement('canvas'); cv.id = 'gator'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv); const g = cv.getContext('2d');
