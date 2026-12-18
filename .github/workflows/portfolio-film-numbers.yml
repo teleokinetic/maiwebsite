@@ -1,0 +1,46 @@
+name: Portfolio film numbers
+
+# Once a day: read the film's views, likes and comments from YouTube and write them to
+# portfolio/media/recent/unplug-stats.json, which the film's card in the "Recent" row of the portfolio page reads.
+# It needs one repository secret, YOUTUBE_API_KEY (a YouTube Data API v3 key). Without it the job does nothing.
+# It changes that one file and nothing else.
+
+on:
+  schedule:
+    - cron: '17 13 * * *'   # 6:17 in the morning, Denver winter time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-film-numbers
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the numbers from YouTube
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${YOUTUBE_API_KEY:-}" ]; then echo "No YOUTUBE_API_KEY secret yet: nothing to do."; exit 0; fi
+          f=portfolio/media/recent/unplug-stats.json
+          curl -fsS --get "https://www.googleapis.com/youtube/v3/videos" \
+            --data-urlencode "part=statistics" --data-urlencode "id=9U-FdOWTxPw" --data-urlencode "key=${YOUTUBE_API_KEY}" -o "$RUNNER_TEMP/yt.json"
+          jq -e '.items[0].statistics.viewCount' "$RUNNER_TEMP/yt.json" > /dev/null
+          mkdir -p "$(dirname "$f")"
+          jq -c --arg d "$(date -u +%F)" '.items[0].statistics | {views: (.viewCount | tonumber), likes: ((.likeCount // "0") | tonumber), comments: ((.commentCount // "0") | tonumber), asOf: $d}' "$RUNNER_TEMP/yt.json" > "$f"
+          cat "$f"
+      - name: Save them
+        run: |
+          set -euo pipefail
+          git add portfolio/media/recent/unplug-stats.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Portfolio: the film's numbers for $(date -u +%F)"
+          git push

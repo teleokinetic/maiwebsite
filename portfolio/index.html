@@ -106,7 +106,8 @@ html.js body.in .ar.dr{animation-name:drop;animation-duration:.7s}
 .rcp{position:absolute;left:14px;top:14px;z-index:3;display:flex;align-items:center;gap:7px;font:600 11px/1 -apple-system,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.14);border-radius:999px;padding:5px 10px 5px 9px;white-space:nowrap}
 .rcp i{width:6px;height:6px;border-radius:50%;background:#fff;animation:recp 2.6s ease-in-out infinite}
 @keyframes recp{0%,100%{opacity:1}50%{opacity:.25}}
-/* the film's thumbnail in its card. a (the default): edge to edge from the top, its foot running into black where the name sits
+/* the film's thumbnail in its card. f (the default, Tanner's pick Dec 18) is a with the film's numbers under its name.
+   a: edge to edge from the top, its foot running into black where the name sits
    (a phone's taller card trims its sides a little). b and c: the whole thumbnail, floating; c lays it over a blurred copy of itself */
 .rcd .bl{position:absolute;left:-12%;top:-12%;width:124%;height:124%;object-fit:cover;opacity:0}
 .rcd .th{position:absolute;display:block;left:16px;top:calc(50% - 40px);width:calc(100% - 32px);aspect-ratio:16/9;translate:0 -50%;border-radius:8px;box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08);transition:scale .7s cubic-bezier(.2,.8,.2,1)}
@@ -478,7 +479,7 @@ body.preview #pv{display:block}
  <div class="rec" id="recent">
   <div class="wrap"><h2 style="margin-bottom:0">Recent</h2></div>
   <div class="recrow" id="recrow" role="group" aria-label="Recent work. Slide sideways, or use the arrow keys." tabindex="0">
-   <button type="button" class="rcd" id="rc1" data-thumb="a" data-open="unplug/" data-flood="#121214" data-name="Unfortunately, We Can't Just Unplug It" aria-haspopup="dialog" aria-label="Unfortunately, We Can't Just Unplug It. Open it to see my role in the film.">
+   <button type="button" class="rcd" id="rc1" data-thumb="f" data-open="unplug/" data-flood="#121214" data-name="Unfortunately, We Can't Just Unplug It" aria-haspopup="dialog" aria-label="Unfortunately, We Can't Just Unplug It. Open it to see my role in the film.">
     <span class="rcc">
      <span class="rcm"><img class="bl" src="media/recent/unplug-thumb-blur.jpg" alt=""><span class="th"><img src="media/recent/unplug-thumb-960.jpg" width="960" height="540" alt="The film's thumbnail: Nate Soares at his desk giving a thumbs up, under the words A.I. Doom, Answered"><i class="dur" aria-hidden="true">15:53</i></span></span>
      <span class="rcx ca ex" aria-hidden="true"><svg viewBox="0 0 18 18"><path class="e1" d="M10.5 3h4.5v4.5"/><path class="e2" d="M7.5 15H3v-4.5"/></svg></span>

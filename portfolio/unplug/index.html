@@ -32,23 +32,20 @@ h1,h2{font-size:inherit;font-weight:500;margin:0}
 .back:active{transform:scale(.95)}
 .back.away{transform:translateY(-70px);opacity:0;pointer-events:none}
 .pg{max-width:calc(820px + 2*var(--pad));margin:0 auto;padding:max(72px,calc(env(safe-area-inset-top) + 60px)) var(--pad) max(72px,calc(env(safe-area-inset-bottom) + 56px))}
-/* the film: its thumbnail (a link to YouTube), its name */
-.film{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-.thumb{position:relative;display:block;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 18px 44px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);text-decoration:none}
-.thumb img{display:block;width:100%;height:auto;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-@media (hover:hover){.thumb:hover img{transform:scale(1.015)}}
-.name p{margin:2px 0 0}
-.name .yt{margin-top:12px;display:flex;gap:14px;align-items:baseline}
-.yt a{text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:4px}
-.yt i{font-style:normal;margin-left:6px;color:var(--grey)}
-/* my role: the film's opening frame comes apart into its layers (moved here from the portfolio page), then the same in words */
-.pg .role{margin:28px 0 0}
-.lists{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;margin:28px 0 0}
+/* the film's name, then the opening frame coming apart into its layers (moved here from the portfolio page), then my role in
+   words beside the way out to YouTube */
+.head p{margin:0}
+.pg .role{margin:26px 0 0}
+.below{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;margin:40px 0 0}
 .rows{list-style:none;margin:10px 0 0;padding:0}
-.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
+.rows li{padding:11px 0;border-top:1px solid var(--line)}
 .rows li:last-child{border-bottom:1px solid var(--line)}
-.rows .who{color:var(--grey)}
-.rows .who.me{color:var(--ink)}
+.watch{display:grid;gap:12px;align-content:start;text-decoration:none}
+.thumb{display:block;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 18px 44px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08)}
+.thumb img{display:block;width:100%;height:auto;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.wt{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.wt i{font-style:normal;margin-left:6px;color:var(--grey)}
+@media (hover:hover){.watch:hover .thumb img{transform:scale(1.02)}.watch:hover .wt > span:first-child{text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:4px}}
 .in{opacity:0;transform:translateY(10px);animation:in .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
 @keyframes in{to{opacity:1;transform:none}}
 .role{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0}
@@ -103,8 +100,8 @@ h1,h2{font-size:inherit;font-weight:500;margin:0}
 }
 @media (max-width:760px){:root{--pad:18px}}
 @media (min-width:760px){
-  .film{grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:center}
-  .lists{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+  .below{grid-template-columns:minmax(0,1fr) 300px;gap:64px}
+  .watch{margin-top:36px}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}.in{opacity:1;transform:none;animation:none}.rcl.in{animation:none}}
 </style>
@@ -113,19 +110,13 @@ h1,h2{font-size:inherit;font-weight:500;margin:0}
 <a class="back" id="back" href="../"><span aria-hidden="true">←</span>Portfolio</a>
 
 <main class="pg">
- <header class="film in">
-  <a class="thumb" href="https://www.youtube.com/watch?v=9U-FdOWTxPw" target="_blank" rel="noopener" aria-label="Watch Unfortunately, We Can't Just Unplug It on YouTube, 15 minutes 53 seconds">
-   <img src="../media/recent/unplug-thumb.jpg" width="1280" height="720" alt="The film's thumbnail: Nate Soares at his desk giving a thumbs up, under the words A.I. Doom, Answered">
-  </a>
-  <div class="name">
-   <h1>Unfortunately, We Can’t Just Unplug It</h1>
-   <p class="g">Nate Soares answers some of the most common questions about AI risk.</p>
-   <p class="yt"><a href="https://www.youtube.com/watch?v=9U-FdOWTxPw" target="_blank" rel="noopener">Watch on YouTube<i aria-hidden="true">↗</i></a><span class="g">15:53</span></p>
-  </div>
+ <header class="head in">
+  <h1>Unfortunately, We Can’t Just Unplug It</h1>
+  <p class="g">Nate Soares answers some of the most common questions about AI risk.</p>
  </header>
 
- <div class="role in" id="role" style="--d:.1s">
-   <div class="rstage"><span class="rpill">My role</span>
+ <div class="role in" id="role" style="--d:.08s">
+   <div class="rstage">
     <div class="stage3d"><div class="planes" id="planes">
     <div class="pl base" data-g="0"><img class="bg" src="../media/role/plate.jpg" alt="The opening of the film: Nate Soares at his desk, the title and the ten questions around him"><img class="bg b0" src="../media/role/plate0.jpg" alt=""></div>
     <div class="pl x" data-g="1"><img class="bg" src="../media/role/cuts.png" alt=""></div>
@@ -140,24 +131,23 @@ h1,h2{font-size:inherit;font-weight:500;margin:0}
    </div>
  </div>
 
- <div class="lists in" style="--d:.2s">
-  <section aria-label="The five layers">
-   <h2>The five layers</h2>
-   <ol class="rows">
-    <li><span>Footage of Nate</span><span class="who">the team</span></li>
-    <li><span>Editing and pacing on three sections</span><span class="who me">me</span></li>
-    <li><span>Supporting research</span><span class="who me">me</span></li>
-    <li><span>All graphics</span><span class="who me">me</span></li>
-    <li><span>All motion</span><span class="who me">me</span></li>
-   </ol>
-  </section>
-  <section aria-label="Also mine">
-   <h2>Also</h2>
+
+ <div class="below in" style="--d:.16s">
+  <section aria-label="My role">
+   <h2>My role</h2>
    <ul class="rows">
-    <li><span>Project manager for the graphics phase</span><span class="who me">me</span></li>
-    <li><span>Title and thumbnail</span><span class="who me">me</span></li>
+    <li>Editing and pacing on three sections</li>
+    <li>Supporting research</li>
+    <li>All graphics</li>
+    <li>All motion</li>
+    <li>Project manager for the graphics phase</li>
+    <li>Title and thumbnail</li>
    </ul>
   </section>
+  <a class="watch" href="https://www.youtube.com/watch?v=9U-FdOWTxPw" target="_blank" rel="noopener" aria-label="Watch Unfortunately, We Can't Just Unplug It on YouTube, 15 minutes 53 seconds">
+   <span class="thumb"><img src="../media/recent/unplug-thumb.jpg" width="1280" height="720" alt="The film's thumbnail: Nate Soares at his desk giving a thumbs up, under the words A.I. Doom, Answered"></span>
+   <span class="wt"><span>Watch on YouTube<i aria-hidden="true">↗</i></span><span class="g">15:53</span></span>
+  </a>
  </div>
 </main>
 
@@ -193,8 +183,9 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
      (set.settle 'none', Tanner's lean, and how Marvin lands anything big); 'open' and 'both' let it go a little past.
      It lived on the portfolio page itself until Dec 18, 2026; it now plays here, inside the film's opened card. */
   const box = $('#role');
-  const LINES = [['Footage of Nate', '', 'the team'], ['Editing and pacing on three sections', '', 'me'], ['Supporting research', 'sources for the cards', 'me'],
-    ['All graphics', 'the title, ten cards', 'me'], ['All motion', 'each lands on its beat', 'me']];
+  /* [the line, a second phrase (none now), whose it is: said only where it is not mine] */
+  const LINES = [['Footage of Nate', '', 'the team'], ['Editing and pacing on three sections', '', ''], ['Supporting research', '', ''],
+    ['All graphics', '', ''], ['All motion', '', '']];
   const HOLD = [1000, 1400, 1400, 1300, 2300], OPEN = 1000, SHUT = 850, CLIP_AT = {film5: 420, after: 800}, BLUR = 2.5, LANDED = 2.7, REST = 1400, TICK = 1000 / 60;
   /* [damping, speed] of the spring. Damping 1 stops dead on the mark; .7 goes about 5% past, .75 about 3% */
   const SPR = {open: {both: [.7, 5.2], open: [.7, 5.2], none: [1, 6.5]}, shut: {both: [.75, 7.5], open: [1, 9], none: [1, 9]}};
@@ -206,7 +197,7 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   let s0 = 0, s1 = 0, sT = 0, sZ = 1, sW = 6.5, live = false, kind = '', lastX = 0;          /* the spring: from, to, start time, damping, speed */
   const bump = pls.map(() => ({x: 0, v: 0}));
   function say(h){ const on = h >= 0 && h < END;
-    line.innerHTML = on ? `<span class="rcn">${h + 1}</span>` + LINES[h][0] + (LINES[h][1] ? ` <span class="rch">· ${LINES[h][1]}</span>` : '') + `<i class="rco">${LINES[h][2]}</i>` : h >= END ? 'The final video' : 'Unfortunately, We Can’t Just Unplug It';
+    line.innerHTML = on ? `<span class="rcn">${h + 1}</span>` + LINES[h][0] + (LINES[h][1] ? ` <span class="rch">· ${LINES[h][1]}</span>` : '') + (LINES[h][2] ? `<i class="rco">${LINES[h][2]}</i>` : '') : h >= END ? 'The final video' : 'Unfortunately, We Can’t Just Unplug It';
     line.classList.toggle('num', on);
     if(!RM && h >= 0){ line.classList.remove('in'); void line.offsetWidth; line.classList.add('in'); } }
   function light(h, replay = true){ const on = h >= 0 && h < END; box.classList.toggle('lit', on); pls.forEach(p => p.classList.toggle('hl', on && inG(p, h))); say(h);
