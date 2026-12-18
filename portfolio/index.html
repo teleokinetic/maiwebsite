@@ -47,12 +47,22 @@ button{font:inherit;color:inherit}
 .reels.two{margin-top:-14px;padding-top:100px}
 .reels.two::before{display:none}   /* it tucks 14px under the About sheet itself; the tall dark backing would cover the band above */
 .sheet.end > .contact{padding-top:64px}
-/* preview only, a trial: a narrow white strip between the reels and the wall, with a dry little caption */
-.sheet.strip{padding:46px var(--pad) 50px;text-align:center}
-.sow{margin:0;font:italic 400 25px/1.2 Newsreader,"Iowan Old Style",Georgia,serif;letter-spacing:-.005em;color:var(--ink)}
+/* preview only, a trial: a narrow white strip between the reels and the wall, with a dry little caption. It is one flat,
+   square-edged white bar on the dark: nothing rounded, nothing tucked under anything. --sh is how tall it rests, --sx how tall
+   it gets in the "swells" version */
+.strip{position:relative;z-index:2;height:var(--sh);margin-top:-1px;background:var(--dark);--sh:44px;--sx:108px}
+.sbar{position:absolute;left:0;right:0;top:50%;height:var(--sh);transform:translateY(-50%);background:#fff;display:grid;place-items:center}
+.strip.swell .sbar{height:var(--sx)}
+.sow{margin:0;font:italic 400 17px/1 Newsreader,"Iowan Old Style",Georgia,serif;letter-spacing:.005em;color:var(--ink)}
+#work2.cut{padding-bottom:92px}
+.reels.b3{padding-top:92px}
+.reels.b3::before{display:none}
 .reels.b3 .wallh{margin-top:0}
-@media (max-width:760px){.sheet.strip{padding:38px var(--pad) 42px}.sow{font-size:22px}}
-/* the first dark band holds only Recent, so the row needs no room under it beyond the band's own */
+.ssw{position:absolute;right:max(var(--pad),calc((100% - var(--band))/2));top:calc(50% + var(--sx)/2 + 10px);display:flex;align-items:center;gap:5px;font:500 11.5px/1 -apple-system,system-ui,Inter,sans-serif;color:#77777c}
+.ssw span{margin-right:3px}
+.ssw button{border:1px solid #2e2e31;background:none;color:#9c9ca1;border-radius:999px;padding:5px 10px;font:inherit;cursor:pointer}
+.ssw button[aria-pressed=true]{background:#e9e9ea;border-color:#e9e9ea;color:#111}
+@media (max-width:760px){.strip{--sh:40px;--sx:92px}.sow{font-size:16px}#work2.cut{padding-bottom:76px}.reels.b3{padding-top:84px}}
 #reels .rec{margin-bottom:0}
 
 /* arrival: name and line fade up, the film rises, the numbers card drops in last */
@@ -920,11 +930,26 @@ if(PREVIEW){
 }
 
 /* preview only, a trial (never on the live site): a narrow white strip between the reels and the wall. The wall's heading and
-   tiles move into a third dark band under it */
+   tiles move into a third dark band under it. Three versions to compare, on a small switch under it: it stays as it is; it
+   opens from a hairline as it comes up the screen; it swells to about two and a half times as tall. Both movements follow
+   the scroll and are done by clipping one white bar, so nothing on the page shifts */
 if(PREVIEW && !/[?&]strip=off/.test(location.search)){ const b2 = $('#work2'), strip = document.createElement('div'), b3 = document.createElement('section');
-  strip.className = 'sheet two mid strip'; strip.id = 'strip'; strip.innerHTML = '<p class="sow">a strip of white</p>';
-  b3.className = 'reels two b3'; b3.id = 'work3'; b3.setAttribute('aria-label', 'Graphics and motion'); b2.setAttribute('aria-label', 'Reels');
-  b3.append($('#gfx'), $('#wall')); b2.after(strip, b3); }
+  strip.className = 'strip'; strip.id = 'strip'; strip.innerHTML = '<div class="sbar"><p class="sow">a narrow white strip</p></div>';
+  b3.className = 'reels b3'; b3.id = 'work3'; b3.setAttribute('aria-label', 'Graphics and motion'); b2.setAttribute('aria-label', 'Reels');
+  b2.classList.add('cut'); b3.append($('#gfx'), $('#wall')); b2.after(strip, b3);
+  const bar = $('.sbar', strip), sow = $('.sow', strip), sm = x => x * x * (3 - 2 * x), MODES = {still: 'Still', open: 'Opens', swell: 'Swells'};
+  let mode = (location.search.match(/[?&]strip=(still|open|swell)/) || [])[1];
+  try{ mode = mode || localStorage.getItem('pf-strip'); }catch(e){}
+  if(!MODES[mode]) mode = 'open';
+  /* 0 as its middle crosses the bottom of the screen, 1 once that middle is 45% of the screen up; slow at both ends */
+  const upd = () => { const r = strip.getBoundingClientRect(), H = r.height, full = bar.offsetHeight, e = RM ? 1 : sm(clamp((innerHeight - r.top - H / 2) / (innerHeight * .45))),
+      v = mode === 'open' ? 2 + (H - 2) * e : mode === 'swell' && !RM ? H + (full - H) * e : H;
+    bar.style.clipPath = v > full - .5 ? '' : `inset(${((full - v) / 2).toFixed(1)}px 0)`; sow.style.opacity = mode === 'open' ? clamp((e - .55) / .45).toFixed(2) : ''; };
+  const sw = document.createElement('div'); sw.className = 'ssw'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Preview only: how the strip behaves'); sw.innerHTML = '<span>Preview</span>';
+  const set = k => { mode = k; strip.classList.toggle('swell', k === 'swell'); $$('button', sw).forEach(x => x.setAttribute('aria-pressed', x.dataset.k === k)); upd(); };
+  Object.entries(MODES).forEach(([k, l]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l; b.dataset.k = k; b.onclick = () => { set(k); try{ localStorage.setItem('pf-strip', k); }catch(e){} }; sw.append(b); });
+  strip.append(sw); set(mode);
+  addEventListener('scroll', () => requestAnimationFrame(upd), {passive: true}); addEventListener('resize', upd); }
 
 /* ---------- the alligator. Seen from above, drawn in flat shapes. It moves the way the spider on Marvin's page was
    found to move: in bursts whose length and speed depend on how far away the pointer is; it stops short, turns to face
