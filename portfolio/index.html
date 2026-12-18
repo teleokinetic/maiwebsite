@@ -301,6 +301,32 @@ body.sheet-open{overflow:hidden}
 @media (max-width:760px){.hi{width:112px}}
 @media (max-width:340px){.hi{width:92px}}
 @media (prefers-reduced-motion:reduce){.hip,.hi.on .hip{transform:rotate(3.5deg);filter:none;transition:opacity .2s}}
+/* ---------- about: "AI safety may be one of the most important projects of our time" is a link to Neel Nanda's post.
+   Resting the pointer on it sends a screenshot of the post out of the words, the way "I'm Tanner" sends out the photo;
+   leaving tucks it back. The script sets left/top (where it rests) and --ox/--oy (the point in the words it flies out of
+   and back into). .xi is the piece that moves. The flight is the photo's, a little slower for a bigger card: it swings
+   past and settles at -1.5 degrees. Two yellow boxes are laid over the picture as a highlighter (the picture file is
+   not changed) and sweep left to right once it has landed. ---------- */
+.xl{-webkit-tap-highlight-color:transparent}
+.xl:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:3px}
+.xp{display:block;position:absolute;left:0;top:0;width:400px;max-width:100%;z-index:4;pointer-events:none}
+.xp.tap.on{pointer-events:auto}
+.xi{display:block;transform-origin:var(--ox,50%) var(--oy,130%);transform:rotate(10deg) scale(.04);opacity:0;filter:blur(4px);
+  transition:transform .2s cubic-bezier(.5,0,.9,.4),opacity .16s ease-in,filter .16s}
+.xp.on .xi{transform:rotate(-1.5deg) scale(1);opacity:1;filter:blur(0);
+  transition:transform .52s cubic-bezier(.18,1.22,.32,1),opacity .12s ease-out,filter .22s ease-out}
+.story .xc{display:block;position:relative;text-decoration:none;border-radius:12px;overflow:hidden;background:#fff;
+  box-shadow:0 34px 50px -20px rgba(0,0,0,.4),0 4px 12px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.06)}
+.xc img{display:block;width:100%;height:auto}
+/* the highlighter: boxes as shares of the picture (856 x 520), so they hold at any size. --d: when each sweep starts, --s: how long it takes */
+.xc .hl{position:absolute;background:#ffec3d;mix-blend-mode:multiply;border-radius:2px;transform-origin:0 50%;transform:scaleX(0)}
+.xc .hl.a{left:16.939%;top:54.038%;width:72.430%;height:8.462%;--d:.46s;--s:.2s}
+.xc .hl.b{left:2.570%;top:63.269%;width:77.453%;height:8.462%;--d:.68s;--s:.21s}
+.xp.on .hl{transform:scaleX(1);transition:transform var(--s) linear var(--d)}
+@media (prefers-reduced-motion:reduce){
+  .xi,.xp.on .xi{transform:rotate(-1.5deg);filter:none;transition:opacity .2s}
+  .xc .hl,.xp.on .hl{transform:none;transition:none}
+}
 .story.scrollink .em{color:inherit}
 .story.scrollink span{transition:color .25s,font-weight .25s}
 .contact{padding-top:84px;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
@@ -471,9 +497,10 @@ body.preview #pv{display:block}
   <h2 style="margin-bottom:12px">About</h2>
   <div class="story" id="story">
    <span class="hi" id="mepic" aria-hidden="true"><span class="hip"><span class="pfr"><img src="media/me.jpg" alt="" loading="lazy"></span></span></span>
+   <span class="xp" id="xpop"><span class="xi"><span class="xc"><img src="media/neel-post.png" width="856" height="520" alt="Post by Neel Nanda on X, Dec 18, 2026. Highlighted: AI is going too fast. We urgently need to slow AI development and speed up safety." loading="eager"><span class="hl a"></span><span class="hl b"></span></span></span></span>
    <p>Hi, <button type="button" class="meb" id="meb" aria-expanded="false" aria-label="I’m Tanner. Show a photo of me">I’m Tanner</button>.</p>
    <p>I like history podcasts, movement, meditation, and (you guessed it) making videos.</p>
-   <p>I wanted to make good videos largely because I wanted to be useful. I think AI safety may be one of the most important projects of our time, so I started to ask: How can I contribute?</p>
+   <p>I wanted to make good videos largely because I wanted to be useful. I think <a class="xl" id="xl" href="https://x.com/NeelNanda5/status/2134011578966216936" target="_blank" rel="noopener">AI safety may be one of the most important projects of our time</a>, so I started to ask: How can I contribute?</p>
    <p>Video is a powerful medium for social change. I knew I had rough but good instincts for video editing. I knew I had a lot of training in theatre and film. And I knew I loved paying attention to small details in my work as an educator and movement teacher.</p>
    <p>So I hopped on a call with my friend Elwyn in August 2026 to learn how to make good videos. My idea was to do a part-time apprenticeship, but the apprenticeship soon turned into actual work. When we started, I’d never opened DaVinci Resolve. By October, I delivered my first paid edit to MIRI. On November 16, 2026, my <a href="https://www.youtube.com/watch?v=9U-FdOWTxPw" target="_blank" rel="noopener">first long-form project</a> was published.</p>
   </div>
@@ -829,12 +856,49 @@ setInk(INK);
   const place = () => { const st = $('#story').getBoundingClientRect(), r = b.getBoundingClientRect(), w = hi.offsetWidth, h = hi.offsetHeight,
       t = ($$('.w', b).find(x => /Tanner/.test(x.textContent)) || b).getBoundingClientRect(), left = Math.min(r.right - st.left + (innerWidth < 500 ? 22 : 36), st.width - w), top = r.top + r.height / 2 - st.top - h * .62;
     hi.style.left = left + 'px'; hi.style.top = top + 'px'; hi.style.setProperty('--dx', (left - (t.left + t.width / 2 - st.left)) + 'px'); hi.style.setProperty('--oy', (r.top + r.height / 2 - st.top - top) + 'px'); };
-  const set = on => { if(on) place(); hi.classList.toggle('on', on); b.setAttribute('aria-expanded', on); };
+  const set = on => { if(on){ place(); window.tuckPost && tuckPost(); } hi.classList.toggle('on', on); b.setAttribute('aria-expanded', on); };
   { b.addEventListener('pointerenter', e => { if(e.pointerType !== 'mouse') return; hov = true; set(true); });
     b.addEventListener('pointerleave', e => { if(e.pointerType !== 'mouse') return; hov = false; set(false); });
     b.addEventListener('click', e => { e.stopPropagation(); if(hov) return; set(!hi.classList.contains('on')); });
     b.addEventListener('focus', () => { if(b.matches(':focus-visible')) set(true); }); b.addEventListener('blur', () => { if(!hov) set(false); });
     addEventListener('click', () => set(false)); addEventListener('keydown', e => { if(e.key === 'Escape') set(false); }); addEventListener('resize', () => { if(hi.classList.contains('on')) place(); }); } }
+
+/* ---------- about: resting the pointer on the "AI safety…" link sends a screenshot of Neel Nanda's post out of the words,
+   above the line; leaving tucks it back. A mouse click, or Enter, opens the post (it is a plain link). Without a mouse a
+   tap sends the card out instead of opening the link; a tap on the words again, on the card, or anywhere else, or
+   Escape, tucks it back (the card is a picture, not a link). The keyboard's focus shows it too. Opening it tucks the photo of Tanner back,
+   and the photo's script calls tuckPost() when it opens, so only one of the two is ever out. ---------- */
+{ const a = $('#xl'), xp = $('#xpop'), story = $('#story'); let hov = false, byTap = false, last = 'mouse';
+  /* where it rests: over the phrase, centred on its longest line, inside the column, its foot 14px above the first line.
+     If that would run off the top of the screen it goes under the last line (or stays above when there is even less room
+     below). It flies out of the middle of the longest line. */
+  /* (page chat, Dec 18: once the scroll ink has split the words into spans, Chrome gives one box per word, so the boxes
+     are joined back into lines here; Safari already gives one per line) */
+  const place = () => { const st = story.getBoundingClientRect(), rs = [...a.getClientRects()].filter(r => r.width > 2).reduce((L, r) => { const l = L[L.length - 1];
+      if(l && Math.abs(l.top - r.top) < r.height / 2){ l.left = Math.min(l.left, r.left); l.right = Math.max(l.right, r.right); l.top = Math.min(l.top, r.top); l.bottom = Math.max(l.bottom, r.bottom); l.width = l.right - l.left; l.height = l.bottom - l.top; }
+      else L.push({left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height}); return L; }, []); if(!rs.length) return;
+    const first = rs[0], lastR = rs[rs.length - 1], wide = rs.reduce((m, r) => r.width > m.width ? r : m, first), W = xp.offsetWidth, H = xp.offsetHeight, gap = 14;
+    const cx = wide.left + wide.width / 2 - st.left, left = Math.max(0, Math.min(cx - W / 2, st.width - W));
+    const below = innerHeight - lastR.bottom, up = first.top - H - gap > 6 || (below - H - gap <= 6 && first.top > below), top = up ? first.top - st.top - H - gap : lastR.bottom - st.top + gap;
+    xp.style.left = left + 'px'; xp.style.top = top + 'px'; xp.style.setProperty('--ox', (cx - left) + 'px'); xp.style.setProperty('--oy', (wide.top + wide.height / 2 - st.top - top) + 'px'); };
+  const set = on => { if(on === xp.classList.contains('on')) return;
+    if(on){ place(); $('#mepic').classList.remove('on'); $('#meb').setAttribute('aria-expanded', false); } else byTap = false;
+    xp.classList.toggle('on', on); };
+  window.tuckPost = () => set(false);
+  a.addEventListener('pointerdown', e => { last = e.pointerType; });
+  a.addEventListener('pointerenter', e => { if(e.pointerType !== 'mouse') return; hov = true; set(true); });
+  a.addEventListener('pointerleave', e => { if(e.pointerType !== 'mouse') return; hov = false; set(false); });
+  a.addEventListener('click', e => { e.stopPropagation(); if(!(e.detail > 0 && last !== 'mouse')) return;   /* mouse or keyboard: the link opens the post */
+    e.preventDefault(); const on = !xp.classList.contains('on'); xp.classList.add('tap'); set(on); byTap = on; });
+  a.addEventListener('focus', () => { if(a.matches(':focus-visible')) set(true); });
+  a.addEventListener('blur', () => { if(!hov && !byTap) set(false); });
+  addEventListener('click', () => set(false)); addEventListener('keydown', e => { if(e.key === 'Escape') set(false); });
+  /* (page chat, Dec 18: Safari's engine does not always send a click for a tap on plain text, so a finger going down
+     anywhere but the words tucks it back too. The card itself is a picture, not a link (Tanner, Dec 18): a tap on it
+     tucks it back like a tap anywhere else) */
+  addEventListener('pointerdown', e => { if(e.pointerType !== 'mouse' && !(e.target.closest && e.target.closest('#xl'))) set(false); });
+  addEventListener('resize', () => { if(xp.classList.contains('on')) place(); });
+  if(window.ResizeObserver) new ResizeObserver(() => { if(xp.classList.contains('on')) place(); }).observe(xp); }
 
 /* ---------- the ending: tapping the address copies it (or opens the mail app where copying is not allowed) ---------- */
 {
@@ -943,6 +1007,12 @@ if(PREVIEW){
    feet stay planted until the body has moved on, then step. On a phone it goes to where you last tapped ---------- */
 {
   const QUICK = true;   /* the brisker chase (Tanner's pick); false is the slower, more lifelike one */
+  /* SNAP (a trial, on the preview only for now; Tanner, Dec 18: "a bit smoother and a bit more responsive ... it waits a
+     little too long ... take out some of the exaggeration"): it answers the pointer at once, from a rest as well; it does
+     not tire or stop to think in the middle of a chase; its speed follows how far away the pointer is, without steps; it
+     keeps its attention for as long as the pointer keeps moving; and its surge, sway and tail are toned down (EX) */
+  const SNAP = true, EX = SNAP ? .62 : 1;
+  const chaseV = d => clamp(36 + (d - 40) * .95, 36, 230);
   const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gbtn'; btn.textContent = 'Unleash the alligator'; $('.endc').append(btn);   /* shown with Reduce Motion too: it only moves once someone asks it to */
   const cv = document.createElement('canvas'); cv.id = 'gator'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv); const g = cv.getContext('2d');
   const R = (a, b) => a + Math.random() * (b - a), wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), PI2 = Math.PI * 2;
@@ -1224,7 +1294,7 @@ function drawGator(g, pose) {
 
   /* ---- deciding what to do ---- */
   function go(x, y, v, o = {}){ const p = home ? {x, y} : inView(x, y); plan = {x: p.x, y: p.y, v, t0: last, run: v > 95, runEnd: 0, walked: 0, pauseAt: R(140, 300), ...o}; plan.runEnd = last + R(1.3, 2.3); st = 'go'; }
-  const keen = now => pt.has && now < interest && now - pt.moved < 30;  // paying attention to the pointer?
+  const keen = now => pt.has && (SNAP ? now - pt.moved < 9 : now < interest && now - pt.moved < 30);  // paying attention to the pointer?
   function think(now){ const h = sp[0], dx = pt.x - h.x, dy = pt.y - h.y, d = Math.hypot(dx, dy);
     if(home){ /* put away: it bolts for whichever side of the screen it can clear soonest (the time to wheel round counts as well as
          the distance), straight across, with no rests; steer() ends it once the whole animal is past the edge */
@@ -1238,31 +1308,34 @@ function drawGator(g, pose) {
       const a = th + R(-1.1, 1.1), l = R(30, 130); go(h.x + Math.cos(a) * l, h.y + Math.sin(a) * l, l < 55 ? 10 : R(26, 34)); return; }
     if(d <= STAND + 8){ if(!arrived) arrived = now; if(interest === Infinity) interest = now + R(14, 20); // attention runs out while it watches
       st = 'watch'; until = now + (now - arrived < 3 ? R(1.2, 2.2) : R(5, 9)); return; }
-    arrived = 0; go(pt.x, pt.y, d > (QUICK ? 240 : 380) ? R(140, 175) : d > 80 ? (QUICK ? R(46, 56) : R(30, 40)) : 10, {chase: true}); }
+    arrived = 0; go(pt.x, pt.y, SNAP ? chaseV(d) : d > (QUICK ? 240 : 380) ? R(140, 175) : d > 80 ? (QUICK ? R(46, 56) : R(30, 40)) : 10, {chase: true}); }
   // stop where it can: a point ahead at braking distance, then rest
   const halt = (rest, why) => { const b = vBase * vBase / (2 * DEC) + 2; plan = {x: hd.x + Math.cos(th) * b, y: hd.y + Math.sin(th) * b, v: vBase, after: rest, why}; st = 'go'; };
   function arrive(now){ const p = plan; plan = null; vDes = 0;
     if(p.home){ st = 'gone'; return; }
     if(p.after){ st = 'rest'; until = now + p.after; return; }
-    think(now); if(st === 'go') { st = 'pause'; until = now + R(.3, .8); } }
+    think(now); if(st === 'go') { st = 'pause'; until = now + (SNAP ? R(.06, .16) : R(.3, .8)); } }
 
   /* ---- each frame: behaviour sets a wanted speed and heading ---- */
   function steer(dt, now){ const h = sp[0];
     if(st === 'gone'){ vDes = 0; if(vBase < .5) stop(); return; }
     if(st === 'go'){
-      if(!plan.chase && !plan.home && !plan.why && pt.moved > plan.t0 + .4 && keen(now)){ think(now); if(st !== 'go') return; } // a fresh pointer wins over a stroll
-      if(plan.chase && pt.has){ const dx = pt.x - h.x, dy = pt.y - h.y, d = Math.hypot(dx, dy) || 1; const p = inView(pt.x - dx / d * STAND, pt.y - dy / d * STAND); plan.x = p.x; plan.y = p.y; }
+      if(!plan.chase && !plan.home && (SNAP || !plan.why) && pt.moved > plan.t0 + (SNAP ? .05 : .4) && keen(now)){ think(now); if(st !== 'go') return; } // a fresh pointer wins over a stroll
+      if(plan.chase && pt.has){ const dx = pt.x - h.x, dy = pt.y - h.y, d = Math.hypot(dx, dy) || 1; const p = inView(pt.x - dx / d * STAND, pt.y - dy / d * STAND); plan.x = p.x; plan.y = p.y;
+        if(SNAP) plan.v += (chaseV(d) - plan.v) * Math.min(1, dt * 5); }   // further away, faster; closing in, slower: no steps
       const dx = plan.x - hd.x, dy = plan.y - hd.y, d = Math.hypot(dx, dy), off = wrap(Math.atan2(dy, dx) - th);
       plan.walked += vBase * dt;
       if(d < 3 || (Math.abs(off) > 2 && d < 25) || (plan.chase && Math.hypot(pt.x - h.x, pt.y - h.y) < STAND + 3)){ arrive(now); return; }
       if(plan.home){ const W = document.documentElement.clientWidth, c = sp[8];   // off the side of the screen, tail and all (or scrolled well out of sight): gone
         if(sp.every(q => q.x < -22 || q.x > W + 22) || c.y < scrollY - 120 || c.y > scrollY + innerHeight + 120){ stop(); return; } }
-      if(plan.run && !plan.home && now > plan.runEnd){ halt(QUICK ? R(.7, 1.3) : R(1.8, 3.4), 'tired'); return; } // a burst cannot last: stop, rest, go again
-      if(!plan.why && plan.walked > plan.pauseAt && d > 70 && !plan.home && Math.random() < dt){ halt(R(.6, 1.8), 'pause'); return; } // stop-and-go
+      if(plan.run && !plan.home && !SNAP && now > plan.runEnd){ halt(QUICK ? R(.7, 1.3) : R(1.8, 3.4), 'tired'); return; } // a burst cannot last: stop, rest, go again
+      if(!plan.why && plan.walked > plan.pauseAt && d > 70 && !plan.home && !(SNAP && plan.chase) && Math.random() < dt){ halt(R(.6, 1.8), 'pause'); return; } // stop-and-go
       turnTo(off, dt);
-      vDes = Math.min(plan.v, Math.sqrt(2 * DEC * d) + 3) * clamp(1.4 - .6 * Math.abs(off), .3, 1);
+      vDes = Math.min(plan.v, Math.sqrt(2 * DEC * d) + 3) * (SNAP ? clamp(1.4 - .45 * Math.abs(off), .55, 1) : clamp(1.4 - .6 * Math.abs(off), .3, 1));   // SNAP: it keeps more of its speed through a turn, so it comes round sooner
       return; }
     vDes = 0;
+    /* SNAP: a pointer that has just moved, and is not right beside it, is answered now, whatever it was doing */
+    if(SNAP && st !== 'turn' && pt.has && now - pt.moved < .3 && Math.hypot(pt.x - h.x, pt.y - h.y) > STAND + 16){ arrived = 0; think(now); if(st === 'go') return; vDes = 0; }
     const off = pt.has ? wrap(Math.atan2(pt.y - h.y, pt.x - h.x) - th) : 0;
     look += (clamp(st === 'watch' || st === 'turn' ? off : 0, -.5, .5) - look) * Math.min(1, dt * 3);  // swing the head toward it
     if(st === 'turn'){ vDes = 9; turnTo(off, dt); if(Math.abs(off) < .3){ st = 'watch'; } return; }
@@ -1288,14 +1361,14 @@ function drawGator(g, pose) {
     const G = GAITS[gait], k = Math.min(1, dt * 3); for(const key in G) gp[key] += (G[key] - gp[key]) * k;
     /* lift first, then go; settle onto the belly once it has been still a while */
     still = vBase < .5 ? still + dt : 0;
-    const liftTo = vDes > 0 ? gp.lift : still > .6 ? 0 : lift; lift += clamp(liftTo - lift, -dt * 1.1, dt * 2.6);
-    const ready = vDes === 0 || lift >= gp.lift * .8 || vBase > 1;
+    const liftTo = vDes > 0 ? gp.lift : still > .6 ? 0 : lift; lift += clamp(liftTo - lift, -dt * 1.1, dt * (SNAP ? 6 : 2.6));
+    const ready = vDes === 0 || lift >= gp.lift * (SNAP ? .3 : .8) || vBase > 1;
     vBase += clamp((ready ? vDes : 0) - vBase, -DEC * 1.6 * dt, ACC * (home ? 2.4 : 1) * dt); vBase = Math.max(0, vBase);
     /* the body moves only as the planted feet push: a surge after each footfall */
     // stride grows with speed, but a whole stance must fit inside the leg's reach
     const out = gp.out * REACH, S = Math.min(gp.S * clamp(Math.sqrt(vBase / gp.v), .75, 1.15), 2 * Math.sqrt((.86 * REACH) ** 2 - out * out) / gp.duty), ph = clk % 1;
     const p4 = (1 + Math.cos(PI2 * 4 * (ph - .07))) ** 2 / 1.5, p2 = 1 + gp.p2 * Math.cos(PI2 * 2 * (ph - (gp.duty + 1) / 2));
-    spd = vBase * (gp.p4 * p4 + (1 - gp.p4) * p2);
+    spd = vBase * (1 + (gp.p4 * p4 + (1 - gp.p4) * p2 - 1) * EX);
     hd.x += Math.cos(th) * spd * dt; hd.y += Math.sin(th) * spd * dt; sHead += spd * dt;
     if(sHead - track[track.length - 1].s >= 1){ track.push({x: hd.x, y: hd.y, s: sHead}); if(track[1].s < sHead - 110) track.shift(); }
     // the legs step for the ground the hips cover: forward travel plus the sideways swing of a turn
@@ -1308,7 +1381,7 @@ function drawGator(g, pose) {
   const [H0, H1] = GATOR_SHAPE.HIPS, base = [...Array(N)].map(() => ({x: 0, y: 0})), turn = new Float32Array(N - 1);
   function body(){
     for(let j = 0; j < N; j++){ const p = trackAt(sHead - j * GAP); base[j].x = p.x; base[j].y = p.y; }
-    const psi = PI2 * clk, B = gp.bend * act, Bt = B * Math.cos(psi), T = gp.tail * act;
+    const psi = PI2 * clk, B = gp.bend * act * EX, Bt = B * Math.cos(psi), T = gp.tail * act * EX;
     for(let j = 0; j < N - 1; j++){ const u = j + .5;
       // at left-front touchdown the shoulders turn right and the hips left: the trunk bows out on the left
       const d = u < H0 ? Bt * (-.35 + 1.35 * u / H0) + look * Math.max(0, 1 - u / (H0 - .5)) / 2.2
