@@ -654,12 +654,16 @@ if(PREVIEW) document.body.classList.add('preview');
     frame.src = HERE + card.dataset.open + 'index.html';
     setTimeout(() => { if(frame && cur === card) frame.focus(); }, SH.IN * .85);
     sv.querySelector('.shx').addEventListener('click', () => hide());
-    /* the handle: press it to close, or pull it down (it works wherever the page inside has been scrolled to) */
-    { let y0 = null, moved = false, last = [];
-      grab.addEventListener('pointerdown', e => { y0 = e.clientY; moved = false; last = [{y: y0, t: e.timeStamp}]; try{ grab.setPointerCapture(e.pointerId); }catch(x){} });
+    /* the handle: press it to close, or pull it down (it works wherever the page inside has been scrolled to).
+       (Dec 19 bug hunt, item 1: a press closes on the handle's own click, not on pointerup. Closing on pointerup let the
+       click that follows a tap land on the page under the sheet once the sheet stopped catching it, in Safari: it opened
+       the film on YouTube, or fanned the views card. The click also makes Enter and Space work on the handle) */
+    { let y0 = null, moved = false, dragged = false, last = [];
+      grab.addEventListener('pointerdown', e => { y0 = e.clientY; moved = dragged = false; last = [{y: y0, t: e.timeStamp}]; try{ grab.setPointerCapture(e.pointerId); }catch(x){} });
       grab.addEventListener('pointermove', e => { if(y0 == null) return; const d = e.clientY - y0; if(!moved && Math.abs(d) < 6) return; moved = true; place(Math.max(0, d), 0); depth(1 - off / span, 0); last.push({y: e.clientY, t: e.timeStamp}); if(last.length > 5) last.shift(); });
-      const up = e => { if(y0 == null) return; const a = last[0], b = last[last.length - 1], v = b.t > a.t ? (b.y - a.y) / (b.t - a.t) : 0; y0 = null; if(!moved){ if(e.type === 'pointerup') hide(); return; } let_go(off, v, 'touch'); };
-      grab.addEventListener('pointerup', up); grab.addEventListener('pointercancel', up); }
+      const up = e => { if(y0 == null) return; const a = last[0], b = last[last.length - 1], v = b.t > a.t ? (b.y - a.y) / (b.t - a.t) : 0; y0 = null; if(!moved) return; dragged = true; let_go(off, v, 'touch'); };
+      grab.addEventListener('pointerup', up); grab.addEventListener('pointercancel', up);
+      grab.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); if(dragged){ dragged = false; return; } hide(); }); }
     if(fromPop){ pushed = true; return; }
     /* the address bar takes the opened page's own address, so a link copied then is the one to share. This page's address is
        pinned as its base first, so what it loads later still comes from where it always did */
