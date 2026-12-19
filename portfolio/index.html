@@ -576,7 +576,9 @@ if(PREVIEW) document.body.classList.add('preview');
   p.onclick = () => { if(p.dataset.yt) return; p.dataset.yt = 1;
     const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/9U-FdOWTxPw?autoplay=1&rel=0&playsinline=1';
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = 'Unfortunately, We Can\'t Just Unplug It';
-    p.innerHTML = ''; p.appendChild(f); p.style.cursor = 'default'; };
+    /* (Dec 19 bug hunt, item 12) the player takes the button's place rather than going inside it: VoiceOver treats a
+       button's inside as one thing and might not reach YouTube's controls. Focus moves onto the player */
+    const had = document.activeElement === p; v.pause(); f.className = 'player'; f.id = 'player'; p.replaceWith(f); if(had) f.focus(); };
 }
 /* numbers card: hovering it (or a tap) fans the stack, and the card behind plays how the hour became the film (HOUR, below) */
 { const n = $('#nums'), b = $('#numsb'); let tm = 0, hov = false;
