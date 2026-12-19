@@ -647,6 +647,7 @@ if(PREVIEW) document.body.classList.add('preview');
     sh.setAttribute('aria-label', card.dataset.name || ''); frame.title = card.dataset.name || ''; sh.style.top = gap + 'px'; span = innerHeight - gap;
     htmlBg = document.documentElement.style.background; document.documentElement.style.background = '#050505'; document.documentElement.style.overflow = 'hidden';
     document.documentElement.append(sv);   /* beside the body, not in it: the body is about to be scaled */
+    document.body.inert = true;   /* (Dec 19 bug hunt, item 4) the page behind takes no focus or taps while the sheet is up: Tab stays in the sheet */
     place(span, 0); depth(0, 0); sv.getBoundingClientRect();
     place(0, SH.IN); depth(1, SH.IN, 500);
     frame.addEventListener('load', () => { try{ frame.contentWindow.scrollTo(0, 0); }catch(e){} hello(); });
@@ -678,7 +679,7 @@ if(PREVIEW) document.body.classList.add('preview');
     if(far){ const left = Math.max(0, span - d), usual = 200 + 240 * (left / span); hide(false, RM ? 0 : Math.round(v > .3 ? Math.min(usual, Math.max(160, 2.25 * left / v)) : usual)); }
     else { const ms = RM ? 0 : Math.round(Math.min(340, 200 + d * .5)); place(0, ms); depth(1, ms); } }
   function hide(fromPop, ms){
-    if(!cur) return; const card = cur, v = sv, b = document.body; cur = frame = null; sv = null; if(ms == null) ms = SH.OUT;
+    if(!cur) return; const card = cur, v = sv, b = document.body; cur = frame = null; sv = null; if(ms == null) ms = SH.OUT; b.inert = false;
     place(span, ms); depth(0, ms); v.style.pointerEvents = 'none';
     setTimeout(() => { v.remove(); ['transform', 'transformOrigin', 'clipPath', 'transition'].forEach(k => b.style[k] = ''); document.documentElement.style.background = htmlBg; document.documentElement.style.overflow = ''; }, ms + 40);
     if(pushed && !fromPop){ pushed = false; try{ history.back(); }catch(e){} }
@@ -799,11 +800,13 @@ const Focus = (() => {
     fc.textContent = it.title; const sb = document.createElement('span'); sb.textContent = it.sub || ''; fc.appendChild(sb);
     fct.textContent = (i + 1) + ' / ' + list.length; fit(it.ar);
     if(tile) fly(tile, fm); else if(!RM) fm.animate([{opacity: 0, transform: 'scale(.97)'}, {opacity: 1, transform: 'none'}], {duration: 260, easing: 'ease-out'}); }
+  /* (Dec 19 bug hunt, item 4) while it is open, everything else on the page is inert: Tab stays on its three buttons, and nothing behind the blur ("I'm Tanner", say) can take focus */
+  const behind = on => [...document.body.children].forEach(el => { if(el !== fv && el.tagName !== 'SCRIPT') el.inert = on; });
   function open(items, k, tile){ list = items; last = document.activeElement; from = tile; $$('video').forEach(v => { if(!fm.contains(v)) v.pause(); });
-    fv.classList.add('open'); document.body.classList.add('sheet-open'); show(k, tile); setTimeout(() => $('.fx', fv).focus(), 60);
+    behind(true); fv.classList.add('open'); document.body.classList.add('sheet-open'); show(k, tile); setTimeout(() => $('.fx', fv).focus(), 60);
     $('.fp', fv).hidden = $('.fn', fv).hidden = items.length < 2; }
   function close(){ if(!fv.classList.contains('open')) return; const v = $('video', fm); if(v) v.pause(); fly(from, fm, true);
-    fv.classList.remove('open'); document.body.classList.remove('sheet-open'); setTimeout(() => { if(!fv.classList.contains('open')) fm.innerHTML = ''; }, 340); last && last.focus(); dispatchEvent(new Event('focusclosed')); }
+    behind(false); fv.classList.remove('open'); document.body.classList.remove('sheet-open'); setTimeout(() => { if(!fv.classList.contains('open')) fm.innerHTML = ''; }, 340); last && last.focus(); dispatchEvent(new Event('focusclosed')); }
   const step = d => { from = null; show(i + d); };
   $('.fx', fv).onclick = close; $('.fs', fv).onclick = close; fb.addEventListener('click', e => { if(e.target === fb) close(); });
   $('.fp', fv).onclick = () => step(-1); $('.fn', fv).onclick = () => step(1);
