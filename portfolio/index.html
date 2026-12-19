@@ -47,12 +47,11 @@ button{font:inherit;color:inherit}
 .reels.two{margin-top:-14px;padding-top:100px}
 .reels.two::before{display:none}   /* it tucks 14px under the About sheet itself; the tall dark backing would cover the band above */
 .sheet.end > .contact{padding-top:64px}
-/* a narrow white strip between the reels and the wall, with a dry little caption. It is one flat white bar on the dark,
-   in from each side of the window by the page's margin and no more, with slightly rounded corners (Tanner, Dec 18, late:
-   stopping at the cards' edges was not working for him; before that it ran the full width with square ends). Nothing is
-   tucked under anything. --sh is how tall it is once open. The font file holds only the letters of the caption */
+/* a narrow white strip between the reels and the wall, with a dry little caption. It is one flat, square-edged white bar
+   on the dark: nothing rounded, nothing tucked under anything. --sh is how tall it is once open. The font file holds only
+   the letters of the caption */
 .strip{position:relative;z-index:2;height:var(--sh);margin-top:-1px;background:var(--dark);--sh:44px}
-.sbar{position:absolute;inset:0 var(--pad);border-radius:4px;background:#fff;display:grid;place-items:center}
+.sbar{position:absolute;inset:0;background:#fff;display:grid;place-items:center}
 .sow{margin:0;font:italic 400 17px/1 Newsreader,"Iowan Old Style",Georgia,serif;letter-spacing:.005em;color:var(--ink)}
 #work2{padding-bottom:92px}
 .reels.b3{padding-top:92px}
@@ -1053,8 +1052,7 @@ if(PREVIEW){
 { const strip = $('#strip'), bar = $('.sbar', strip), sow = $('.sow', strip), sm = x => x * x * (3 - 2 * x);
   /* 0 as its middle crosses the bottom of the screen, 1 once that middle is 45% of the screen up; slow at both ends */
   const upd = () => { const r = strip.getBoundingClientRect(), H = r.height, e = RM ? 1 : sm(clamp((innerHeight - r.top - H / 2) / (innerHeight * .45))), v = 2 + (H - 2) * e;
-    bar.style.clipPath = v > H - .5 ? '' : `inset(${((H - v) / 2).toFixed(1)}px 0 round ${rad}px)`; sow.style.opacity = clamp((e - .55) / .45).toFixed(2); };
-  const rad = parseFloat(getComputedStyle(bar).borderTopLeftRadius) || 0;   /* the bar's own corners: the clip is rounded by the same amount, so it opens as a rounded line and never snaps from square to round */
+    bar.style.clipPath = v > H - .5 ? '' : `inset(${((H - v) / 2).toFixed(1)}px 0)`; sow.style.opacity = clamp((e - .55) / .45).toFixed(2); };
   upd(); addEventListener('scroll', () => requestAnimationFrame(upd), {passive: true}); addEventListener('resize', upd); }
 
 /* ---------- the alligator. Seen from above, drawn in flat shapes. It moves the way the spider on Marvin's page was
