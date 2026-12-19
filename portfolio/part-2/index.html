@@ -186,14 +186,11 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 { const el = $('#story'); let stop = null;
   const play = () => { stop = Part2.story(el, {base: 'media/v3/'}); };   /* v3: the Dec 18, 10:20 pm package; a new folder so no browser serves the earlier clips from its cache */
   if(RM){
-    /* Reduce Motion: the card's picture and a Watch button. part2.js is not to be edited by hand and decides for itself,
-       as it starts, that Reduce Motion means "do not play"; so for the one moment the story starts, after a person has
-       asked for it, the page answers that question "no". */
+    /* Reduce Motion: the card's picture and a Watch button. Pressing it starts the story with play: true, part2.js's own
+       way (v3) of playing for someone who has asked, whatever the Reduce Motion setting. */
     el.innerHTML = '<button type="button" class="rmc" aria-label="Watch the animation: how the edit gets made"><canvas aria-hidden="true"></canvas><span class="chip"><i></i>Watch</span></button>';
     const b = el.firstElementChild; let stopCard = Part2.card(b.firstElementChild);
-    b.addEventListener('click', () => { try{ stopCard && stopCard(); }catch(e){} el.innerHTML = '';
-      const mm = window.matchMedia; window.matchMedia = q => /prefers-reduced-motion/.test(q) ? {matches: false, media: q, addEventListener(){}, removeEventListener(){}, addListener(){}, removeListener(){}} : mm.call(window, q);
-      try{ play(); } finally { window.matchMedia = mm; } }); }
+    b.addEventListener('click', () => { try{ stopCard && stopCard(); }catch(e){} el.innerHTML = ''; stop = Part2.story(el, {base: 'media/v3/', play: true}); }); }
   else { const io = new IntersectionObserver(es => { if(!es.some(e => e.isIntersecting) || stop) return; io.disconnect(); play(); }, {rootMargin: '0px 0px 160px 0px'}); io.observe(el); }
   addEventListener('pagehide', () => { try{ stop && stop(); }catch(e){} }); }
 </script>
