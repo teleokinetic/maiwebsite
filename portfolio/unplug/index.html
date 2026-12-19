@@ -214,16 +214,20 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   addEventListener('scroll', () => { const y = scrollY; b.classList.toggle('away', y > 140 && y > ly); ly = y; }, {passive: true});
   if(framed){ [b, $('#back2')].forEach(a => a.addEventListener('click', e => { e.preventDefault(); close(); })); addEventListener('keydown', e => { if(e.key === 'Escape') close(); }); } }
 
-/* the animation arrives: it starts at 82% and grows to full size as it is scrolled up the screen, following the scroll with a
-   little weight; the light it casts upward dims as it takes its place. With reduced motion it is simply there. */
-{ const wrap = $('#arrive'), role = $('#role'), spill = $('#spill'); let s = RM ? 1 : .82, to = 1, on = false;
-  const aim = () => { const r = wrap.getBoundingClientRect(), vh = innerHeight, room = document.documentElement.scrollHeight - vh,
-      p = room < 8 ? 1 : Math.max(clamp((vh - r.top) / (vh * .7)), clamp(scrollY / room));   /* full size by the foot of the page, however tall the screen */
-    to = RM ? 1 : .82 + .18 * p; spill.style.setProperty('--sp', (1 - .72 * clamp((p - .25) / .6)).toFixed(3));
-    if(!on){ on = true; requestAnimationFrame(step); } };
-  const step = () => { s += (to - s) * .16; if(Math.abs(to - s) < .0005) s = to; role.style.transform = s === 1 ? '' : `scale(${s.toFixed(4)})`;
-    if(s !== to) requestAnimationFrame(step); else on = false; };
-  addEventListener('scroll', aim, {passive: true}); addEventListener('resize', aim); role.style.transform = RM ? '' : `scale(${s})`; aim(); }
+/* the animation arrives the way the cards on molly.studio do (Tanner's pick, Dec 18, 6:40 pm; from the animation-cards
+   chat): it starts at 60% and is full size when its centre reaches the centre of the screen (and in any case by the foot
+   of the page). It follows the scroll with a little weight, by the clock, so it is the same on a 60 and a 120 a second
+   screen: each frame it closes the gap by 1 - e^(-dt / 0.2416). The light it casts upward dims as it takes its place.
+   With reduced motion it is simply there. */
+{ const wrap = $('#arrive'), role = $('#role'), spill = $('#spill'), FROM = .6, TAU = .2416; let s = RM ? 1 : FROM, to = 1, raf = 0, prev = 0;
+  const show = () => { role.style.transform = s >= .9999 ? '' : `scale(${s.toFixed(4)})`; };
+  const aim = () => { const r = wrap.getBoundingClientRect(), vh = innerHeight, room = document.documentElement.scrollHeight - vh, H = role.offsetHeight, top = r.top + (role.offsetTop || 0),
+      p = room < 8 ? 1 : Math.max(clamp((vh - top) / (vh / 2 + H / 2)), clamp(scrollY / room));   /* full size by the foot of the page, however tall the screen */
+    to = RM ? 1 : FROM + (1 - FROM) * p; spill.style.setProperty('--sp', (1 - .72 * clamp((p - .25) / .6)).toFixed(3));
+    if(!raf && s !== to){ prev = 0; raf = requestAnimationFrame(step); } };
+  const step = t => { const dt = prev ? Math.min(.1, (t - prev) / 1000) : 1 / 60; prev = t; s += (to - s) * (1 - Math.exp(-dt / TAU)); if(Math.abs(to - s) < .0004) s = to; show();
+    raf = s !== to ? requestAnimationFrame(step) : 0; };
+  addEventListener('scroll', aim, {passive: true}); addEventListener('resize', aim); show(); aim(); }
 
 /* ---------- my role: the frame comes apart into its layers ---------- */
 {
