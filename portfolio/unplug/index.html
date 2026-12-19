@@ -63,7 +63,7 @@ h1{font-weight:500}
 .arrive{position:relative;margin:56px 0 0}
 .pg .role{position:relative;margin:0;transform-origin:50% 0;will-change:transform}
 .spill{position:absolute;left:-8%;right:-8%;top:-190px;height:420px;pointer-events:none;opacity:var(--sp,1);transition:opacity .4s}
-.spill i{position:absolute;border-radius:50%;will-change:transform,opacity}
+.spill i{position:absolute;border-radius:50%;will-change:transform,opacity;filter:opacity(var(--k,1));transition:filter .45s linear}   /* --k: each patch is as strong as its side of the picture is bright (see the script); 1 at rest */
 .spill i:nth-child(1){left:2%;top:18%;width:52%;height:78%;background:radial-gradient(closest-side,rgba(201,138,79,.34),rgba(201,138,79,0));animation:sp1 6.5s ease-in-out infinite alternate,spa 7.3s ease-in-out infinite}
 .spill i:nth-child(2){left:38%;top:8%;width:58%;height:86%;background:radial-gradient(closest-side,rgba(74,111,181,.3),rgba(74,111,181,0));animation:sp2 8s ease-in-out infinite alternate,spb 9.1s ease-in-out -3s infinite}
 .spill i:nth-child(3){left:24%;top:30%;width:40%;height:62%;background:radial-gradient(closest-side,rgba(232,201,58,.2),rgba(232,201,58,0));animation:sp3 5.5s ease-in-out infinite alternate,spa 5.9s ease-in-out -2s infinite}
@@ -147,7 +147,7 @@ h1{font-weight:500}
   .arrive{margin-top:44px}
   .spill{top:-300px;height:540px}
 }
-@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}.in{opacity:1;transform:none;filter:none;animation:none}.rcl.in{animation:none}.spill i{animation:none}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}.in{opacity:1;transform:none;filter:none;animation:none}.rcl.in{animation:none}.spill i{animation:none;transition:none}}
 /* opened as a sheet from the portfolio (sheet-child.js adds in-sheet). The sheet is the way back (its handle on a phone;
    the sliver above it, a scroll up or Escape on a laptop), so the "Portfolio" button at the top goes and a phone's page
    starts a little higher. The link at the foot stays. On its own address the page is as it always was. */
@@ -223,11 +223,36 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const show = () => { role.style.transform = s >= .9999 ? '' : `scale(${s.toFixed(4)})`; };
   const aim = () => { const r = wrap.getBoundingClientRect(), vh = innerHeight, room = document.documentElement.scrollHeight - vh, H = role.offsetHeight, top = r.top + (role.offsetTop || 0),
       p = room < 8 ? 1 : Math.max(clamp((vh - top) / (vh / 2 + H / 2)), clamp(scrollY / room));   /* full size by the foot of the page, however tall the screen */
-    to = RM ? 1 : FROM + (1 - FROM) * p; spill.style.setProperty('--sp', (1 - .72 * clamp((p - .25) / .6)).toFixed(3));
+    to = RM ? 1 : FROM + (1 - FROM) * p; spill.style.setProperty('--sp', (1 - .4 * clamp((p - .25) / .6)).toFixed(3));   /* the patches dim to 60% as the card arrives (it was 28%), or their following the picture would hardly show */
     if(!raf && s !== to){ prev = 0; raf = requestAnimationFrame(step); } };
   const step = t => { const dt = prev ? Math.min(.1, (t - prev) / 1000) : 1 / 60; prev = t; s += (to - s) * (1 - Math.exp(-dt / TAU)); if(Math.abs(to - s) < .0004) s = to; show();
     raf = s !== to ? requestAnimationFrame(step) : 0; };
   addEventListener('scroll', aim, {passive: true}); addEventListener('resize', aim); show(); aim(); }
+
+/* the light follows the picture (Tanner's pick, Dec 18, 6:54 pm: "Patches led by the picture"; from the animation-cards
+   chat). The four patches keep their colours, places and timers. One thing is added: each is as strong as its side of the
+   picture is bright. Five times a second what the card shows is drawn very small (12 x 8): every sheet's pictures at the
+   strength they show at, then the film while it plays. Three numbers come from it: how bright its left half, right half
+   and middle are. Each is set against the same number when the frame is whole and at rest, so at rest every patch is
+   exactly as it was; --k is that share, held between 0.3 and 1.5. Patches 1 and 4 sit left, 2 right, 3 in the middle.
+   The pictures and the film are this page's own files, so the small canvas can be read; if that ever fails, nothing is
+   set and the patches stay as they are. With Reduce Motion nothing is read. */
+if(!RM){ const role = $('#role'), spill = $('#spill'), stage = $('.rstage'), planes = $('#planes'), vid = $('.rvid');
+  const cv = document.createElement('canvas'), W = 12, H = 8; cv.width = W; cv.height = H; const g = cv.getContext('2d', {willReadFrequently: true}); let sr = null, ref = null;
+  const put = (src, e, o) => { const r = e.getBoundingClientRect(); g.globalAlpha = o; try{ g.drawImage(src, (r.left - sr.left) / sr.width * W, (r.top - sr.top) / sr.height * H, r.width / sr.width * W, r.height / sr.height * H); }catch(x){} };
+  const picture = () => { $$('.pl', planes).forEach(pl => { const po = +getComputedStyle(pl).opacity; if(po < .02) return; pl.querySelectorAll('img').forEach(im => { if(!im.complete || !im.naturalWidth) return; const o = po * +getComputedStyle(im).opacity; if(o > .02) put(im, im, o); }); });
+    if(vid && role.classList.contains('fin') && vid.readyState >= 2) put(vid, vid, 1); };
+  const read = () => { sr = stage.getBoundingClientRect(); if(!sr.width || sr.bottom < -200 || sr.top > innerHeight + 200) return null; g.globalAlpha = 1; g.fillStyle = '#000'; g.fillRect(0, 0, W, H); picture();
+    let d; try{ d = g.getImageData(0, 0, W, H).data; }catch(x){ return null; }
+    const lum = (x0, x1) => { let t = 0, n = 0; for(let y = 0; y < H; y++) for(let x = x0; x < x1; x++){ const i = (y * W + x) * 4; t += .2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2]; n++; } return t / n / 255; };
+    return [lum(0, W / 2), lum(W / 2, W), lum(W / 4, W * 3 / 4)]; };   /* left half, right half, middle */
+  /* (page chat: nothing is read for the first second and a half. As the page loads the sheets are briefly brighter than
+     they rest, and a reading taken then became the measure, which left every patch at about 90% for good.) */
+  const born = performance.now();
+  setInterval(() => { if(document.hidden || !stage || !planes || performance.now() - born < 1500) return; const v = read(); if(!v) return; const resting = !role.classList.contains('exp') && !role.classList.contains('fin');
+    if(resting && v[2] > .01 && (!ref || v[2] > ref[2])) ref = v;   /* the whole frame, at rest: the brightest such reading is the measure */
+    if(!ref) return; const k = v.map((x, i) => clamp(x / Math.max(ref[i], .01), .3, 1.5)), kids = spill.children;
+    [k[0], k[1], k[2], k[0]].forEach((x, i) => { if(kids[i]) kids[i].style.setProperty('--k', x.toFixed(2)); }); }, 200); }
 
 /* ---------- my role: the frame comes apart into its layers ---------- */
 {
