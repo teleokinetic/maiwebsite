@@ -76,8 +76,8 @@ h1{font-weight:500}
 .in{opacity:0;animation:in 1.1s cubic-bezier(.16,.84,.3,1) var(--d,0s) both}
 @keyframes in{from{opacity:0;transform:translateY(12px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 .role{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0}
-.rstage{position:relative;border-radius:16px;overflow:hidden;background:#161618;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
-.rstage::after{content:"";position:absolute;inset:auto 0 0;height:44%;background:linear-gradient(transparent,rgba(0,0,0,.66));pointer-events:none}
+.rstage{position:relative;border-radius:16px;overflow:hidden;background:#141416;box-shadow:inset 0 0 0 1px rgba(255,255,255,.035)}   /* a quieter raised look (Tanner's pick, Dec 18: "Subtler"; it was #161618 with a .07 edge, and .66 at the foot) */
+.rstage::after{content:"";position:absolute;inset:auto 0 0;height:44%;background:linear-gradient(transparent,rgba(0,0,0,.36));pointer-events:none}
 .stage3d{height:400px;perspective:1000px;display:grid;place-items:center}
 .planes{position:relative;width:min(66%,360px);aspect-ratio:16/9;margin-top:-52px;transform-style:preserve-3d}
 .pl{position:absolute;inset:0;border-radius:5px;outline:1px solid transparent;outline-offset:-1px;transition:outline-color .35s,opacity .35s}
