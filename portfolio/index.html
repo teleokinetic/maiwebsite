@@ -473,7 +473,7 @@ body.preview #pv{display:block}
  <div class="rec" id="recent">
   <div class="wrap"><h2 style="margin-bottom:0">Recent</h2></div>
   <div class="recrow" id="recrow" role="group" aria-label="Recent work. Slide sideways, or use the arrow keys." tabindex="0">
-   <button type="button" class="rcd" id="rc1" data-thumb="f" data-open="unplug/" data-flood="#121214" data-name="Unfortunately, We Can't Just Unplug It" aria-haspopup="dialog" aria-label="Unfortunately, We Can't Just Unplug It. Open it to see my role in the film.">
+   <button type="button" class="rcd" id="rc1" data-thumb="f" data-open="unplug/" data-name="Unfortunately, We Can't Just Unplug It" aria-haspopup="dialog" aria-label="Unfortunately, We Can't Just Unplug It. Open it to see my role in the film.">
     <span class="rcc">
      <span class="rcm"><img class="bl" src="media/recent/unplug-thumb-blur.jpg" alt=""><span class="th"><img src="media/recent/unplug-thumb-960.jpg" width="960" height="540" alt="The film's thumbnail: Nate Soares at his desk giving a thumbs up, under the words A.I. Doom, Answered"><i class="dur" aria-hidden="true">15:53</i></span></span>
      <span class="rcx ca ex" aria-hidden="true"><svg viewBox="0 0 18 18"><path class="e1" d="M10.5 3h4.5v4.5"/><path class="e2" d="M7.5 15H3v-4.5"/></svg></span>
@@ -481,7 +481,7 @@ body.preview #pv{display:block}
       <span class="rcs" id="rcs" data-views="283832" data-likes="4011" data-comments="763" hidden><span class="sv"><span data-n="views">283K</span> views</span><span class="sd"> · Nov 16, 2026</span><span class="sl"><span data-n="likes">4K</span> likes</span><span class="sm"><span data-n="comments">763</span> comments</span><span class="chp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7.2 7.6 2.3c.9 0 1.6.7 1.6 1.6l-.3 2.3h3.2c.8 0 1.4.7 1.2 1.5l-.9 4.3c-.1.6-.6 1-1.2 1H5M5 7.2V13M5 7.2H2.6V13H5"/></svg><span data-n="likes">4K</span></span><span class="chp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7.6H7.4L4.6 13.4v-2.3H2.5z"/></svg><span data-n="comments">763</span></span></span></span>
     </span>
    </button>
-   <button type="button" class="rcd lt" id="rc2" data-open="part-2/" data-flood="#121214" data-flood-from="#fbfbfc" data-name="Most Asked Questions Part 2" aria-haspopup="dialog" aria-label="Most Asked Questions Part 2. My next video! See how the pudding gets made. Open it.">
+   <button type="button" class="rcd lt" id="rc2" data-open="part-2/" data-name="Most Asked Questions Part 2" aria-haspopup="dialog" aria-label="Most Asked Questions Part 2. My next video! See how the pudding gets made. Open it.">
     <span class="rcc">
      <span class="rcm"><iframe src="part-2/card.html" title="An animation of a recording being cut down to a finished bar" tabindex="-1" loading="lazy" aria-hidden="true"></iframe></span>
      <span class="rcx ca ex" aria-hidden="true"><svg viewBox="0 0 18 18"><path class="e1" d="M10.5 3h4.5v4.5"/><path class="e2" d="M7.5 15H3v-4.5"/></svg></span>
@@ -587,15 +587,15 @@ if(PREVIEW) document.body.classList.add('preview');
   b.onclick = () => { if(hov) return; n.classList.remove('hov'); set(!n.classList.contains('fan')); }; }
 
 /* ---------- Recent: the row of cards. The one nearest the middle of the screen is in focus (full size); the rest sit smaller.
-   Tapping a card that is not in focus brings it to the middle; tapping the one in focus opens it to fill the page:
-   the card's colour floods the screen, then its page loads in place, and the page's
-   own back button (or the browser's, or Escape) returns you to the row.
+   Tapping a card that is not in focus brings it to the middle; tapping the one in focus opens its page as a sheet that
+   rises over this one (see below); the sliver above the sheet, a pull down, the link at the page's foot, Escape or the
+   browser's Back returns you to the row.
    A card opens only if it has data-open (the folder of its page). What plays in a card with a frame is that folder's card.html;
    it is told {recent: 'on'} when the row is on screen and {recent: 'off'} when it leaves. ---------- */
 {
   const row = $('#recrow'), cards = $$('.rcd', row), frames = $$('iframe', row);
-  const D = RM ? 0 : 480, ease = 'cubic-bezier(.3,.9,.2,1)', HERE = new URL('.', location.href).href;
-  let mt = 0, flood, frame, cur = null, pushed = false;
+  const HERE = new URL('.', location.href).href;
+  let mt = 0, frame, cur = null, pushed = false;
   const lay = () => { const W = row.clientWidth; cards.forEach(c => { const k = Math.min(1, Math.abs(c.offsetLeft - row.scrollLeft + c.offsetWidth / 2 - W / 2) / (W * .42)); c._k = k; c.style.setProperty('--s', (1 - .12 * k).toFixed(4)); }); };
   const lead = () => cards.reduce((a, c) => c._k < a._k ? c : a);
   const bring = c => row.scrollTo({left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: RM ? 'auto' : 'smooth'});
@@ -606,19 +606,61 @@ if(PREVIEW) document.body.classList.add('preview');
   new IntersectionObserver(es => es.forEach(e => tell(e.isIntersecting && !cur)), {threshold: .15}).observe(row);
   frames.forEach(f => f.addEventListener('load', () => tell(!cur)));
 
+  /* ---- a card opens as a sheet (from the animation-cards chat, Dec 18, 2026; Tanner's pick that day at 6:03 pm) ----
+     After the article sheet on marvinschwaibold.com (measured Dec 18, 2026, at 1440x900 and 390x844) and the session
+     sheet in Strength Rebuild. The sheet rises from the foot of the screen and stops a sliver short of the top; the
+     page behind steps back (smaller, rounded, dimmed). It goes away when: the sliver of page above it is pressed; its
+     handle is pressed or pulled down (phones); it is pulled down from the top of its page (phones); the page is at its
+     top and is scrolled up again (wheel or trackpad); Escape; the browser's Back. The opened page talks to this one
+     through sheet-child.js. */
+  const SH = {IN: RM ? 0 : 520, OUT: RM ? 0 : 440, E: 'cubic-bezier(.32,.72,0,1)',   /* his curve: half way in 83 ms, 90% by about 200 ms, never past */
+    BEHIND: .91, DOWN: 11, DIM: .33, R: 24,                /* the page behind: 91% size, 11px lower, 24px corners, 33% of #050505 over it */
+    GAP: () => Math.max(22, Math.round(innerHeight * .026)),   /* how much page shows above the sheet: 2.6% of the height (22 to 28px) */
+    PULL: 110, FLICK: [30, .5],                            /* a finger: lets go past 110px, or past 30px while moving faster than 0.5px a millisecond (Strength Rebuild's rule) */
+    WHEEL: .24};                                           /* a wheel or trackpad: scrolled up past this share of the screen's height in one go */
+  let sv = null, sh = null, sdim = null, span = 1, off = 0, htmlBg = '';
+  { const st = document.createElement('style'); st.textContent = `
+.shv{position:fixed;inset:0;z-index:2147483000;overflow:hidden;overscroll-behavior:none;touch-action:none}
+.shd{position:absolute;inset:0;background:#050505;opacity:0;pointer-events:none}
+.shx{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.shs{position:absolute;left:0;right:0;bottom:0;border-radius:24px 24px 0 0;overflow:hidden;background:#121214;will-change:transform;
+  box-shadow:0 -.5px 0 rgba(255,255,255,.16),0 -18px 44px rgba(0,0,0,.34)}
+.shs iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#121214}
+.shh{position:absolute;left:0;right:0;top:0;height:30px;padding:0;border:0;background:none;display:none;place-items:center;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+.shh i{width:36px;height:4px;border-radius:4px;background:rgba(255,255,255,.3)}
+.shh:focus-visible{outline:none}.shh:focus-visible i{outline:2px solid #fff;outline-offset:3px}
+.shv.touch .shh{display:grid}`; document.head.append(st); }
+  /* the page behind, q of the way back: 0 is the page as it is, 1 is where it rests behind the sheet */
+  function depth(q, ms, dimMs){ const b = document.body, s = b.style, vh = innerHeight, y = scrollY, H = Math.max(document.documentElement.scrollHeight, b.scrollHeight);
+    s.transformOrigin = `50% ${y + vh / 2}px`;
+    s.transition = ms ? `transform ${ms}ms ${SH.E}, clip-path ${ms}ms ${SH.E}` : 'none';
+    s.transform = `translateY(${(SH.DOWN * q).toFixed(2)}px) scale(${(1 - (1 - SH.BEHIND) * q).toFixed(4)})`;
+    s.clipPath = `inset(${y}px 0 ${Math.max(0, H - y - vh)}px round ${(SH.R * q).toFixed(1)}px)`;
+    if(sdim){ sdim.style.transition = ms ? `opacity ${dimMs || ms}ms ease` : 'none'; sdim.style.opacity = (SH.DIM * q).toFixed(3); } }
+  function place(y, ms){ off = y; sh.style.transition = ms ? `transform ${ms}ms ${SH.E}` : 'none'; sh.style.transform = y ? `translateY(${y.toFixed(1)}px)` : 'none'; }
   function show(card, fromPop){
     if(cur) return; cur = card; tell(false);
-    const face = $('.rcc', card), r = face.getBoundingClientRect(), bg = card.dataset.flood || getComputedStyle(face).backgroundColor, from = card.dataset.floodFrom || bg, rad = getComputedStyle(face).borderRadius;
-    flood = document.createElement('div');
-    flood.style.cssText = `position:fixed;z-index:2147483000;background:${from};left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${rad};transition:left ${D}ms ${ease},top ${D}ms ${ease},width ${D}ms ${ease},height ${D}ms ${ease},border-radius ${D}ms,background-color ${Math.round(D * .7)}ms ease-in`;
-    frame = document.createElement('iframe'); frame.title = card.dataset.name || ''; frame.setAttribute('allow', 'autoplay; fullscreen');
-    frame.style.cssText = `position:fixed;z-index:2147483001;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity 300ms;background:${bg}`;
-    document.body.append(flood, frame); flood.getBoundingClientRect();
-    Object.assign(flood.style, {left: 0, top: 0, width: '100%', height: '100%', borderRadius: 0, backgroundColor: bg});   /* a light card with a dark page (data-flood-from) darkens as it grows */
-    frame.addEventListener('load', () => { try{ frame.contentWindow.scrollTo(0, 0); }catch(e){} });   /* an opened card always starts at its top */
+    const touch = matchMedia('(pointer: coarse)').matches || innerWidth < 760, gap = SH.GAP();
+    sv = document.createElement('div'); sv.className = 'shv' + (touch ? ' touch' : '');
+    sv.innerHTML = `<div class="shd"></div><button type="button" class="shx" aria-label="Close and go back to the portfolio" tabindex="-1"></button><div class="shs" role="dialog" aria-modal="true"><iframe allow="autoplay; fullscreen"></iframe><button type="button" class="shh" aria-label="Close. Pull down or press."><i></i></button></div>`;
+    sdim = sv.firstChild; sh = sv.lastChild; frame = sh.firstChild; const grab = sh.lastChild;
+    frame.name = 'pf-sheet';   /* (page chat) the opened page reads this as it starts, so its Portfolio button never shows for a frame while the sheet rises */
+    sh.setAttribute('aria-label', card.dataset.name || ''); frame.title = card.dataset.name || ''; sh.style.top = gap + 'px'; span = innerHeight - gap;
+    htmlBg = document.documentElement.style.background; document.documentElement.style.background = '#050505'; document.documentElement.style.overflow = 'hidden';
+    document.documentElement.append(sv);   /* beside the body, not in it: the body is about to be scaled */
+    place(span, 0); depth(0, 0); sv.getBoundingClientRect();
+    place(0, SH.IN); depth(1, SH.IN, 500);
+    frame.addEventListener('load', () => { try{ frame.contentWindow.scrollTo(0, 0); }catch(e){} hello(); });
+    const hello = () => { try{ frame.contentWindow.postMessage({sheet: 'on', handle: touch}, '*'); }catch(e){} };
     frame.src = HERE + card.dataset.open + 'index.html';
-    setTimeout(() => { if(frame){ frame.style.opacity = 1; frame.focus(); } }, D * .85);
-    document.documentElement.style.overflow = 'hidden';
+    setTimeout(() => { if(frame && cur === card) frame.focus(); }, SH.IN * .85);
+    sv.querySelector('.shx').addEventListener('click', () => hide());
+    /* the handle: press it to close, or pull it down (it works wherever the page inside has been scrolled to) */
+    { let y0 = null, moved = false, last = [];
+      grab.addEventListener('pointerdown', e => { y0 = e.clientY; moved = false; last = [{y: y0, t: e.timeStamp}]; try{ grab.setPointerCapture(e.pointerId); }catch(x){} });
+      grab.addEventListener('pointermove', e => { if(y0 == null) return; const d = e.clientY - y0; if(!moved && Math.abs(d) < 6) return; moved = true; place(Math.max(0, d), 0); depth(1 - off / span, 0); last.push({y: e.clientY, t: e.timeStamp}); if(last.length > 5) last.shift(); });
+      const up = e => { if(y0 == null) return; const a = last[0], b = last[last.length - 1], v = b.t > a.t ? (b.y - a.y) / (b.t - a.t) : 0; y0 = null; if(!moved){ if(e.type === 'pointerup') hide(); return; } let_go(off, v, 'touch'); };
+      grab.addEventListener('pointerup', up); grab.addEventListener('pointercancel', up); }
     if(fromPop){ pushed = true; return; }
     /* the address bar takes the opened page's own address, so a link copied then is the one to share. This page's address is
        pinned as its base first, so what it loads later still comes from where it always did */
@@ -626,14 +668,24 @@ if(PREVIEW) document.body.classList.add('preview');
       history.pushState({recent: card.id}, '', HERE + card.dataset.open); pushed = true; }
     catch(e){ try{ history.pushState({recent: card.id}, ''); pushed = true; }catch(e2){ pushed = false; } }
   }
-  function hide(fromPop){
-    if(!cur) return; const card = cur, face = $('.rcc', card), r = face.getBoundingClientRect(), f = frame, fl = flood; cur = frame = flood = null;
-    document.documentElement.style.overflow = '';
-    f.style.opacity = 0;
-    setTimeout(() => { f.remove(); Object.assign(fl.style, {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: getComputedStyle(face).borderRadius, opacity: 0, backgroundColor: card.dataset.floodFrom || fl.style.backgroundColor, transition: fl.style.transition + `,opacity ${D}ms`}); setTimeout(() => fl.remove(), D + 40); }, RM ? 0 : 220);
+  /* let go of a pull: far enough (or quick enough) and it carries on down from where it is, at about the speed it was left;
+     otherwise it settles back. Nothing goes past its mark. */
+  function let_go(d, v, kind){ if(!cur || !sv) return;
+    const far = kind === 'wheel' ? d > innerHeight * SH.WHEEL : d > SH.PULL || (d > SH.FLICK[0] && v > SH.FLICK[1]);
+    if(far){ const left = Math.max(0, span - d), usual = 200 + 240 * (left / span); hide(false, RM ? 0 : Math.round(v > .3 ? Math.min(usual, Math.max(160, 2.25 * left / v)) : usual)); }
+    else { const ms = RM ? 0 : Math.round(Math.min(340, 200 + d * .5)); place(0, ms); depth(1, ms); } }
+  function hide(fromPop, ms){
+    if(!cur) return; const card = cur, v = sv, b = document.body; cur = frame = null; sv = null; if(ms == null) ms = SH.OUT;
+    place(span, ms); depth(0, ms); v.style.pointerEvents = 'none';
+    setTimeout(() => { v.remove(); ['transform', 'transformOrigin', 'clipPath', 'transition'].forEach(k => b.style[k] = ''); document.documentElement.style.background = htmlBg; document.documentElement.style.overflow = ''; }, ms + 40);
     if(pushed && !fromPop){ pushed = false; try{ history.back(); }catch(e){} }
     if(card.focus) card.focus({preventScroll: true}); tell(true);
   }
+  /* what the opened page says: it is being pulled down from its top (a finger, or a wheel), by how much, and when it is let go */
+  addEventListener('message', e => { const m = e.data; if(!m || m.sheet !== 1 || !cur || !sv || !frame || e.source !== frame.contentWindow) return;
+    if(m.k === 'hello'){ try{ frame.contentWindow.postMessage({sheet: 'on', handle: sv.classList.contains('touch')}, '*'); }catch(x){} }
+    else if(m.k === 'pull'){ place(Math.max(0, Math.min(span, m.d)), 0); depth(1 - off / span, 0); }
+    else if(m.k === 'end') let_go(Math.max(0, m.d), m.v || 0, m.by); });
   row.addEventListener('click', e => { const c = e.target.closest('.rcd'); if(!c || document.body.classList.contains('cmode')) return;
     if(c !== lead()){ bring(c); return; }
     if(c.dataset.open) show(c); });

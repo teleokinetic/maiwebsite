@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if(window.name==='pf-sheet')document.documentElement.classList.add('in-sheet')</script>   <!-- opened as a sheet from the portfolio: known before the first paint (see sheet-child.js) -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Most Asked Questions Part 2 · Tanner Holman</title>
 <meta name="description" content="I'm making a sequel! My role: editing and pacing on the entire video, supporting research, all graphics, all motion.">
@@ -117,6 +118,12 @@ h1{font-weight:500}
   .spill{top:-300px;height:540px}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}.in{opacity:1;transform:none;filter:none;animation:none}.spill i{animation:none}}
+/* opened as a sheet from the portfolio (sheet-child.js adds in-sheet). The sheet is the way back (its handle on a phone;
+   the sliver above it, a scroll up or Escape on a laptop), so the "Portfolio" button at the top goes and a phone's page
+   starts a little higher. The link at the foot stays. On its own address the page is as it always was. */
+html.in-sheet .back{display:none}
+@media (max-width:759.98px){html.in-sheet .pg{padding-top:52px}}
+@media (max-width:759.98px) and (min-height:650px){html.in-sheet .top{min-height:calc(100svh - 52px)}}
 </style>
 </head>
 <body>
@@ -192,5 +199,6 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 </script>
 <!-- the way down: a chevron and the alligator (a trial, preview only for now; see the file) -->
 <script src="../gator-cue.js"></script>
+<script src="../sheet-child.js"></script>
 </body>
 </html>
