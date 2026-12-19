@@ -1,4 +1,6 @@
 /* The way down, on the pages the Recent cards open into.
+   SINCE DEC 19 THE ALLIGATOR NO LONGER LANDS HERE: only the chevron comes up (see the note at the foot of this file).
+   What follows describes the alligator, which is kept and runs only with ?gator=on.
    Their first screen is kept clean: the animation starts below it. So the site's alligator is dropped onto the page near
    the bottom centre of that screen (legs spread as it falls, taking the landing), shakes itself like a dog shaking off
    water, turns its head down the page, holds that look, then walks round and down and slips under the bottom edge.
@@ -444,20 +446,9 @@ function drawGator(g, pose) {
       go(cx - 150, y, clamp((cx - 120) / 2.6, 70, 170), () => go(cx - 34, y, 64, leave), 30); }
     raf = requestAnimationFrame(frame); }
   window.GCUE = {get st(){ return st; }, get mode(){ return mode; }, get gator(){ return gator; }, get head(){ return sp[0] && {x: sp[0].x * K, y: sp[0].y * K}; }, get th(){ return th; }, get look(){ return look; }, start, stop};
-  /* trial, on the preview only (Dec 18, late): Tanner is leaning toward no alligator landing on these two pages ("a little
-     too much... makes the page feel more like a joke"). Off the live site the pages open without it: the chevron comes up
-     by itself 1.2 seconds after the page opens (the sheet has risen and the top has faded in by then). A small switch puts
-     the alligator back to compare; it is not on the live site, which is unchanged. */
-  const TRIAL = location.hostname !== 'tannerholman.space'; let gator = true;
-  if(TRIAL){ let v = (location.search.match(/[?&]gator=(on|off)/) || [])[1]; try{ v = v || localStorage.getItem('pf-gator'); }catch(e){} gator = v === 'on';
-    const st2 = document.createElement('style'); st2.textContent = `.gsw{position:absolute;left:14px;top:calc(100svh - 46px);z-index:61;display:flex;align-items:center;gap:5px;font:500 11.5px/1 -apple-system,system-ui,Inter,sans-serif;color:#77777c}
-.gsw span{margin-right:3px}.gsw button{border:1px solid #2e2e31;background:none;color:#9c9ca1;border-radius:999px;padding:5px 10px;font:inherit;cursor:pointer}
-.gsw button[aria-pressed=true]{background:#e9e9ea;border-color:#e9e9ea;color:#111}
-@media (max-width:759.98px){.gsw{left:auto;right:14px;top:38px}}`; document.head.appendChild(st2);   /* on a phone: clear of the chevron, and below the sheet's handle */
-    const sw = document.createElement('div'); sw.className = 'gsw'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Preview only: the alligator'); sw.innerHTML = '<span>Preview</span>';
-    const go = () => { stop(true); chev.classList.remove('on'); fade(); clearTimeout(tm); scrollTo(0, 0); tm = setTimeout(gator ? start : showChev, gator ? 500 : 1200); sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.k === 'on') === gator)); };
-    [['off', 'No alligator'], ['on', 'Alligator (live now)']].forEach(([k, l]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l; b.dataset.k = k; b.setAttribute('aria-pressed', (k === 'on') === gator);
-      b.onclick = () => { gator = k === 'on'; try{ localStorage.setItem('pf-gator', k); }catch(e){} go(); }; sw.appendChild(b); });
-    document.body.appendChild(sw); }
+  /* Dec 19: no alligator lands on these two pages (Tanner: "a little too much... makes the page feel more like a joke").
+     The chevron comes up by itself 1.2 seconds after the page opens (the sheet has risen and the top has faded in by
+     then). The alligator is kept in this file and still runs with ?gator=on, for looking back at it; nothing links there. */
+  const gator = /[?&]gator=on/.test(location.search);
   tm = setTimeout(gator ? start : showChev, gator ? 700 : 1200);
 })();
