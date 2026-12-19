@@ -1053,7 +1053,8 @@ if(PREVIEW){
 { const strip = $('#strip'), bar = $('.sbar', strip), sow = $('.sow', strip), sm = x => x * x * (3 - 2 * x);
   /* 0 as its middle crosses the bottom of the screen, 1 once that middle is 45% of the screen up; slow at both ends */
   const upd = () => { const r = strip.getBoundingClientRect(), H = r.height, e = RM ? 1 : sm(clamp((innerHeight - r.top - H / 2) / (innerHeight * .45))), v = 2 + (H - 2) * e;
-    bar.style.clipPath = v > H - .5 ? '' : `inset(${((H - v) / 2).toFixed(1)}px 0)`; sow.style.opacity = clamp((e - .55) / .45).toFixed(2); };
+    bar.style.clipPath = v > H - .5 ? '' : `inset(${((H - v) / 2).toFixed(1)}px 0 round ${rad}px)`; sow.style.opacity = clamp((e - .55) / .45).toFixed(2); };
+  const rad = parseFloat(getComputedStyle(bar).borderTopLeftRadius) || 0;   /* the bar's own corners: the clip is rounded by the same amount, so it opens as a rounded line and never snaps from square to round */
   upd(); addEventListener('scroll', () => requestAnimationFrame(upd), {passive: true}); addEventListener('resize', upd); }
 
 /* ---------- the alligator. Seen from above, drawn in flat shapes. It moves the way the spider on Marvin's page was
