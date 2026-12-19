@@ -1,10 +1,10 @@
-/* The way down, on the pages the Recent cards open into (a trial, on the preview only for now).
-   Their first screen is kept clean: the animation starts below it. So the site's alligator turns up near the bottom centre
-   of that screen, steps round to look down, then walks down and slips under the bottom edge. Once it has gone a small
-   chevron comes up where it went, and stays: pressed, it scrolls to the animation.
-   Two ways for it to turn up, to compare (a small "Preview" switch at the bottom left picks one and plays it again):
-   "side", it hurries in from the left edge and slows to an amble for the last stretch; "plop", it is dropped onto the page
-   just above where the chevron will be. It is drawn a third larger here than on the main page, so it is not missed.
+/* The way down, on the pages the Recent cards open into.
+   Their first screen is kept clean: the animation starts below it. So the site's alligator is dropped onto the page near
+   the bottom centre of that screen (legs spread as it falls, taking the landing), shakes itself like a dog shaking off
+   water, turns its head down the page, holds that look, then walks round and down and slips under the bottom edge.
+   Once it has gone a small chevron comes up where it went: pressed, it scrolls to the animation; it fades as the page is
+   scrolled and comes back at the top. The alligator is drawn a third larger here than on the main page, so it is not missed.
+   (An earlier way in, walking on from the left edge, is kept and can be seen with ?cue=side.)
    Only where the first screen really does hide the animation and has room for it (so not on a short phone, where the
    page runs on in one piece).
    With Reduce Motion (or if the first screen has already been scrolled away) there is the chevron and no alligator.
@@ -12,7 +12,6 @@
    markers, the gaits, and the track, body and feet): change them there and copy them across. Only what it decides to do
    is written here. */
 (() => {
-  if(location.hostname === 'tannerholman.space' && !/[?&]notes/.test(location.search)) return;   /* the trial's gate: off on the live site */
   const arriveEl = document.getElementById('arrive'), topEl = document.querySelector('.top'); if(!arriveEl || !topEl) return;
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), R = (a, b) => a + Math.random() * (b - a), wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), PI2 = Math.PI * 2;
@@ -31,13 +30,7 @@
 .gbox canvas{display:block;filter:drop-shadow(0 0 .7px #ece7cc) drop-shadow(0 0 .7px #ece7cc)}
 /* dropped: it comes down at the page from nearer the eye (large, then its own size), lands a little squashed and settles */
 @keyframes gplop{0%{transform:scale(2.5);opacity:0;animation-timing-function:cubic-bezier(.55,0,1,.7)}18%{opacity:1}52%{transform:scale(1);animation-timing-function:ease-out}63%{transform:scale(.87);animation-timing-function:ease-in-out}82%{transform:scale(1.05);animation-timing-function:ease-in-out}100%{transform:scale(1)}}
-.gbox.plop canvas{animation:gplop .56s linear both}
-.gsw{position:absolute;left:22px;top:calc(100svh - 52px);z-index:32;display:flex;align-items:center;gap:5px;font:500 11.5px/1 -apple-system,system-ui,Inter,sans-serif;color:#77777c}
-.gsw[hidden]{display:none}
-.gsw span{margin-right:3px}
-.gsw button{border:1px solid #2e2e31;background:none;color:#9c9ca1;border-radius:999px;padding:5px 10px;font:inherit;cursor:pointer}
-.gsw button[aria-pressed=true]{background:#e9e9ea;border-color:#e9e9ea;color:#111}
-@media (max-width:759.98px){.gsw{left:auto;right:14px;top:18px}}   /* on a phone it would sit on the chevron: it goes to the top right */`; document.head.appendChild(css);
+.gbox.plop canvas{animation:gplop .56s linear both}`; document.head.appendChild(css);
 
   /* the chevron: there only while the first screen hides the animation and has room for it; it comes on once the alligator has gone */
   const chev = document.createElement('button'); chev.type = 'button'; chev.className = 'gq'; chev.setAttribute('aria-label', 'Scroll down to the breakdown');
@@ -438,7 +431,7 @@ function drawGator(g, pose) {
     hd = {x: x0, y: y0}; sHead = 120; track = [{x: x0 - ux * 120, y: y0 - uy * 120, s: 0}, {x: x0 - ux, y: y0 - uy, s: 119}];
     sp = [...Array(N)].map((_, i) => ({x: x0 - ux * i * GAP, y: y0 - uy * i * GAP})); Object.assign(gp, GAITS.walk); gait = 'walk'; body();
     feet = [[GATOR_SHAPE.HIPS[0], 1], [GATOR_SHAPE.HIPS[1], -1], [GATOR_SHAPE.HIPS[0], -1], [GATOR_SHAPE.HIPS[1], 1]].map(([i, s]) => ({i, s, x: sp[i].x - uy * s * 11, y: sp[i].y + ux * s * 11, hx: 0, hy: 0, lift: 0, sw: false, u: 1, dur: .2, x0: 0, y0: 0})); }
-  let mode = (location.search.match(/[?&]cue=(side|plop)/) || [])[1]; try{ mode = mode || localStorage.getItem('pf-cue'); }catch(e){} if(mode !== 'plop') mode = 'side';
+  const mode = /[?&]cue=side/.test(location.search) ? 'side' : 'plop';
   function start(){ if(chev.hidden || scrollY > 40 || document.hidden){ showChev(); return; } size(); H = innerHeight / K; out = false;
     const cx = document.documentElement.clientWidth / 2 / K, yc = H - 40 / K, y = yc - 60;   /* where the chevron will be, and the line it stands on above it */
     /* from the side it ends by stepping round to look down at where the chevron will be, holding that, then walking down under the edge */
@@ -450,11 +443,6 @@ function drawGator(g, pose) {
       put(-30, y, 0); last = performance.now() / 1000; box.classList.add('on');
       go(cx - 150, y, clamp((cx - 120) / 2.6, 70, 170), () => go(cx - 34, y, 64, leave), 30); }
     raf = requestAnimationFrame(frame); }
-  /* preview only: pick the way it turns up; picking plays it again */
-  const sw = document.createElement('div'); sw.className = 'gsw'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Preview only: how the alligator turns up'); sw.innerHTML = '<span>Preview</span>';
-  [['side', 'From the side'], ['plop', 'Plop']].forEach(([k, l]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l; b.dataset.k = k; b.setAttribute('aria-pressed', k === mode);
-    b.onclick = () => { mode = k; try{ localStorage.setItem('pf-cue', k); }catch(e){} sw.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); stop(true); chev.classList.remove('on'); scrollTo(0, 0); tm = setTimeout(start, 350); }; sw.appendChild(b); });
-  document.body.appendChild(sw); addEventListener('resize', () => { sw.hidden = chev.hidden; });
   window.GCUE = {get st(){ return st; }, get mode(){ return mode; }, get head(){ return sp[0] && {x: sp[0].x * K, y: sp[0].y * K}; }, get th(){ return th; }, get look(){ return look; }, start, stop};
   tm = setTimeout(start, 700);
 })();
