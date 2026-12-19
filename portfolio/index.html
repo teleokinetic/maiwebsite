@@ -53,6 +53,18 @@ button{font:inherit;color:inherit}
 .strip{position:relative;z-index:2;height:var(--sh);margin-top:-1px;background:var(--dark);--sh:44px}
 .sbar{position:absolute;inset:0;background:#fff;display:grid;place-items:center}
 .sow{margin:0;font:italic 400 17px/1 Newsreader,"Iowan Old Style",Georgia,serif;letter-spacing:.005em;color:var(--ink)}
+/* trial, on the preview only (Dec 18, evening): the strip slightly inset and subtly rounded, in three amounts to compare
+   with the live one. The script below sets data-v on the preview and nowhere else. --si: how far in from each side;
+   --sr: the corners. a: in by the page's side margin; b: the edges of the cards (the reels above, the wall below);
+   c: the edges of the copy. On a phone all three share one edge, the page's margin, and differ only in their corners. */
+.strip[data-v] .sbar{left:var(--si);right:var(--si);border-radius:var(--sr)}
+.strip[data-v=a]{--si:var(--pad);--sr:4px}
+.strip[data-v=b]{--si:max(var(--pad),calc(50% - var(--band)/2));--sr:8px}
+.strip[data-v=c]{--si:max(var(--pad),calc(50% - var(--col)/2));--sr:12px}
+.ssw{position:absolute;right:var(--pad);bottom:calc(100% + 14px);z-index:3;display:flex;align-items:center;gap:5px;font:500 11.5px/1 -apple-system,system-ui,Inter,sans-serif;color:#77777c}
+.ssw span{margin-right:3px}
+.ssw button{border:1px solid #2e2e31;background:none;color:#9c9ca1;border-radius:999px;padding:5px 10px;font:inherit;cursor:pointer}
+.ssw button[aria-pressed=true]{background:#e9e9ea;border-color:#e9e9ea;color:#111}
 #work2{padding-bottom:92px}
 .reels.b3{padding-top:92px}
 .reels.b3::before{display:none}
@@ -1000,7 +1012,16 @@ if(PREVIEW){
 { const strip = $('#strip'), bar = $('.sbar', strip), sow = $('.sow', strip), sm = x => x * x * (3 - 2 * x);
   /* 0 as its middle crosses the bottom of the screen, 1 once that middle is 45% of the screen up; slow at both ends */
   const upd = () => { const r = strip.getBoundingClientRect(), H = r.height, e = RM ? 1 : sm(clamp((innerHeight - r.top - H / 2) / (innerHeight * .45))), v = 2 + (H - 2) * e;
-    bar.style.clipPath = v > H - .5 ? '' : `inset(${((H - v) / 2).toFixed(1)}px 0)`; sow.style.opacity = clamp((e - .55) / .45).toFixed(2); };
+    bar.style.clipPath = v > H - .5 ? '' : `inset(${((H - v) / 2).toFixed(1)}px 0 round ${rad}px)`; sow.style.opacity = clamp((e - .55) / .45).toFixed(2); };
+  let rad = 0;   /* the bar's own corners: the clip is rounded by the same amount, so a rounded bar opens as a rounded line and never snaps from square to round */
+  /* preview only: the trial's switch, just above the strip on the right. "Live" is the strip as it is on the site */
+  if(PREVIEW){ const V = [['live', 'Live'], ['a', 'A'], ['b', 'B'], ['c', 'C']]; let v = (location.search.match(/[?&]strip=(live|a|b|c)/) || [])[1]; try{ v = v || localStorage.getItem('pf-strip'); }catch(e){}
+    if(!V.some(x => x[0] === v)) v = 'b';
+    const sw = document.createElement('div'); sw.className = 'ssw'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Preview only: the strip'); sw.innerHTML = '<span>Preview</span>';
+    const set = k => { v = k; if(k === 'live') strip.removeAttribute('data-v'); else strip.dataset.v = k; rad = parseFloat(getComputedStyle(bar).borderTopLeftRadius) || 0;
+      sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); upd(); };
+    V.forEach(([k, l]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l; b.dataset.k = k; b.onclick = () => { try{ localStorage.setItem('pf-strip', k); }catch(e){} set(k); }; sw.appendChild(b); });
+    strip.appendChild(sw); set(v); }
   upd(); addEventListener('scroll', () => requestAnimationFrame(upd), {passive: true}); addEventListener('resize', upd); }
 
 /* ---------- the alligator. Seen from above, drawn in flat shapes. It moves the way the spider on Marvin's page was
