@@ -695,7 +695,10 @@ if(PREVIEW) document.body.classList.add('preview');
     else if(m.k === 'pull'){ place(Math.max(0, Math.min(span, m.d)), 0); depth(1 - off / span, 0); }
     else if(m.k === 'end') let_go(Math.max(0, m.d), m.v || 0, m.by); });
   row.addEventListener('click', e => { const c = e.target.closest('.rcd'); if(!c || document.body.classList.contains('cmode')) return;
-    if(c !== lead()){ bring(c); return; }
+    /* (Dec 19 bug hunt, item 15) a card that is wholly on screen opens on the first click or Enter, even when it is not the
+       one in the middle (a wide screen shows both whole); one partly off screen (a phone) slides to the middle first */
+    const r = c.getBoundingClientRect(), rr = row.getBoundingClientRect(), whole = r.left >= Math.max(0, rr.left) - 1 && r.right <= Math.min(innerWidth, rr.right) + 1;
+    if(c !== lead() && !whole){ bring(c); return; }
     if(c.dataset.open) show(c); });
   addEventListener('message', e => { if(cur && frame && e.source === frame.contentWindow && e.data && e.data.story === 'close') hide(); });
   addEventListener('popstate', e => { const id = e.state && e.state.recent, c = id && cards.find(x => x.id === id && x.dataset.open); if(c && !cur) show(c, true); else if(!c && cur){ pushed = false; hide(true); } });
