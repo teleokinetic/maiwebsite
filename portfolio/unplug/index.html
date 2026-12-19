@@ -139,6 +139,13 @@ h1{font-weight:500}
   body{font-size:18px}
   .top{gap:72px}
 }
+/* phones tall enough to hold the top: the first screen is the video and "My role" alone, as on desktop; the animation
+   starts below it and its light reaches up into the foot of that screen. Shorter phones keep everything in one run. */
+@media (max-width:759.98px) and (min-height:650px){
+  .top{min-height:calc(100svh - max(72px,calc(env(safe-area-inset-top) + 60px)));align-content:start}
+  .arrive{margin-top:44px}
+  .spill{top:-300px;height:540px}
+}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}.in{opacity:1;transform:none;filter:none;animation:none}.rcl.in{animation:none}.spill i{animation:none}}
 </style>
 </head>
