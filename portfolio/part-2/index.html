@@ -198,7 +198,7 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
     to = RM ? 1 : FROM + (1 - FROM) * p; if(!raf && s !== to){ prev = 0; raf = requestAnimationFrame(step); } };
   const step = t => { const dt = prev ? Math.min(.1, (t - prev) / 1000) : 1 / 60; prev = t; s += (to - s) * (1 - Math.exp(-dt / TAU)); if(Math.abs(to - s) < .0004) s = to; show();
     raf = s !== to ? requestAnimationFrame(step) : 0; };
-  const still = () => RM || Math.abs(to - s) < .004;   /* it has stopped growing, for now or for good */
+  const still = () => RM || Math.abs(to - s) < .03;   /* it is nearly done growing (within 3% of where it is headed), for now or for good. (Dec 19 bug hunt, item 3: it waited for 0.4%, and the last few percent took about a second, the panel empty all that time) */
   addEventListener('scroll', aim, {passive: true}); addEventListener('resize', aim); show(); aim();
   const here = () => { const r = el.getBoundingClientRect(), vh = innerHeight; return still() && r.height > 0 && (Math.min(r.bottom, vh) - Math.max(r.top, 0)) / r.height >= .7; };
   const wait = () => { if(!stop || !stop.held || !stop.held()) return; if(here()) stop.go(); else requestAnimationFrame(wait); };
