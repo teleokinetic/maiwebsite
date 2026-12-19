@@ -697,6 +697,10 @@ if(PREVIEW) document.body.classList.add('preview');
   addEventListener('message', e => { if(cur && frame && e.source === frame.contentWindow && e.data && e.data.story === 'close') hide(); });
   addEventListener('popstate', e => { const id = e.state && e.state.recent, c = id && cards.find(x => x.id === id && x.dataset.open); if(c && !cur) show(c, true); else if(!c && cur){ pushed = false; hide(true); } });
   addEventListener('keydown', e => { if(e.key === 'Escape' && cur) hide(); });
+  /* (Dec 19 bug hunt, item 7) the screen turns, or the window changes size, while a sheet is up: the gap above it, how far it
+     slides to close, and the page's clip behind it are measured again, so closing slides it all the way off the new screen */
+  addEventListener('resize', () => { if(!cur || !sv || !sh) return; const gap = SH.GAP(), was = span;
+    sh.style.top = gap + 'px'; span = innerHeight - gap; place(Math.min(span, off * span / was), 0); depth(1 - off / span, 0); });
 
   /* the film's numbers on its card: the ones written into the page, then the latest from the stats file if it can be read */
   { const box = $('#rcs'), short = n => n >= 1e6 ? (Math.floor(n / 1e5) / 10) + 'M' : n >= 1e4 ? Math.floor(n / 1e3) + 'K' : n >= 1e3 ? (Math.floor(n / 100) / 10) + 'K' : String(n);
