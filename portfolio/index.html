@@ -123,7 +123,8 @@ html.js body.in .ar.dr{animation-name:drop;animation-duration:.7s}
 .recrow:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:12px}
 .rcd{position:relative;display:block;aspect-ratio:6/7;width:100%;min-width:0;margin:0;padding:0;border:0;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer;scroll-snap-align:center;-webkit-tap-highlight-color:transparent}
 .rcd:focus-visible{outline:none}
-.rcd:focus-visible .rcc{outline:2px solid #fff;outline-offset:3px}
+.rcd:focus-visible{outline:none}
+.rcd:focus-visible .rcc::before{box-shadow:inset 0 0 0 2.5px #fff,inset 0 0 0 4.5px rgba(18,18,20,.55)}   /* (Dec 19 bug hunt, item 5) the ring sits inside the card's edge: the card's rounded clip cut an outline away. White with a dark inner edge, so it shows on the light Part 2 card too */
 .rcc{position:absolute;inset:0;display:block;border-radius:18px;clip-path:inset(0 round 18px);overflow:hidden;background:#121214;transform:scale(var(--s,1));transform-origin:50% 50%;will-change:transform;isolation:isolate}
 .recrow:not([data-moving]) .rcc{transition:transform .26s cubic-bezier(.2,0,0,1)}
 .rcc::before{content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
