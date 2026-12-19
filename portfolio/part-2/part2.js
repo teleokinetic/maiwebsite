@@ -1,9 +1,15 @@
 /* Most Asked Questions Part 2: what plays in the portfolio's "Recent" card, and the story it opens into.
-   Made from the review page of Dec 18, 2026 (round 26, approved 4:17 pm). Do not edit by hand: change the review page source and rebuild.
+   v3. Made from the review page of Dec 18, 2026 (round 29, approved 10:14 pm). Do not edit by hand: change the review page source and rebuild.
 
-   Part2.card(canvas)            the little card. Draws itself on a canvas of any size; no footage, no sound. Returns a function that stops it.
-   Part2.story(element, {base})  the opened story. Fills the element with a 16:9 panel and plays the eight steps in a loop.
-                                 base is the folder the four clips are in (default "media/"). Needs part2.css. Returns a function that stops it. */
+   Part2.card(canvas)      the little card. Draws itself on a canvas of any size; no footage, no sound. Returns a function that stops it.
+   Part2.story(element, o) the opened story. Fills the element with a 16:9 panel and plays the eight steps in a loop. Needs part2.css.
+       o.base   the folder the four clips are in (default "media/")
+       o.hold   true: it waits on its first frame until go() is called
+       o.play   true: it plays even when Reduce Motion is on (for a page that has already asked, with a Watch button say)
+       o.nav    false: no step buttons and no taps to step (they are on by default)
+     It returns the function that stops it, as before. That function also carries:
+       go()  held()  step() (0 to 7)  into() (seconds into the step)  seek(i) (to the start of step i; with Reduce Motion, to its last moment)
+       starts (the eight start times)  heads (the eight titles)  el (the panel)  moving (false when Reduce Motion keeps it still) */
 (() => {
 const esc = s => String(s);
 /* ================= Question 1, measured ================= */
@@ -37,7 +43,7 @@ const movers = new Set(kept.filter(s => Math.abs(RE[s.i][0] - Z3[s.i][0]) > 6 &&
 
 /* ================= the clock: when each thing happens, in seconds ================= */
 const START = 155.975;   /* where the real-time play begins: 2:36 into the answer */
-const K = {wave: [0, .6], shotIn: [.15, .65], play: [.7, 4.215], slide: [7.0, 9.0], fold: [8.15, 8.75], headOut: [8.6, 9.0],
+const K = {wave: [0, .6], shotIn: [.15, .65], play: [.7, 4.215], fold: [7.1, 7.6], headOut: [7.4, 7.75],
   b2: 9.5, row0: 9.9, rowGap: .38, part0: 11.7, partGap: .78, air: [17.1, 17.4], waveOut: [17.1, 17.6],
   b3: 16.5, prep: [16.5, 17.4], bin: [17.1, 17.65],
   st: [{lift: [17.7, 18.4], fly: [18.5, 19.7], word: [19.6, 20.05], close: [20.05, 20.8]}, {lift: [21.0, 21.7], fly: [21.8, 22.9], word: [22.8, 23.25], close: [23.25, 24.0]}, {lift: [24.2, 24.8], fly: [24.9, 25.8], word: [25.7, 26.15], close: [26.15, 26.85]}],
@@ -49,8 +55,8 @@ const K = {wave: [0, .6], shotIn: [.15, .65], play: [.7, 4.215], slide: [7.0, 9.
 /* The times above are as first written. Since then (Dec 18): the footage starts at 0.7 s and plays 3.515 s ("I just made the UltraHacker nine thousand and hit go",
    his pick; it was 1.8 s and 5.2 s, then 4 s, 2.4 s, 1.6 s), so everything after it happens 2.785 s sooner; "Understand the shape" is a second shorter; and "Take out the obvious"
    (b3 to b4) runs a quarter faster. This block moves every later time to where it now is */
-{ const S1 = 7 - K.play[1], S2 = 1, A = 16.5 - S1 - S2, B = 27.8 - S1 - S2, F = .8;
-  const mv = v => { if(v < 6.9) return v; let x = v - S1 - (v >= 16.5 ? S2 : 0); if(x > B) x -= (B - A) * (1 - F); else if(x > A) x = A + (x - A) * F; return +x.toFixed(3); };
+{ const S1 = 7 - K.play[1], E1 = 1.7, S2 = 2.8, A = 16.5 - S1 - E1 - S2, B = 27.8 - S1 - E1 - S2, F = .8;   /* E1: step 1 lost its run across (Dec 18, 6:59 pm); S2: step 2 is 4.2 s, its numbers 0.6 s apart (his pick, 10:10 pm) */
+  const mv = v => { if(v < 6.9) return v; let x = v - S1 - (v >= 9.5 ? E1 : 0) - (v >= 16.5 ? S2 : 0); if(x > B) x -= (B - A) * (1 - F); else if(x > A) x = A + (x - A) * F; return +x.toFixed(3); };
   const sh = v => Array.isArray(v) ? v.map(sh) : v && typeof v === 'object' ? (Object.keys(v).forEach(k => v[k] = sh(v[k])), v) : typeof v === 'number' ? mv(v) : v;
   Object.keys(K).forEach(k => { if(k !== 'play') K[k] = sh(K[k]); }); }
 /* "Take out the obvious", his pick (Dec 18): the timeline closes up while each group is in the air and finishes closing just as the last piece
@@ -74,19 +80,8 @@ const mmss = s => { const r = Math.round(s); return Math.floor(r / 60) + ':' + S
 /* beat 1: Nate's frame rests just over the timeline. The playhead takes off, runs along under the frame's bottom edge and hooks its bottom-right corner;
    from then on the corner is held to the playhead's tip by a short, stiff, invisible link, so the frame is tugged along behind it, swinging and leaning back
    with the pull, and is then drawn into the playhead. Worked out once in small steps (cqw, seconds) so any moment can be drawn */
-const FW = 30, FH = FW * 9 / 16, YP = 42, HOOKX = FW - .9, GAP = 1.4, LINK = 1.45;
-const slideS = u => { const a = .45; return u < a ? u * u / (a * (2 - a)) : (2 * u - a) / (2 - a); };   /* speeds up, then holds its speed to the end */
-const headAt = t => lerp(START + cl(t - K.play[0], 0, K.play[1] - K.play[0]), SPAN, slideS(ph(t, K.slide)));
-const TUG = (() => { const dt = 1 / 240, n = Math.ceil(K.b2 / dt) + 2, hx = new Float32Array(n), hy = new Float32Array(n), le = new Float32Array(n), py = YP - 1.9, y0 = py - GAP;
-  let x = X0 + (START + (K.play[1] - K.play[0]) / 2) * S0 - FW / 2 + HOOKX, y = y0, vx = 0, vy = 0, lean = 0, hooked = false;
-  for(let i = 0; i < n; i++){ const t = i * dt, reel = eio(ph(t, K.fold)), L = LINK * (1 - reel), px = X0 + headAt(t) * S0, dx = px - x, dy = py - y, d = Math.hypot(dx, dy) || 1e-6, ux = dx / d, uy = dy / d;
-    hx[i] = x; hy[i] = y; le[i] = lean; if(!hooked && px >= x) hooked = true;
-    const pvx = (X0 + headAt(t + dt) * S0 - px) / dt, f = hooked && d > L ? Math.max(0, 520 * (d - L) + 34 * ((pvx - vx) * ux - vy * uy)) : 0;
-    const rub = !hooked && px > x - HOOKX ? 1.6 * (pvx - vx) : 0;   /* before the catch, the tip running along the bottom edge drags the frame a little, so it is already drifting when the corner arrives */
-    lean += (cl(vx / 40) - lean) * dt * 4;                          /* the lean comes on over about a quarter of a second, with no kick */
-    const ax = f * ux + rub - 4 * vx, ay = f * uy - 9 * vy - 160 * (1 - reel) * (y - (y0 - .25 * lean * (1 - reel)));
-    vx += ax * dt; vy += ay * dt; x += vx * dt; y += vy * dt; }
-  return t => { const fi = cl(t / dt, 0, n - 1.001), i = Math.floor(fi), u = fi - i; return [lerp(hx[i], hx[i + 1], u), lerp(hy[i], hy[i + 1], u), lerp(le[i], le[i + 1], u)]; }; })();
+const FW = 30, FH = FW * 9 / 16, YP = 42, GAP = 1.4;
+const headAt = t => START + cl(t - K.play[0], 0, K.fold[1] - K.play[0]);   /* the playhead keeps real time under the frame until the frame has gone */
 const HEAD = ['Watch the raw footage', 'Understand the shape of the argument', 'Take out the obvious', 'Reorder clips', 'Then you get truly aggressive (AKA cut like crazy)', 'Clean audio', 'Style picture', 'And you end up with the edited cut, ready for graphics'];
 
 /* ================= "cut like crazy": Question 1 through five of his saved cuts =================
@@ -212,11 +207,33 @@ function runCard(cv){ const STEP = 1.2, CUT = 1.05;   /* rounds 1.2 s apart; the
 function runPanel(root, opts){
   const el = root.querySelector('.pn'), cv = el.querySelector('canvas'), g = cv.getContext('2d'), vid = el.querySelector('video'), pvw = el.querySelector('.pv'), pv = pvw.querySelector('video'), cb = pvw.querySelector('.cb'), cur = el.querySelector('.cur'), ring = cur.querySelector('b'), mn = el.querySelector('.mn'), sb = el.querySelector('.sb'), fvw = el.querySelector('.fv'), fv = fvw.querySelector('video'), hd = el.querySelector('.hd'), dash = [...el.querySelectorAll('.dash i')];
   const pp = root.querySelector('.pp'), sk = root.querySelector('.sk'), tl = root.querySelector('.tl'), T0 = opts.from || 0, T1 = opts.to || K.dur;
-  const rowT = i => K.b2 + .35 + i * .5, partT = p => K.b2 + 2.45 + p * .5;   /* his pick, Dec 18: numbers are tossed up from the recording, then the colours, half a second apart */
-  const ST = K.st, BO = K.binOut;
+  const rowT = i => K.b2 + .3 + i * .6, partT = p => rowT(p) + .8;   /* Dec 18, 6:59 pm: each number is tossed up from the recording, and as it lands (0.82 s later) every piece of that part takes its colour and number at once */
+  const ST = K.st, BO = K.binOut, still = !opts.play && matchMedia('(prefers-reduced-motion:reduce)').matches;   /* still: Reduce Motion is on and nobody has asked to play ({play: true}) */
   const HOP = NAMES.map((_, i) => { const b = BL.find(s => s.part === i); return RAW[b.i][0] + RAW[b.i][1] / 2; });   /* where each part first turns up in the recording */
-  let hdT = 0, W = 0, U = 1, t = T0, tc = T0, playing = !matchMedia('(prefers-reduced-motion:reduce)').matches, last = 0, raf = 0, beat = -1, hatch = null;
-  const fit = () => { const r = el.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; U = W / 100; cv.width = Math.round(W * d); cv.height = Math.round(r.height * d); g.setTransform(d, 0, 0, d, 0, 0);
+  let hdT = 0, W = 0, U = 1, t = T0, tc = T0, playing = !still, last = 0, raf = 0, beat = -1, hatch = null;
+  /* ---- stepping by hand (his picks in the animation-cards chat, Dec 18): each dash is a button that replays its step; a tap on the left third goes back, the rest goes on ---- */
+  const STARTS = [0, K.b2, K.b3, K.b4, K.b5, K.b6, K.b7, K.b8], step = () => Math.max(0, beat), into = () => tc - STARTS[step()];
+  const seek = i => { i = Math.max(0, Math.min(7, i)); held = false; tc = still ? (i < 7 ? STARTS[i + 1] : K.dur) - .06 : STARTS[i]; };
+  let layNav = () => {}, navOff = () => {};
+  if(opts.nav){ const row = el.querySelector('.dash'), box = el.querySelector('.dbt'), btns = [...box.children], fl = el.querySelector('.nvf.l'), fr = el.querySelector('.nvf.r'); let dn = null;
+    el.classList.add('nav'); el.tabIndex = 0; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'The animation, in eight steps. Left and right arrows move between them.');
+    /* each dash's button covers the dash and half the gap either side, 44 px tall under a finger and 30 under a mouse */
+    layNav = () => { const pr = el.getBoundingClientRect(), k = el.offsetWidth / (pr.width || 1), tall = matchMedia('(pointer:coarse)').matches ? 44 : 30, R = dash.map(d => d.getBoundingClientRect());
+      R.forEach((r, i) => { const gap = R[1] ? R[1].left - R[0].right : 0, x0 = i ? (R[i - 1].right + r.left) / 2 : r.left - gap / 2, x1 = R[i + 1] ? (r.right + R[i + 1].left) / 2 : r.right + gap / 2, b = btns[i].style;
+        b.left = (x0 - pr.left) * k + 'px'; b.width = (x1 - x0) * k + 'px'; b.top = ((r.top + r.bottom) / 2 - pr.top) * k - tall / 2 + 'px'; b.height = tall + 'px'; }); };
+    const flash = a => { a.classList.remove('go'); void a.offsetWidth; a.classList.add('go'); };
+    const back = () => { const i = step(); seek(into() > 1.2 || i === 0 ? i : i - 1); flash(fl); }, fwd = () => { const i = step(); seek(i >= 7 ? 0 : i + 1); flash(fr); };   /* back: to this step's start if it is more than 1.2 s in, else to the step before */
+    btns.forEach((b, i) => { b.setAttribute('aria-label', `Replay step ${i + 1}: ${HEAD[i]}`); b.onclick = e => { e.stopPropagation(); seek(i); }; b.onpointerenter = () => dash[i].classList.add('hov'); b.onpointerleave = () => dash[i].classList.remove('hov'); });
+    /* not a step: a tap on a link or button, within 10 px of the sound button, in the dashes' band, or a press that moved more than 10 px (a drag, a scroll, a pull on a sheet) */
+    const quiet = e => { if(e.target.closest('a,button,input,textarea,select,summary')) return true; if(dn && Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) > 10) return true;
+      const q = sb.getBoundingClientRect(); if(e.clientX > q.left - 10 && e.clientX < q.right + 10 && e.clientY > q.top - 10 && e.clientY < q.bottom + 10) return true;
+      const d = row.getBoundingClientRect(); return e.clientY > d.top - 22 && e.clientY < d.bottom + 22 && e.clientX > d.left - 10 && e.clientX < d.right + 10; };
+    const onDown = e => { dn = [e.clientX, e.clientY]; }, onTap = e => { if(quiet(e)) return; const r = el.getBoundingClientRect(); (e.clientX - r.left < r.width * .34 ? back : fwd)(); };
+    const onKey = e => { if(e.key === 'ArrowLeft'){ e.preventDefault(); back(); } else if(e.key === 'ArrowRight'){ e.preventDefault(); fwd(); } };
+    el.addEventListener('pointerdown', onDown); el.addEventListener('click', onTap); el.addEventListener('keydown', onKey);
+    navOff = () => { el.removeEventListener('pointerdown', onDown); el.removeEventListener('click', onTap); el.removeEventListener('keydown', onKey); }; }
+  const fit = () => { const r = {width: el.offsetWidth, height: el.offsetHeight}, d = Math.min(2, devicePixelRatio || 1); if(!r.width) return;   /* the layout size, so a scaled parent changes nothing */
+    layNav(); W = r.width; U = W / 100; cv.width = Math.round(W * d); cv.height = Math.round(r.height * d); g.setTransform(d, 0, 0, d, 0, 0);
     const p = document.createElement('canvas'); p.width = p.height = 12; const c = p.getContext('2d'); c.fillStyle = '#e6e6ea'; c.fillRect(0, 0, 12, 12); c.strokeStyle = '#b4b4ba'; c.lineWidth = 2.2; for(let i = -12; i < 24; i += 6){ c.beginPath(); c.moveTo(i, 12); c.lineTo(i + 12, 0); c.stroke(); } hatch = g.createPattern(p, 'repeat'); };
   const rr = (x, y, w, h, r) => { g.beginPath(); const R = Math.min(r * U, w * U / 2, h * U / 2); if(g.roundRect) g.roundRect(x * U, y * U, w * U, h * U, R); else g.rect(x * U, y * U, w * U, h * U); };
   const text = (s, x, y, size, color, align = 'left', weight = 500) => { g.font = `${weight} ${(size * U).toFixed(1)}px Inter, -apple-system, system-ui, sans-serif`; g.fillStyle = color; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(s, x * U, y * U); };
@@ -274,7 +291,7 @@ function runPanel(root, opts){
   /* ---- beats 6 and 7. Clean audio: every cut starts with a burr; a close-up lays a crossfade over one, then every cut gets one.
      Style picture: a close-up plays the real footage, a pointer goes back to one spot and draws a crop, and it plays again with the punch-in; then the punch-ins go on across the cut ---- */
   const step6 = () => { const L = lay6(t), Z = K.zb, a = eio(ph(t, K.za.in)) * (1 - eio(ph(t, K.za.out))), b = eio(ph(t, Z.in)) * (1 - eio(ph(t, Z.out)));
-    const jx = L.xs[JX] - G * (1 - L.hs[JX]) / 2, bx = (L.xs[PB] + L.xs[PB + 3] + PCS[PB + 3].w) / 2, F8 = K.fin, f8 = eio(ph(t, F8.in)), fo = eio(ph(t, F8.fold)), CY = 28.4, z = Math.pow(ZA, a) * Math.pow(ZB, b) * lerp(1, .68, fo), cx = lerp(lerp(50, jx, a), bx, b), H = lerp(BH + 6 * a + 2.5 * b, 3.4, fo), yc = lerp(31 + BH / 2 + 9.5 * b + 13 * f8, CY, fo), top = yc - H / 2, sx = x => 50 + (x - cx) * z;
+    const jx = L.xs[JX] - G * (1 - L.hs[JX]) / 2, bx = (L.xs[PB] + L.xs[PB + 3] + PCS[PB + 3].w) / 2, F8 = K.fin, f8 = eio(ph(t, F8.in)), fo = eio(ph(t, F8.fold)), CY = 32.4, z = Math.pow(ZA, a) * Math.pow(ZB, b) * lerp(1, .68, fo), cx = lerp(lerp(50, jx, a), bx, b), H = lerp(BH + 6 * a + 2.5 * b, 3.4, fo), yc = lerp(31 + BH / 2 + 9.5 * b + 13 * f8, CY, fo), top = yc - H / 2, sx = x => 50 + (x - cx) * z;
     const P6 = K.pc, xfP = eio(ph(t, P6.seal)), markOut = 1 - eio(ph(t, P6.fade)), erP = ph(t, P6.er);
     /* the card everything folds into at the end (a stand-in: the little card's own design is not settled) */
     const CW = 56, CH = 26; if(fo > 0){ g.save(); g.globalAlpha = fo; g.shadowColor = 'rgba(35,61,56,.16)'; g.shadowBlur = 3 * U; g.shadowOffsetY = 1.2 * U; g.fillStyle = '#fff'; rr(50 - CW / 2, CY - CH / 2, CW, CH, 2.4); g.fill(); g.restore(); }
@@ -347,7 +364,7 @@ function runPanel(root, opts){
     else { pvw.style.opacity = 0; cur.style.opacity = 0; if(!pv.paused) pv.pause(); }
     /* beat 8: the finished cut plays for a few seconds over its own timeline, then the frame and the timeline fold into the card */
     const out8 = eio(ph(t, [F8.fold[0], F8.fold[0] + .6])), pin8 = t >= K.b8 ? eout(ph(t, F8.vin)) * (1 - out8) : 0;
-    if(pin8 > 0){ const fw = 40, fh = fw * 9 / 16, fl = 50 - fw / 2, fy = lerp(31 + 13 - 2.6 - fh, top - 2.6 - fh, fo), c8 = cl(t - F8.p0, 0, F8.end - F8.p0), going = t >= F8.p0 && t < F8.end;
+    if(pin8 > 0){ const fw = 36, fh = fw * 9 / 16, fl = 50 - fw / 2, fy = lerp(31 + 13 - 2.6 - fh, top - 2.6 - fh, fo), c8 = cl(t - F8.p0, 0, F8.end - F8.p0), going = t >= F8.p0 && t < F8.end;
       fvw.style.width = fw * U + 'px'; fvw.style.height = fh * U + 'px'; fvw.style.transform = `translate(${fl * U}px,${fy * U}px) scale(${(lerp(.9, 1, eout(ph(t, F8.vin))) * (1 - .75 * out8)).toFixed(3)})`; fvw.style.opacity = pin8;
       const want = cl(c8, 0, (fv.duration || 1.87) - .04); if(playing && going){ if(fv.paused) fv.play().catch(() => {}); if(Math.abs(fv.currentTime - want) > .25) fv.currentTime = want; } else { if(!fv.paused) fv.pause(); if(Math.abs(fv.currentTime - want) > .04) fv.currentTime = want; }
       const hx = sx(L.x0 + (F8.rec0 + c8) / REAL[5] * L.w); g.globalAlpha = cl(pin8 * 2); g.fillStyle = '#e5322d'; g.fillRect(hx * U - .75, (top - 1.2) * U, 1.5, (H + 2.4) * U); g.beginPath(); g.moveTo((hx - .55) * U, (top - 1.9) * U); g.lineTo((hx + .55) * U, (top - 1.9) * U); g.lineTo(hx * U, (top - 1.1) * U); g.fill(); g.globalAlpha = 1;
@@ -363,21 +380,20 @@ function runPanel(root, opts){
       if(first || !playing) put(); else { hd.classList.remove('sw'); hd.classList.add('out'); hdT = setTimeout(put, 190); } }   /* the old title leaves to the left, the new one arrives from the right */
     const prep = eio(ph(t, K.prep)), open = eio(ph(t, K.open)), Y = lerp(lerp(42, 40, prep), 31, open);
 
-    /* ---- beat 1: the recording as the editor shows it. It plays, then the playhead runs on to the end ---- */
+    /* ---- beat 1: the recording as the editor shows it. The footage plays; then the frame drops into the playhead and both go ---- */
     const wIn = ph(t, K.wave), wOut = 1 - ph(t, K.waveOut);
     if(wOut > 0) for(let i = 0; i < LOUD.length; i++){ const a = cl(wIn * 1.25 - i / LOUD.length) * 4; if(a <= 0) continue; const v = Math.max(.5, +LOUD[i] / 9 * BH) * cl(a); g.globalAlpha = wOut; g.fillStyle = '#b9b9bd'; rr(X0 + i / LOUD.length * SW, Y + (BH - v) / 2, .26, v, .2); g.fill(); }
     g.globalAlpha = 1;
-    const sIn = eout(ph(t, K.shotIn)), fold = eio(ph(t, K.fold)), at = headAt(t), px = X0 + at * S0, headA = cl((t - (K.play[0] - .5)) / .3) * (1 - eio(ph(t, K.headOut)));
-    const [kx, ky, kT] = TUG(t), va = sIn * (1 - cl((fold - .85) / .15));
-    /* the playhead, its usual size. After the frame has been drawn into it, it keeps its speed and dissolves */
+    const sIn = eout(ph(t, K.shotIn)), fold = ph(t, K.fold), at = headAt(t), px = X0 + at * S0, headA = cl((t - (K.play[0] - .5)) / .3) * (1 - eio(ph(t, K.headOut)));
+    const FL = X0 + (START + (K.play[1] - K.play[0]) / 2) * S0 - FW / 2, va = sIn * (1 - cl((fold - .8) / .2));
     if(headA > 0 && t < K.b2){ g.globalAlpha = headA; g.fillStyle = '#e5322d'; g.fillRect(px * U - .75, (Y - 1.2) * U, 1.5, (BH + 2.4) * U); g.beginPath(); g.moveTo((px - .55) * U, (Y - 1.9) * U); g.lineTo((px + .55) * U, (Y - 1.9) * U); g.lineTo(px * U, (Y - 1.1) * U); g.fill();
       const ta = headA * (1 - cl(fold * 5)); if(ta > 0 && px < X0 + SW - 13){ g.globalAlpha = ta; text(mmss(at), px + 1, Y + BH + 2.4, 1.9, '#8b8b8f'); } g.globalAlpha = 1; }
-    /* Nate's frame: it leans back as hard as the string pulls */
-    if(va > 0 && t < K.b2){ const lean = 9 * kT + 6 * fold, sc = lerp(.9, 1, sIn) * (1 - ein(ph(t, K.fold)));
-      vid.style.width = FW * U + 'px'; vid.style.height = FH * U + 'px'; vid.style.transformOrigin = `${HOOKX * U}px ${FH * U}px`;
-      vid.style.transform = `translate(${(kx - HOOKX) * U}px,${(ky - FH) * U}px) skewX(${lean.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
-      const bl = (kT * .08 + fold * .8) * U; vid.style.filter = bl > .15 ? `blur(${bl.toFixed(1)}px)` : 'none'; vid.style.opacity = va;
-      const want = cl(t - K.play[0], 0, (vid.duration || 5.25) - .05); if(playing && t >= K.play[0] && t < K.fold[1]){ if(vid.paused) vid.play().catch(() => {}); if(Math.abs(vid.currentTime - want) > .3) vid.currentTime = want; } else { if(!vid.paused) vid.pause(); if(Math.abs(vid.currentTime - want) > .05) vid.currentTime = want; } }
+    /* Nate's frame. Once the line is said it sinks into the playhead's tip, gathering speed, and is gone */
+    if(va > 0 && t < K.b2){ const dn = ein(fold), sc = lerp(.9, 1, sIn) * (1 - .94 * dn);
+      vid.style.width = FW * U + 'px'; vid.style.height = FH * U + 'px'; vid.style.transformOrigin = `${(px - FL) * U}px ${FH * U}px`;
+      vid.style.transform = `translate(${FL * U}px,${(YP - 1.9 - GAP - FH + (GAP + .6) * dn) * U}px) scale(${sc.toFixed(3)})`;
+      const bl = dn * .5 * U; vid.style.filter = bl > .15 ? `blur(${bl.toFixed(1)}px)` : 'none'; vid.style.opacity = va;
+      const want = cl(t - K.play[0], 0, (vid.duration || 4.3) - .05); if(playing && t >= K.play[0] && t < K.fold[1]){ if(vid.paused) vid.play().catch(() => {}); if(Math.abs(vid.currentTime - want) > .3) vid.currentTime = want; } else { if(!vid.paused) vid.pause(); if(Math.abs(vid.currentTime - want) > .05) vid.currentTime = want; } }
     else { vid.style.opacity = 0; if(!vid.paused) vid.pause(); }
 
     /* ---- beat 2: one sentence, then the four parts; the timeline takes their colours ---- */
@@ -399,7 +415,7 @@ function runPanel(root, opts){
     const reUp = eout(ph(t, K.re.up)), reGo = eio(ph(t, K.re.go)), reDown = eio(ph(t, K.re.down));
     if(t >= K.b2) BL.forEach(s => {
       if(!s.out && t >= K.c0) return;
-      const born = s.part < 0 ? K.air[0] + s.a / SPAN * .3 : partT(s.part) + s.a / SPAN * .45, grow = cl((t - born) / (s.part < 0 ? .4 : .3)); if(grow <= 0) return;
+      const born = s.part < 0 ? K.air[0] + s.a / SPAN * .3 : partT(s.part), grow = cl((t - born) / (s.part < 0 ? .4 : .24)); if(grow <= 0) return;
       let [x, w] = RAW[s.i], y = Y, alpha = 1, sc = 1;
       const L = [RAW, C1, C2, C3];
       ST.forEach((q, k) => { if(s.out && s.out <= k + 1) return; const a = L[k], c = L[k + 1]; if(!c[s.i] || t < q.close[0]) return; const pc = eio(ph(t, q.close)); x = lerp(a[s.i][0], c[s.i][0], pc); w = lerp(a[s.i][1], c[s.i][1], pc); });
@@ -437,18 +453,22 @@ function runPanel(root, opts){
     const la = cl((t - .3) / .4) * (t >= K.b6 ? 1 - Math.max(eio(ph(t, K.za.in)) * (1 - eio(ph(t, K.za.out))), eio(ph(t, K.zb.in)) * (1 - eio(ph(t, K.zb.out)))) : 1); if(t >= K.b6){ len = REAL[5]; const L6 = lay6(t); right = L6.x0 + L6.w; } const yR = t >= K.b8 ? Y + 13 * eio(ph(t, K.fin.in)) : Y, laF = la * (t >= K.b8 ? 1 - eio(ph(t, [K.fin.fold[0], K.fin.fold[0] + .4])) : 1); if(laF > 0){ g.globalAlpha = laF; text(mmss(len), t >= K.re.up[0] && t < K.c0 ? X0 + SW : right, yR + BH + 2.4, 1.9, '#8b8b8f', 'right'); g.globalAlpha = 1; }
   };
   const ui = () => { if(!sk) return; sk.value = tc; tl.textContent = (tc - T0).toFixed(1) + ' / ' + (T1 - T0).toFixed(1) + ' s'; pp.textContent = playing ? 'Pause' : 'Play'; };
-  const loop = now => { if(playing && vis){ tc += Math.min(.1, (now - last) / 1000); if(tc >= T1) tc = T0; } last = now; frame(); ui(); raf = requestAnimationFrame(loop); };
+  let held = !!opts.hold && playing;   /* {hold: true}: it waits on its first frame until go() */
+  const loop = now => { if(playing && vis && !held){ tc += Math.min(.1, (now - last) / 1000); if(tc >= T1) tc = T0; } last = now; frame(); ui(); raf = requestAnimationFrame(loop); };
   let vis = true; const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; if(!vis){ [vid, pv, mn, fv].forEach(v => { if(!v.paused) v.pause(); }); } }); io.observe(el);
   if(sk){ sk.min = T0; sk.max = T1; sk.step = .05; pp.onclick = () => { playing = !playing; }; sk.oninput = () => { playing = false; tc = +sk.value; }; }
   sb.onclick = () => { const on = sb.getAttribute('aria-pressed') !== 'true'; sb.setAttribute('aria-pressed', String(on)); vid.muted = !on; pv.muted = !on; fv.muted = !on; };
   fit(); const ro = new ResizeObserver(fit); ro.observe(el); if(!playing) t = T1 - .5; last = performance.now(); raf = requestAnimationFrame(loop);
-  return () => { cancelAnimationFrame(raf); clearTimeout(hdT); ro.disconnect(); io.disconnect(); vid.pause(); pv.pause(); mn.pause(); fv.pause(); };
+  /* what comes back stops it, as before, and also says where it is and goes to a step (0 to 7). With Reduce Motion nothing plays: a step shows its last moment */
+  const stop = () => { cancelAnimationFrame(raf); clearTimeout(hdT); ro.disconnect(); io.disconnect(); navOff(); vid.pause(); pv.pause(); mn.pause(); fv.pause(); };
+  stop.el = el; stop.starts = STARTS; stop.heads = HEAD; stop.moving = !still; stop.step = step; stop.into = into; stop.held = () => held; stop.go = () => { held = false; }; stop.seek = seek;
+  return stop;
 }
-const livePanel = (attrs = '', bare = false, base = '') => `<div class="live" ${attrs}><div class="pn"><canvas></canvas><div class="dash"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="hd"></span><video muted playsinline preload="auto" src="${base}raw.mp4"></video><video class="mn" muted playsinline preload="auto" src="${base}minis.mp4"></video><div class="pv"><video muted playsinline preload="auto" src="${base}punch.mp4"></video><i class="cb"></i></div><div class="pv fv"><video muted playsinline preload="auto" src="${base}final.mp4"></video></div><button type="button" class="sb" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path class="on" d="M15 9.2a4 4 0 010 5.6M17.4 6.9a7.3 7.3 0 010 10.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="off" d="M15.2 9.6l5 4.8m0-4.8l-5 4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><i class="cur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v17l4.6-4.2 3 6.6 2.8-1.3-3-6.5 6.2-.2z" fill="#1c1c1e" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><b></b></i></div>
+const livePanel = (attrs = '', bare = false, base = '') => `<div class="live" ${attrs}><div class="pn"><canvas></canvas><div class="dash"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dbt" role="group" aria-label="Steps">${'<button type="button"></button>'.repeat(8)}</div><span class="hd"></span><video muted playsinline preload="auto" src="${base}raw.mp4"></video><video class="mn" muted playsinline preload="auto" src="${base}minis.mp4"></video><div class="pv"><video muted playsinline preload="auto" src="${base}punch.mp4"></video><i class="cb"></i></div><div class="pv fv"><video muted playsinline preload="auto" src="${base}final.mp4"></video></div><button type="button" class="sb" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path class="on" d="M15 9.2a4 4 0 010 5.6M17.4 6.9a7.3 7.3 0 010 10.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="off" d="M15.2 9.6l5 4.8m0-4.8l-5 4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><i class="cur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v17l4.6-4.2 3 6.6 2.8-1.3-3-6.5 6.2-.2z" fill="#1c1c1e" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><b></b></i><i class="nvf l" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></i><i class="nvf r" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></i></div>
   ${bare ? '' : `<div class="ctl"><button type="button" class="pp">Pause</button><input class="sk" type="range" min="0" value="0" aria-label="Move through the animation"><span class="tl"></span></div>`}</div>`;
 
 window.Part2 = {
   card: canvas => runCard(canvas),
-  story: (element, o = {}) => { element.innerHTML = livePanel('', true, o.base === undefined ? 'media/' : o.base); return runPanel(element.firstElementChild, {}); }
+  story: (element, o = {}) => { element.innerHTML = livePanel('', true, o.base === undefined ? 'media/' : o.base); return runPanel(element.firstElementChild, {hold: o.hold, play: o.play, nav: o.nav !== false}); }
 };
 })();
