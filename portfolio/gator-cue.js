@@ -28,12 +28,9 @@
 .gbox{position:absolute;left:0;top:0;display:none;will-change:transform}
 .gbox.on{display:block}
 .gbox canvas{display:block;filter:drop-shadow(0 0 .7px #ece7cc) drop-shadow(0 0 .7px #ece7cc)}
-/* dropped: it comes down at the page from nearer the eye (large, then its own size), lands a little squashed and settles; a faint ring spreads from where it landed */
+/* dropped: it comes down at the page from nearer the eye (large, then its own size), lands a little squashed and settles */
 @keyframes gplop{0%{transform:scale(2.5);opacity:0}18%{opacity:1}58%{transform:scale(.9)}76%{transform:scale(1.07)}100%{transform:scale(1)}}
 .gbox.plop canvas{animation:gplop .56s cubic-bezier(.5,0,.9,.5) both}
-.gring{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;box-shadow:0 0 0 1px rgba(236,231,204,.5);opacity:0}
-@keyframes gring{0%{transform:scale(2);opacity:.7}100%{transform:scale(9);opacity:0}}
-.gring.go{animation:gring .7s cubic-bezier(.2,.7,.3,1) .3s forwards}
 .gsw{position:absolute;left:22px;top:calc(100svh - 52px);z-index:32;display:flex;align-items:center;gap:5px;font:500 11.5px/1 -apple-system,system-ui,Inter,sans-serif;color:#77777c}
 .gsw[hidden]{display:none}
 .gsw span{margin-right:3px}
@@ -50,9 +47,9 @@
   if(RM || chev.hidden){ setTimeout(showChev, 700); return; }
 
   const wrapEl = document.createElement('div'); wrapEl.className = 'gcue'; wrapEl.setAttribute('aria-hidden', 'true');
-  const space = document.createElement('div'); space.className = 'gsp'; const ring = document.createElement('i'); ring.className = 'gring';
+  const space = document.createElement('div'); space.className = 'gsp';
   const box = document.createElement('div'); box.className = 'gbox';   /* the box travels; the canvas inside it can be squashed where it stands */
-  const cv = document.createElement('canvas'); box.appendChild(cv); space.append(ring, box); wrapEl.appendChild(space); document.body.appendChild(wrapEl); const g = cv.getContext('2d');
+  const cv = document.createElement('canvas'); box.appendChild(cv); space.append(box); wrapEl.appendChild(space); document.body.appendChild(wrapEl); const g = cv.getContext('2d');
 /*DRAW-BEGIN*/
 // Top-down alligator drawn with Canvas 2D (version 2). Spine: 17 points, snout tip (0) to tail tip (16).
 const GATOR_SHAPE = {
@@ -315,6 +312,10 @@ function drawGator(g, pose) {
   const go = (x, y, v, next, pass) => { plan = {x, y, v, pass}; then = next || null; st = 'go'; };
   const wait = (secs, next) => { pt.x = hd.x + Math.cos(th) * 40; pt.y = hd.y + Math.sin(th) * 40; until = last + secs; then = next || null; st = 'watch'; };
   /* turning to look: it steps round, creeping, until it faces the point, then holds there for a while */
+  /* after a drop: it shakes its head (three quick swings that die away), then glances to its own right, which is down
+     the page, the way it is about to go; only the head moves in both */
+  let t0 = 0; const shake = next => { t0 = last; then = next || null; st = 'shake'; };
+  const glance = (secs, next) => { until = last + secs; then = next || null; st = 'glance'; };
   let hold = 0; const lookAt = (x, y, secs, next) => { pt.x = x; pt.y = y; hold = secs; until = last + 4; then = next || null; st = 'turn'; };
   const turnTo = (off, dt) => { const w = spd / (20 + .25 * spd), a = clamp(off, -w * dt, w * dt); th += a; yaw = a / dt; };   // it turns by stepping: the faster it goes, the wider the curve
   function steer(dt, now){ const h = sp[0];
@@ -323,6 +324,9 @@ function drawGator(g, pose) {
       if(d < (plan.pass || 3) || (Math.abs(off) > 2 && d < 25)){ const by = plan.pass; plan = null; if(!by) vDes = 0; st = 'rest'; until = now; const n = then; then = null; if(n) n(now); return; }
       turnTo(off, dt); vDes = (plan.pass ? plan.v : Math.min(plan.v, Math.sqrt(2 * DEC * d) + 3)) * clamp(1.4 - .6 * Math.abs(off), .3, 1); return; }
     vDes = 0;
+    /* (look turns the neck by about four tenths of itself, so these swing the snout about 25 degrees each way, and 28 for the glance) */
+    if(st === 'shake'){ const u = (now - t0) / .95; look = 2.2 * Math.sin(u * PI2 * 3) * (1 - .55 * u); if(u >= 1){ st = 'rest'; until = now; const n = then; then = null; if(n) n(now); } return; }
+    if(st === 'glance'){ look += (2.4 - look) * Math.min(1, dt * 7); if(now >= until){ const n = then; then = null; if(n) n(now); } return; }
     const off = wrap(Math.atan2(pt.y - h.y, pt.x - h.x) - th);
     if(st === 'turn'){ vDes = 22; turnTo(off, dt); look += (clamp(off, -.5, .5) - look) * Math.min(1, dt * 3); if(Math.abs(off) < .2 || now > until){ st = 'watch'; until = now + hold; } return; }
     look += (clamp(st === 'watch' ? off : 0, -.5, .5) - look) * Math.min(1, dt * 3);   // swing the head toward it
@@ -401,7 +405,7 @@ function drawGator(g, pose) {
   function paint(){ const c = sp[8], ox = Math.round((c.x - BOX / 2) * DPR) / DPR, oy = Math.round((c.y - BOX / 2) * DPR) / DPR;
     box.style.transform = `translate3d(${ox}px, ${oy}px, 0)`; g.clearRect(0, 0, BOX, BOX); g.save(); g.translate(-ox, -oy);
     drawGator(g, {sp, feet, t: last, spd, lift, gait: vBase < .5 && !feet.some(f => f.sw) ? 'rest' : gait}); g.restore(); }
-  function stop(quiet){ st = 'off'; cancelAnimationFrame(raf); clearTimeout(tm); box.classList.remove('on', 'plop'); ring.classList.remove('go'); if(!quiet) showChev(); }
+  function stop(quiet){ st = 'off'; cancelAnimationFrame(raf); clearTimeout(tm); box.classList.remove('on', 'plop'); if(!quiet) showChev(); }
   function frame(t){ const now = t / 1000, dt = Math.min(.05, now - last || .016); last = now; move(dt, now); if(st === 'off') return;
     /* under the edge, tail and all, or the first screen has been scrolled away: done */
     if((out && sp.every(q => q.y > H + 24)) || scrollY > innerHeight){ stop(); return; }
@@ -417,8 +421,8 @@ function drawGator(g, pose) {
     /* the end is the same either way: it steps round to look down at where the chevron will be, holds that, then walks down under the edge */
     const leave = () => lookAt(cx - 2, yc - 2, .8, () => { out = true; go(cx + 2, H + 150, mode === 'plop' ? 44 : 58); });
     if(mode === 'plop'){ /* dropped just above the spot, lying across the page; it takes a moment to gather itself */
-      put(cx - 22, y, 0); last = performance.now() / 1000; paint(); box.classList.add('on', 'plop'); ring.style.left = sp[8].x + 'px'; ring.style.top = sp[8].y + 'px'; ring.classList.add('go');
-      st = 'rest'; until = last + 9; tm = setTimeout(() => { box.classList.remove('plop'); wait(.5, leave); }, 620); }
+      put(cx - 22, y, 0); last = performance.now() / 1000; paint(); box.classList.add('on', 'plop');
+      st = 'rest'; until = last + 9; tm = setTimeout(() => { box.classList.remove('plop'); wait(.3, () => shake(() => glance(.8, () => { out = true; go(cx + 2, H + 150, 44); }))); }, 620); }
     else { /* from the left edge: quick at first (quicker on a wide screen, so it is there in about five seconds whatever the width), then an amble for the last stretch */
       put(-30, y, 0); last = performance.now() / 1000; box.classList.add('on');
       go(cx - 150, y, clamp((cx - 120) / 2.6, 70, 170), () => go(cx - 34, y, 64, leave), 30); }
