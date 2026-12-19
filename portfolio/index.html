@@ -918,7 +918,10 @@ setInk(INK);
     b.addEventListener('pointerleave', e => { if(e.pointerType !== 'mouse') return; hov = false; set(false); });
     b.addEventListener('click', e => { e.stopPropagation(); if(hov) return; set(!hi.classList.contains('on')); });
     b.addEventListener('focus', () => { if(b.matches(':focus-visible')) set(true); }); b.addEventListener('blur', () => { if(!hov) set(false); });
-    addEventListener('click', () => set(false)); addEventListener('keydown', e => { if(e.key === 'Escape') set(false); }); addEventListener('resize', () => { if(hi.classList.contains('on')) place(); }); } }
+    addEventListener('click', () => set(false)); addEventListener('keydown', e => { if(e.key === 'Escape') set(false); }); addEventListener('resize', () => { if(hi.classList.contains('on')) place(); });
+    /* (Dec 19 bug hunt, item 2: Safari sends no click for a tap on plain text, so, as for Neel Nanda's post below, a finger
+       going down anywhere but the words tucks the photo back) */
+    addEventListener('pointerdown', e => { if(e.pointerType !== 'mouse' && !(e.target.closest && e.target.closest('#meb'))) set(false); }); } }
 
 /* ---------- about: resting the pointer on the "AI safety…" link sends a screenshot of Neel Nanda's post out of the words,
    above the line; leaving tucks it back. Nothing opens the post: the words are not a link. Enter or Space shows and tucks it too. Without a mouse a
