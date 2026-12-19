@@ -73,7 +73,7 @@ html.js body.in .ar.dr{animation-name:drop;animation-duration:.7s}
 
 /* the film */
 .film{position:relative}
-.halo{position:absolute;inset:6% 4% -2%;border-radius:30px;filter:blur(48px);opacity:.55;transform:scale(1.06);transition:background 1.2s linear;pointer-events:none;will-change:transform}
+.halo{position:absolute;inset:6% 4% -2%;border-radius:30px;filter:blur(48px);opacity:.55;transform:scale(1.06);transition:background 1.2s linear;pointer-events:none}
 .player{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:20px;overflow:hidden;background:#111;cursor:pointer}
 .player img,.player video,.player iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 .chip{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-size:14px;font-weight:500;transition:transform .25s}
@@ -351,6 +351,13 @@ blockquote cite{display:block;margin-top:4px;font-style:normal;color:var(--grey)
 
 /* the hour card gets room before the dark band */
 .sheet.one{padding-bottom:64px}
+.gth{position:absolute;inset:0;z-index:30;pointer-events:none}   /* the white's sides drawing in (see "the white gathers") */
+.gth i{position:absolute;top:0;bottom:0;width:var(--gw,0);background:var(--dark);will-change:transform}
+.gth .gl{left:-2px;transform:translate3d(-100%,0,0)}.gth .gr{right:-2px;transform:translate3d(100%,0,0)}   /* 2px wider than the inset, reaching past the edge, so no hairline shows at the edge */
+.gth b{position:absolute;bottom:0;width:var(--gr,0);height:var(--gr,0);will-change:transform;transform:scale(0)}
+.gth .gl b{left:calc(100% - 1px);width:calc(var(--gr,0px) + 1px);transform-origin:1px 100%;background:radial-gradient(circle at 100% 0,rgba(5,5,5,0) calc(var(--gr) - .75px),var(--dark) calc(var(--gr) + .25px))}
+/* the corner pieces reach 1px back into their strip, so no seam of white shows between the two */
+.gth .gr b{right:calc(100% - 1px);width:calc(var(--gr,0px) + 1px);transform-origin:calc(100% - 1px) 100%;background:radial-gradient(circle at 0 0,rgba(5,5,5,0) calc(var(--gr) - .75px),var(--dark) calc(var(--gr) + .25px))}
 @media (max-width:760px){.sheet.one{padding-bottom:44px}}
 /* the reels line up with their heading on wide screens */
 /* from 780px the three reels fit side by side across the pictures' width, and the row starts on the pictures' left edge */
@@ -791,23 +798,36 @@ const HOUR = (() => {
   /* the corners go by where the bottom edge is on the screen, so on a screen taller than the section they are round from the
      start. The sides go by how far that edge has climbed from where it rests: measured from the foot of the screen (as they
      were until Dec 18) they were already drawn in on a tall screen before anyone had scrolled, a dark strip down each edge */
-  /* (Dec 19, his note from his iPhone: "laggy and bumpy"; bug hunt item 17) The same curve, done more cheaply and steadily:
-     - one update a frame at most (each scroll event used to ask for a frame of its own, several a frame);
-     - the screen's height is the small viewport's (100svh), which stays put while Safari's bars shrink during the scroll;
-       innerHeight changed under the curve partway through, so it could jump;
-     - the section's foot is measured when its size or the window changes, not read back on every frame;
-     - the clip is written only when it has moved by half a pixel or more.
-     The film's glow sits on a layer of its own (.halo, will-change), so a new clip need not paint its 48px blur again */
+  /* (Dec 19, his iPhone notes: "laggy and bumpy", then after a first pass "still a little jerky"; bug hunt item 17)
+     The same curve, drawn a different way. It used to clip the white (clip-path), which only the page itself can redraw,
+     a step behind the finger, and which repaints the whole section each time. Now two strips of the dark (the colour that
+     showed through) slide in over the white's sides, each carrying a dark corner piece that grows to round the bottom
+     corners. They only move (transform), so nothing repaints; and where the browser can tie an animation to the scroll
+     (Safari 26 and later, which since 26.4 runs it with the scroll itself; Chrome) the scroll drives them directly, with no
+     script running while you scroll. Elsewhere a script moves them, once a frame.
+     The heights: the small viewport (100svh), which stays put while Safari's bars shrink; innerHeight did not */
   const vh = mk('', document.body); vh.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
-  let H = 0, B = 0, W = 0, ph = false, raf = 0, lx = null, lr = null;
-  const measure = () => { H = vh.offsetHeight || innerHeight; W = innerWidth; ph = W < 700; B = s.offsetTop + s.offsetHeight; };   /* offsets: no transform (the sheet's step back) gets into them */
-  const upd = () => { raf = 0; const b = B - scrollY, p0 = clamp(1 - b / (H - 20)), p = clamp(1 - b / Math.min(H - 20, B)),
-      x = Math.round(W * (ph ? .054 : .081) * sm(p) * 2) / 2, r = Math.round((ph ? 24 : 40) * sm(Math.min(1, p0 / .4)) * 2) / 2;
-    if(p0 <= 0){ if(lx !== -1){ s.style.clipPath = ''; lx = -1; } return; }
-    if(x === lx && r === lr) return; lx = x; lr = r; s.style.clipPath = `inset(0 ${x}px round 0 0 ${r}px ${r}px)`; };
-  const again = () => { measure(); lx = null; upd(); };
-  addEventListener('scroll', () => { if(!raf) raf = requestAnimationFrame(upd); }, {passive: true});
-  addEventListener('resize', again); if(window.ResizeObserver) new ResizeObserver(again).observe(s); again();
+  const ov = mk('gth', s); ov.setAttribute('aria-hidden', 'true'); ov.innerHTML = '<i class="gl"><b></b></i><i class="gr"><b></b></i>';
+  const [gl, gr] = ov.children, cl = gl.firstChild, cr = gr.firstChild;
+  const css = document.createElement('style'); document.head.append(css);
+  const TL = !RM && window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()');   /* with Reduce Motion the page turns CSS animations off, so the script moves them, as it always has */
+  let H = 0, B = 0, W = 0, ph = false, X = 0, R = 0, raf = 0;
+  const xAt = y => X * sm(clamp(1 - (B - y) / Math.min(H - 20, B))), kAt = y => sm(Math.min(1, clamp(1 - (B - y) / (H - 20)) / .4));
+  const put = y => { const x = xAt(y), k = kAt(y);
+    gl.style.transform = `translate3d(${(x - X).toFixed(2)}px,0,0)`; gr.style.transform = `translate3d(${(X - x).toFixed(2)}px,0,0)`;
+    cl.style.transform = cr.style.transform = `scale(${k.toFixed(4)})`; };
+  /* keyframes that follow the curve, sampled every 5%, over the stretch of scrolling where it changes */
+  const frames = (name, a, b, f) => { let t = `@keyframes ${name}{`; for(let n = 0; n <= 20; n++) t += `${n * 5}%{transform:${f(a + (b - a) * n / 20)}}`; return t + '}'; };
+  const measure = () => { H = vh.offsetHeight || innerHeight; W = innerWidth; ph = W < 700; B = s.offsetTop + s.offsetHeight; X = Math.round(W * (ph ? .054 : .081)); R = ph ? 24 : 40;   /* whole pixels, so at rest and at the end the strips' edges sit on the pixel grid and no grey line shows */
+    ov.style.setProperty('--gw', (X + 2) + 'px'); ov.style.setProperty('--gr', R + 'px');
+    if(!TL){ put(scrollY); return; }
+    const x0 = Math.max(0, B - Math.min(H - 20, B)), x1 = Math.max(x0 + 1, B), k0 = Math.max(0, B - H + 20), k1 = Math.max(k0 + 1, B - H + 20 + .4 * (H - 20));
+    css.textContent = frames('gthl', x0, x1, y => `translate3d(${(xAt(y) - X).toFixed(2)}px,0,0)`) + frames('gthr', x0, x1, y => `translate3d(${(X - xAt(y)).toFixed(2)}px,0,0)`) + frames('gthk', k0, k1, y => `scale(${kAt(y).toFixed(4)})`) +
+      `.gth .gl{animation:gthl linear both;animation-timeline:scroll(root block);animation-range:${x0.toFixed(1)}px ${x1.toFixed(1)}px}` +
+      `.gth .gr{animation:gthr linear both;animation-timeline:scroll(root block);animation-range:${x0.toFixed(1)}px ${x1.toFixed(1)}px}` +
+      `.gth b{animation:gthk linear both;animation-timeline:scroll(root block);animation-range:${k0.toFixed(1)}px ${k1.toFixed(1)}px}`; };
+  if(!TL) addEventListener('scroll', () => { if(!raf) raf = requestAnimationFrame(() => { raf = 0; put(scrollY); }); }, {passive: true});
+  addEventListener('resize', measure); if(window.ResizeObserver) new ResizeObserver(measure).observe(s); measure();
 }
 
 /* ---------- focus view: tap a reel or a wall tile; the page blurs, the piece grows out of its tile, its name sits under it ---------- */
