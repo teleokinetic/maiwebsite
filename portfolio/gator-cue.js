@@ -320,10 +320,11 @@ function drawGator(g, pose) {
   /* after a drop: it shakes itself the way a dog shakes off water. The neck does most of it: head and neck whip from side
      to side about five times a second, each joint a little behind the one in front, and the wave runs on down the trunk
      (less) and out along the tail (more again); it starts at the head, reaches the tail a moment later, and dies away.
-     Then it turns its head and neck to its own right, which is down the page, the way it is about to go. */
+     Then it turns its head and neck to its own right, which is down the page, the way it is about to go, holds that
+     look for a beat, and goes: the head stays on where it is headed and the body follows it round. */
   let wob = () => 0;
   const SHAKE = 1.1, ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
-  let t0 = -9, gl = 0, glTo = 0;
+  let t0 = -9, gl = 0, glTo = 0, lead = false;
   wob = u => { let d = u < H0 ? gl * (1 - u / (H0 + 2.5)) : 0;
     const t = last - t0 - u * .018; if(t > 0 && t < SHAKE){ const env = ss(0, .1, t) * (1 - ss(.5, SHAKE, t)), w = u < H0 ? .66 : u < H1 ? .2 : .2 + .34 * (u - H1) / (N - 1 - H1);
       d += env * w * Math.sin(PI2 * 5.2 * t - .5 * u); }
@@ -335,6 +336,7 @@ function drawGator(g, pose) {
   function steer(dt, now){ const h = sp[0]; gl += (glTo - gl) * Math.min(1, dt * (glTo ? 8 : 4));
     if(st === 'go'){ const dx = plan.x - hd.x, dy = plan.y - hd.y, d = Math.hypot(dx, dy), off = wrap(Math.atan2(dy, dx) - th);
       look += (0 - look) * Math.min(1, dt * 3);
+      if(lead) glTo = clamp(off, -.82, .82);   /* it keeps looking where it is going: the head holds on the way down while the body comes round under it, and never turns back */
       if(d < (plan.pass || 3) || (Math.abs(off) > 2 && d < 25)){ const by = plan.pass; plan = null; if(!by) vDes = 0; st = 'rest'; until = now; const n = then; then = null; if(n) n(now); return; }
       turnTo(off, dt); vDes = (plan.pass ? plan.v : Math.min(plan.v, Math.sqrt(2 * DEC * d) + 3)) * clamp(1.4 - .6 * Math.abs(off), .3, 1); return; }
     vDes = 0;
@@ -417,7 +419,7 @@ function drawGator(g, pose) {
   function paint(){ const c = sp[8], ox = Math.round((c.x - BOX / 2) * DPR) / DPR, oy = Math.round((c.y - BOX / 2) * DPR) / DPR;
     box.style.transform = `translate3d(${ox}px, ${oy}px, 0)`; g.clearRect(0, 0, BOX, BOX); g.save(); g.translate(-ox, -oy);
     drawGator(g, {sp, feet, t: last, spd, lift, gait: vBase < .5 && !feet.some(f => f.sw) ? 'rest' : gait}); g.restore(); }
-  function stop(quiet){ st = 'off'; cancelAnimationFrame(raf); clearTimeout(tm); box.classList.remove('on', 'plop'); tL = t0 = -9; gl = glTo = 0; if(!quiet) showChev(); }
+  function stop(quiet){ st = 'off'; cancelAnimationFrame(raf); clearTimeout(tm); box.classList.remove('on', 'plop'); tL = t0 = -9; gl = glTo = 0; lead = false; if(!quiet) showChev(); }
   /* the landing: in the air its legs are spread; as it hits (about .29s into the drop) they are driven flat out to the
      sides, fore feet forward and hind feet back, then spring back under it and settle. tL: when the drop began */
   let tL = -9; const LAND = .29, SETTLE = 1.0;
@@ -443,7 +445,7 @@ function drawGator(g, pose) {
     const leave = () => lookAt(cx - 2, yc - 2, .8, () => { out = true; go(cx + 2, H + 150, mode === 'plop' ? 44 : 58); });
     if(mode === 'plop'){ /* dropped just above the spot, lying across the page; it takes a moment to gather itself */
       put(cx - 22, y, 0); last = performance.now() / 1000; tL = last; landing(last); paint(); box.classList.add('on', 'plop');
-      st = 'rest'; until = last + 9; tm = setTimeout(() => { box.classList.remove('plop'); shake(() => glance(.5, () => { glTo = 0; out = true; go(cx + 2, H + 150, 80); })); }, 720); }
+      st = 'rest'; until = last + 9; tm = setTimeout(() => { box.classList.remove('plop'); shake(() => glance(.6, () => { lead = true; out = true; go(cx + 2, H + 150, 80); })); }, 720); }
     else { /* from the left edge: quick at first (quicker on a wide screen, so it is there in about five seconds whatever the width), then an amble for the last stretch */
       put(-30, y, 0); last = performance.now() / 1000; box.classList.add('on');
       go(cx - 150, y, clamp((cx - 120) / 2.6, 70, 170), () => go(cx - 34, y, 64, leave), 30); }
