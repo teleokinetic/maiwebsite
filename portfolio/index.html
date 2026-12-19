@@ -168,6 +168,7 @@ html.js body.in .ar.dr{animation-name:drop;animation-duration:.7s}
 .rcd[data-thumb=f] .rcs .chp{display:none}
 .rcd[data-thumb=f] .rcs .sl,.rcd[data-thumb=f] .rcs .sm{display:inline}
 .rcd[data-thumb=f] .rcs .sl::before,.rcd[data-thumb=f] .rcs .sm::before{content:" · "}
+@media (max-width:374.98px){.rcd[data-thumb=f] .rcs .sl{display:none}}   /* (Dec 19 bug hunt, item 8; his note: "Drop 'likes' below 375px") the line was cut off at 320px and touched the edge at 360px */
 .rcd[data-thumb=a] .rcc,.rcd[data-thumb=f] .rcc{background:#000}
 .rcd[data-thumb=a] .rcc::after,.rcd[data-thumb=f] .rcc::after{display:none}
 .rcd[data-thumb=a] .th,.rcd[data-thumb=f] .th{left:50%;top:0;width:auto;height:72%;translate:-50% 0;border-radius:0;box-shadow:none;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
