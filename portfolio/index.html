@@ -73,7 +73,7 @@ html.js body.in .ar.dr{animation-name:drop;animation-duration:.7s}
 
 /* the film */
 .film{position:relative}
-.halo{position:absolute;inset:6% 4% -2%;border-radius:30px;filter:blur(48px);opacity:.55;transform:scale(1.06);transition:background 1.2s linear;pointer-events:none}
+.halo{position:absolute;inset:6% 4% -2%;border-radius:30px;filter:blur(48px);opacity:.55;transform:scale(1.06);transition:background 1.2s linear;pointer-events:none;will-change:transform}
 .player{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:20px;overflow:hidden;background:#111;cursor:pointer}
 .player img,.player video,.player iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 .chip{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-size:14px;font-weight:500;transition:transform .25s}
@@ -791,10 +791,23 @@ const HOUR = (() => {
   /* the corners go by where the bottom edge is on the screen, so on a screen taller than the section they are round from the
      start. The sides go by how far that edge has climbed from where it rests: measured from the foot of the screen (as they
      were until Dec 18) they were already drawn in on a tall screen before anyone had scrolled, a dark strip down each edge */
-  const upd = () => { const ph = innerWidth < 700, b = s.getBoundingClientRect().bottom, p0 = clamp(1 - b / (innerHeight - 20)), p = clamp(1 - b / Math.min(innerHeight - 20, b + scrollY)),
-      x = innerWidth * (ph ? .054 : .081) * sm(p), r = (ph ? 24 : 40) * sm(Math.min(1, p0 / .4));
-    s.style.clipPath = p0 > 0 ? `inset(0 ${x.toFixed(1)}px round 0 0 ${r.toFixed(1)}px ${r.toFixed(1)}px)` : ''; };
-  addEventListener('scroll', () => requestAnimationFrame(upd), {passive: true}); upd();
+  /* (Dec 19, his note from his iPhone: "laggy and bumpy"; bug hunt item 17) The same curve, done more cheaply and steadily:
+     - one update a frame at most (each scroll event used to ask for a frame of its own, several a frame);
+     - the screen's height is the small viewport's (100svh), which stays put while Safari's bars shrink during the scroll;
+       innerHeight changed under the curve partway through, so it could jump;
+     - the section's foot is measured when its size or the window changes, not read back on every frame;
+     - the clip is written only when it has moved by half a pixel or more.
+     The film's glow sits on a layer of its own (.halo, will-change), so a new clip need not paint its 48px blur again */
+  const vh = mk('', document.body); vh.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
+  let H = 0, B = 0, W = 0, ph = false, raf = 0, lx = null, lr = null;
+  const measure = () => { H = vh.offsetHeight || innerHeight; W = innerWidth; ph = W < 700; B = s.offsetTop + s.offsetHeight; };   /* offsets: no transform (the sheet's step back) gets into them */
+  const upd = () => { raf = 0; const b = B - scrollY, p0 = clamp(1 - b / (H - 20)), p = clamp(1 - b / Math.min(H - 20, B)),
+      x = Math.round(W * (ph ? .054 : .081) * sm(p) * 2) / 2, r = Math.round((ph ? 24 : 40) * sm(Math.min(1, p0 / .4)) * 2) / 2;
+    if(p0 <= 0){ if(lx !== -1){ s.style.clipPath = ''; lx = -1; } return; }
+    if(x === lx && r === lr) return; lx = x; lr = r; s.style.clipPath = `inset(0 ${x}px round 0 0 ${r}px ${r}px)`; };
+  const again = () => { measure(); lx = null; upd(); };
+  addEventListener('scroll', () => { if(!raf) raf = requestAnimationFrame(upd); }, {passive: true});
+  addEventListener('resize', again); if(window.ResizeObserver) new ResizeObserver(again).observe(s); again();
 }
 
 /* ---------- focus view: tap a reel or a wall tile; the page blurs, the piece grows out of its tile, its name sits under it ---------- */
