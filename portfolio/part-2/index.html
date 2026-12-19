@@ -65,8 +65,10 @@ h1{font-weight:500}
 .thumb text{font:italic 800 216px Newsreader,"Iowan Old Style",Georgia,serif;fill:#fff;text-anchor:middle;letter-spacing:-.02em;paint-order:stroke;stroke:rgba(0,0,0,.4);stroke-width:12px;stroke-linejoin:round}
 .thumb .u{fill:none;stroke:#e5322d;stroke-width:16}
 /* The animation sits below the first screen, as on the first card's page: light spills up from it, shifting slowly the way
-   a screen lights a dark room, and dims as the animation takes its place. (This one does not grow as it arrives: it measures
-   its own width to draw, so it cannot be scaled.) One line says what it is */
+   a screen lights a dark room, and dims as the animation takes its place. The animation grows as it arrives, the way the
+   first card's does (part2.js v3 measures its layout size, so it can be scaled); its place is kept at 16:9 before it is
+   drawn, so the page does not get taller when the story starts. The line above it stays full size. One line says what it is */
+#story{aspect-ratio:16/9;transform-origin:50% 0;will-change:transform}
 .arrive{position:relative;margin:56px 0 0}
 .role{position:relative;margin:0}
 .say{margin:0 0 16px;color:var(--grey);text-wrap:pretty}
@@ -183,8 +185,24 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 
 /* the animation starts (and its four clips load) as it comes near the screen, so it is seen from its first step; it is
    stopped, and its clips paused, as the page goes away */
-{ const el = $('#story'); let stop = null;
-  const play = () => { stop = Part2.story(el, {base: 'media/v3/'}); };   /* v3: the Dec 18, 10:20 pm package; a new folder so no browser serves the earlier clips from its cache */
+/* the animation arrives the way the cards on molly.studio do, as on the first card's page (Tanner's picks of Dec 18, 6:40 pm;
+   from the animation-cards chat): from 60%, full size when its centre reaches the centre of the screen (and in any case by
+   the foot of the page, which on a phone is where it gets there, the page being short), following the scroll by the clock.
+   The story is made as it comes within 160px of the screen but waits on its first frame (hold), and starts once it has
+   arrived: at least 70% of it is on screen and it has stopped growing. With Reduce Motion it is simply there, behind its
+   Watch button. */
+{ const el = $('#story'), FROM = .6, TAU = .2416; let stop = null, s = RM ? 1 : FROM, to = 1, raf = 0, prev = 0;
+  const show = () => { el.style.transform = s >= .9999 ? '' : `scale(${s.toFixed(4)})`; };
+  const aim = () => { const r = el.getBoundingClientRect(), vh = innerHeight, room = document.documentElement.scrollHeight - vh, H = el.offsetHeight,
+      p = room < 8 ? 1 : Math.max(clamp((vh - r.top) / (vh / 2 + H / 2)), clamp(scrollY / room));
+    to = RM ? 1 : FROM + (1 - FROM) * p; if(!raf && s !== to){ prev = 0; raf = requestAnimationFrame(step); } };
+  const step = t => { const dt = prev ? Math.min(.1, (t - prev) / 1000) : 1 / 60; prev = t; s += (to - s) * (1 - Math.exp(-dt / TAU)); if(Math.abs(to - s) < .0004) s = to; show();
+    raf = s !== to ? requestAnimationFrame(step) : 0; };
+  const still = () => RM || Math.abs(to - s) < .004;   /* it has stopped growing, for now or for good */
+  addEventListener('scroll', aim, {passive: true}); addEventListener('resize', aim); show(); aim();
+  const here = () => { const r = el.getBoundingClientRect(), vh = innerHeight; return still() && r.height > 0 && (Math.min(r.bottom, vh) - Math.max(r.top, 0)) / r.height >= .7; };
+  const wait = () => { if(!stop || !stop.held || !stop.held()) return; if(here()) stop.go(); else requestAnimationFrame(wait); };
+  const play = () => { stop = Part2.story(el, {base: 'media/v3/', hold: true}); wait(); addEventListener('scroll', wait, {passive: true}); };   /* v3: the Dec 18, 10:20 pm package; a new folder so no browser serves the earlier clips from its cache */
   if(RM){
     /* Reduce Motion: the card's picture and a Watch button. Pressing it starts the story with play: true, part2.js's own
        way (v3) of playing for someone who has asked, whatever the Reduce Motion setting. */
