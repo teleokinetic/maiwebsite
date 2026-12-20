@@ -202,13 +202,17 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   addEventListener('scroll', aim, {passive: true}); addEventListener('resize', aim); show(); aim();
   const here = () => { const r = el.getBoundingClientRect(), vh = innerHeight; return still() && r.height > 0 && (Math.min(r.bottom, vh) - Math.max(r.top, 0)) / r.height >= .7; };
   const wait = () => { if(!stop || !stop.held || !stop.held()) return; if(here()) stop.go(); else requestAnimationFrame(wait); };
-  const play = () => { stop = Part2.story(el, {base: 'media/v3/', hold: true}); wait(); addEventListener('scroll', wait, {passive: true}); };   /* v3: the Dec 18, 10:20 pm package; a new folder so no browser serves the earlier clips from its cache */
+  /* (Dec 20, his iPhone: Nate's frame was an empty dark box while the story waited) iPhones paint nothing in a paused
+     video that has not played yet, whatever preload says. So the raw clip gets its own first frame as a poster: it shows
+     until the clip plays, and the clip takes over from the same picture */
+  const poster = () => { const v = el.querySelector('video[src$="raw.mp4"]'); if(v && !v.getAttribute('poster')) v.poster = 'media/v3/raw-first.jpg'; };
+  const play = () => { stop = Part2.story(el, {base: 'media/v3/', hold: true}); poster(); wait(); addEventListener('scroll', wait, {passive: true}); };   /* v3: the Dec 18, 10:20 pm package; a new folder so no browser serves the earlier clips from its cache */
   if(RM){
     /* Reduce Motion: the card's picture and a Watch button. Pressing it starts the story with play: true, part2.js's own
        way (v3) of playing for someone who has asked, whatever the Reduce Motion setting. */
     el.innerHTML = '<button type="button" class="rmc" aria-label="Watch the animation: how the edit gets made"><canvas aria-hidden="true"></canvas><span class="chip"><i></i>Watch</span></button>';
     const b = el.firstElementChild; let stopCard = Part2.card(b.firstElementChild);
-    b.addEventListener('click', () => { try{ stopCard && stopCard(); }catch(e){} el.innerHTML = ''; stop = Part2.story(el, {base: 'media/v3/', play: true});
+    b.addEventListener('click', () => { try{ stopCard && stopCard(); }catch(e){} el.innerHTML = ''; stop = Part2.story(el, {base: 'media/v3/', play: true}); poster();
       /* (Dec 19 bug hunt, item 13a) the button has just removed itself, so focus goes to the story's panel, not the top of the page */
       const pn = el.querySelector('.pn'); let to = pn && pn.tabIndex >= 0 ? pn : null; if(!to){ el.tabIndex = -1; to = el; } to.focus({preventScroll: true}); }); }
   else { const io = new IntersectionObserver(es => { if(!es.some(e => e.isIntersecting) || stop) return; io.disconnect(); play(); }, {rootMargin: '0px 0px 160px 0px'}); io.observe(el); }
