@@ -626,10 +626,10 @@ if(PREVIEW) document.body.classList.add('preview');
      through sheet-child.js. */
   const SH = {IN: RM ? 0 : 520, OUT: RM ? 0 : 440, E: 'cubic-bezier(.32,.72,0,1)',   /* his curve: half way in 83 ms, 90% by about 200 ms, never past */
     BEHIND: .91, DOWN: 11, DIM: .33, R: 24,                /* the page behind: 91% size, 11px lower, 24px corners, 33% of #050505 over it */
-    GAP: () => Math.max(22, Math.round(innerHeight * .026)),   /* how much page shows above the sheet: 2.6% of the height (22 to 28px) */
+    GAP: desk => desk ? 40 : Math.max(22, Math.round(innerHeight * .026)),   /* how much page shows above the sheet: 2.6% of the height (22 to 28px); 40px on a laptop, to hold "Back to portfolio" */
     PULL: 110, FLICK: [30, .5],                            /* a finger: lets go past 110px, or past 30px while moving faster than 0.5px a millisecond (Strength Rebuild's rule) */
     WHEEL: .24};                                           /* a wheel or trackpad: scrolled up past this share of the screen's height in one go */
-  let sv = null, sh = null, sdim = null, span = 1, off = 0, htmlBg = '';
+  let sv = null, sh = null, sdim = null, lab = null, span = 1, off = 0, htmlBg = '';
   { const st = document.createElement('style'); st.textContent = `
 .shv{position:fixed;inset:0;z-index:2147483000;overflow:hidden;overscroll-behavior:none;touch-action:none}
 .shd{position:absolute;inset:0;background:#050505;opacity:0;pointer-events:none}
@@ -640,7 +640,17 @@ if(PREVIEW) document.body.classList.add('preview');
 .shh{position:absolute;left:0;right:0;top:0;height:30px;padding:0;border:0;background:none;display:none;place-items:center;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
 .shh i{width:36px;height:4px;border-radius:4px;background:rgba(255,255,255,.3)}
 .shh:focus-visible{outline:none}.shh:focus-visible i{outline:2px solid #fff;outline-offset:3px}
-.shv.touch .shh{display:grid}`; document.head.append(st); }
+.shv.touch .shh{display:grid}
+.shl{display:none}
+.shv.desk .shs{box-shadow:0 -1px 0 rgba(255,255,255,.42),0 -10px 30px rgba(255,255,255,.05),0 -18px 44px rgba(0,0,0,.34)}
+.shv.desk .shx:hover ~ .shs{translate:0 7px;box-shadow:0 -1px 0 rgba(255,255,255,.7),0 -10px 30px rgba(255,255,255,.08),0 -18px 44px rgba(0,0,0,.34)}
+.shv.desk .shl{display:flex;position:absolute;left:0;right:0;top:0;height:var(--gap);align-items:center;justify-content:center;gap:6px;color:#fff;opacity:0;pointer-events:none;
+  font:500 13px/1 Inter,-apple-system,system-ui,sans-serif;letter-spacing:.005em}
+.shl i{display:flex;gap:6px;align-items:center;transition:translate .28s ${SH.E}}
+.shl svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.shv.desk.hint .shl,.shv.desk .shx:hover ~ .shl{opacity:.86}
+.shv.desk .shx:hover ~ .shl i{translate:0 3.5px}
+.shv.desk.out .shl{opacity:0!important}   /* closing: the words go at once, whatever the pointer is doing */`; document.head.append(st); }
   /* the page behind, q of the way back: 0 is the page as it is, 1 is where it rests behind the sheet */
   function depth(q, ms, dimMs){ const b = document.body, s = b.style, vh = innerHeight, y = scrollY, H = Math.max(document.documentElement.scrollHeight, b.scrollHeight);
     s.transformOrigin = `50% ${y + vh / 2}px`;
@@ -648,13 +658,16 @@ if(PREVIEW) document.body.classList.add('preview');
     s.transform = `translateY(${(SH.DOWN * q).toFixed(2)}px) scale(${(1 - (1 - SH.BEHIND) * q).toFixed(4)})`;
     s.clipPath = `inset(${y}px 0 ${Math.max(0, H - y - vh)}px round ${(SH.R * q).toFixed(1)}px)`;
     if(sdim){ sdim.style.transition = ms ? `opacity ${dimMs || ms}ms ease` : 'none'; sdim.style.opacity = (SH.DIM * q).toFixed(3); } }
-  function place(y, ms){ off = y; sh.style.transition = ms ? `transform ${ms}ms ${SH.E}` : 'none'; sh.style.transform = y ? `translateY(${y.toFixed(1)}px)` : 'none'; }
+  function place(y, ms){ off = y; const t = ms ? `transform ${ms}ms ${SH.E}` : 'transform 0s';
+    sh.style.transition = `${t}, translate .28s ${SH.E}, box-shadow .28s ease`; sh.style.transform = y ? `translateY(${y.toFixed(1)}px)` : 'none';
+    /* "Back to portfolio" rides with the sheet's top edge, so it never stays behind at the top while the sheet goes (his note, Dec 20) */
+    if(lab){ lab.style.transition = `${t}, opacity ${lab.parentNode && lab.parentNode.classList.contains('out') ? .12 : .25}s ease`; lab.style.transform = y ? `translateY(${y.toFixed(1)}px)` : 'none'; } }
   function show(card, fromPop){
     if(cur) return; cur = card; tell(false);
-    const touch = matchMedia('(pointer: coarse)').matches || innerWidth < 760, gap = SH.GAP();
-    sv = document.createElement('div'); sv.className = 'shv' + (touch ? ' touch' : '');
-    sv.innerHTML = `<div class="shd"></div><button type="button" class="shx" aria-label="Close and go back to the portfolio" tabindex="-1"></button><div class="shs" role="dialog" aria-modal="true"><iframe allow="autoplay; fullscreen"></iframe><button type="button" class="shh" aria-label="Close. Pull down or press."><i></i></button></div>`;
-    sdim = sv.firstChild; sh = sv.lastChild; frame = sh.firstChild; const grab = sh.lastChild;
+    const touch = matchMedia('(pointer: coarse)').matches || innerWidth < 760, gap = SH.GAP(!touch);
+    sv = document.createElement('div'); sv.className = 'shv' + (touch ? ' touch' : ' desk'); sv.style.setProperty('--gap', gap + 'px');
+    sv.innerHTML = `<div class="shd"></div><button type="button" class="shx" aria-label="Close and go back to the portfolio" tabindex="-1"></button><div class="shl" aria-hidden="true"><i><svg viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>Back to portfolio</i></div><div class="shs" role="dialog" aria-modal="true"><iframe allow="autoplay; fullscreen"></iframe><button type="button" class="shh" aria-label="Close. Pull down or press."><i></i></button></div>`;
+    sdim = sv.firstChild; sh = sv.lastChild; lab = sv.querySelector('.shl'); frame = sh.firstChild; const grab = sh.lastChild;
     frame.name = 'pf-sheet';   /* (page chat) the opened page reads this as it starts, so its Portfolio button never shows for a frame while the sheet rises */
     sh.setAttribute('aria-label', card.dataset.name || ''); frame.title = card.dataset.name || ''; sh.style.top = gap + 'px'; span = innerHeight - gap;
     htmlBg = document.documentElement.style.background; document.documentElement.style.background = '#050505'; document.documentElement.style.overflow = 'hidden';
@@ -662,6 +675,8 @@ if(PREVIEW) document.body.classList.add('preview');
     document.body.inert = true;   /* (Dec 19 bug hunt, item 4) the page behind takes no focus or taps while the sheet is up: Tab stays in the sheet */
     place(span, 0); depth(0, 0); sv.getBoundingClientRect();
     place(0, SH.IN); depth(1, SH.IN, 500);
+    /* on a laptop the strip above the sheet says "Back to portfolio" for its first moments, then whenever it is pointed at (Dec 19 bug hunt, item 16; his pick B, Dec 20) */
+    if(!touch){ sv.classList.add('hint'); const v0 = sv; setTimeout(() => v0.classList.remove('hint'), 2600); }
     frame.addEventListener('load', () => { try{ frame.contentWindow.scrollTo(0, 0); }catch(e){} hello(); });
     const hello = () => { try{ frame.contentWindow.postMessage({sheet: 'on', handle: touch}, '*'); }catch(e){} };
     frame.src = HERE + card.dataset.open + 'index.html';
@@ -692,7 +707,7 @@ if(PREVIEW) document.body.classList.add('preview');
     else { const ms = RM ? 0 : Math.round(Math.min(340, 200 + d * .5)); place(0, ms); depth(1, ms); } }
   function hide(fromPop, ms){
     if(!cur) return; const card = cur, v = sv, b = document.body; cur = frame = null; sv = null; if(ms == null) ms = SH.OUT; b.inert = false;
-    place(span, ms); depth(0, ms); v.style.pointerEvents = 'none';
+    v.classList.add('out'); place(span, ms); depth(0, ms); v.style.pointerEvents = 'none'; lab = null;
     setTimeout(() => { v.remove(); ['transform', 'transformOrigin', 'clipPath', 'transition'].forEach(k => b.style[k] = ''); document.documentElement.style.background = htmlBg; document.documentElement.style.overflow = ''; }, ms + 40);
     if(pushed && !fromPop){ pushed = false; try{ history.back(); }catch(e){} }
     if(card.focus) card.focus({preventScroll: true}); tell(true);
@@ -713,8 +728,8 @@ if(PREVIEW) document.body.classList.add('preview');
   addEventListener('keydown', e => { if(e.key === 'Escape' && cur) hide(); });
   /* (Dec 19 bug hunt, item 7) the screen turns, or the window changes size, while a sheet is up: the gap above it, how far it
      slides to close, and the page's clip behind it are measured again, so closing slides it all the way off the new screen */
-  addEventListener('resize', () => { if(!cur || !sv || !sh) return; const gap = SH.GAP(), was = span;
-    sh.style.top = gap + 'px'; span = innerHeight - gap; place(Math.min(span, off * span / was), 0); depth(1 - off / span, 0); });
+  addEventListener('resize', () => { if(!cur || !sv || !sh) return; const gap = SH.GAP(sv.classList.contains('desk')), was = span;
+    sh.style.top = gap + 'px'; sv.style.setProperty('--gap', gap + 'px'); span = innerHeight - gap; place(Math.min(span, off * span / was), 0); depth(1 - off / span, 0); });
 
   /* the film's numbers on its card: the ones written into the page, then the latest from the stats file if it can be read */
   { const box = $('#rcs'), short = n => n >= 1e6 ? (Math.floor(n / 1e5) / 10) + 'M' : n >= 1e4 ? Math.floor(n / 1e3) + 'K' : n >= 1e3 ? (Math.floor(n / 100) / 10) + 'K' : String(n);
