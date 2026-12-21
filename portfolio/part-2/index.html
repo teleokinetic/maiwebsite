@@ -12,13 +12,19 @@
 <meta property="og:url" content="https://tannerholman.space/portfolio/part-2/">
 <meta property="og:title" content="Most Asked Questions Part 2 · Tanner Holman">
 <meta property="og:description" content="I'm making a sequel! My role: editing and pacing on the entire video, supporting research, all graphics, all motion.">
+<meta property="og:image" content="https://tannerholman.space/portfolio/media/share-part-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Part 2 card: a bar of four coloured pieces over the words Most Asked Questions Part 2, My next video! See how the pudding gets made">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tannerholman.space/portfolio/media/share-part-2.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="part2.css?v=3">
+<link rel="stylesheet" href="part2.css?v=4">
 <style>
 /* What the second card of the Recent row opens into: the sequel, in progress, and my role in it. It is laid out the way the
    first card's page (../unplug/) is, on the same dark ground, which is the standard for an opened card: a line on top, the
    picture on the left with my role on the right, and an animation below the first screen with light spilling up from it.
-   The animation is Part2.story from part2.js, with part2.css (the Part 2 card chat's package of Dec 18, 2026, 10:20 pm, v3; not
+   The animation is Part2.story from part2.js, with part2.css (the Part 2 script chat's package v4 of Dec 19, 2026, with v3's clips in media/v3/; not
    to be edited by hand). Opened from the portfolio page it sits in a frame and "Portfolio" closes it; on its own it is a page with
    a link back. */
 @font-face{font-family:Inter;src:url(../fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
@@ -55,15 +61,21 @@ h1{font-weight:500}
 .did1{margin:10px 0 0;line-height:1.5;max-width:24em;text-wrap:pretty}
 /* who produced it: a second thing, so grey, and in italics */
 .prod{margin:12px 0 0;font-style:italic;color:var(--grey);max-width:24em}
-/* The sequel has no thumbnail yet, so this is the first film's, crossed out, with "Part 2" written across it in that
-   thumbnail's own manner: a heavy white serif on a red rule. It is a picture, not a link: there is nothing to watch yet */
-@font-face{font-family:Newsreader;src:url(../fonts/newsreader-italic-few.woff2) format('woff2');font-style:italic;font-weight:200 800;font-display:swap}
+/* The sequel has no thumbnail yet, so this is the first film's, fuzzed, with "Part 2" and "in progress" on it in the site's
+   own type (his pick C on the options page, Dec 20, in place of the red X; his notes: keep the site's font, and smooth it
+   out, since the first try seemed to make him grow). As the picture comes into view it blurs and darkens in one movement,
+   at its own size, and a fine grain comes up over it; the words follow. It is a picture, not a link: there is nothing to
+   watch yet. With Reduce Motion it is shown as it ends, with no grain moving */
 .thumb{position:relative}
-.thumb img{filter:brightness(.6) saturate(.75)}
-.thumb svg{position:absolute;inset:0;width:100%;height:100%}
-.thumb .x{fill:none;stroke:#e5322d;stroke-width:24;stroke-linecap:round}
-.thumb text{font:italic 800 216px Newsreader,"Iowan Old Style",Georgia,serif;fill:#fff;text-anchor:middle;letter-spacing:-.02em;paint-order:stroke;stroke:rgba(0,0,0,.4);stroke-width:12px;stroke-linejoin:round}
-.thumb .u{fill:none;stroke:#e5322d;stroke-width:16}
+.thumb img{filter:blur(0px) brightness(.86) saturate(.95);transition:filter 2.2s cubic-bezier(.4,0,.2,1) .3s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.thumb.go img{filter:blur(7px) brightness(.6) saturate(.8)}
+.thumb canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;mix-blend-mode:screen;transition:opacity 2s ease .6s;pointer-events:none}
+.thumb.go canvas{opacity:.11}
+.thumb b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff;opacity:0;transition:opacity 1.2s ease 1.1s;text-shadow:0 2px 24px rgba(0,0,0,.3)}
+.thumb.go b{opacity:1}
+.thumb b span{font:600 clamp(40px,7.4vw,76px)/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,Inter,sans-serif;letter-spacing:-.03em}
+.thumb b small{font:400 clamp(14px,1.6vw,17px)/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Inter,sans-serif;letter-spacing:0;margin-top:10px;opacity:.82}
+@media (prefers-reduced-motion:reduce){.thumb img,.thumb canvas,.thumb b{transition:none}}
 /* The animation sits below the first screen, as on the first card's page: light spills up from it, shifting slowly the way
    a screen lights a dark room, and dims as the animation takes its place. The animation grows as it arrives, the way the
    first card's does (part2.js v3 measures its layout size, so it can be scaled); its place is kept at 16:9 before it is
@@ -136,9 +148,8 @@ html.in-sheet .back{display:none}
   <div class="hero">
    <h1 class="in">I’m making a sequel!</h1>
    <div class="watch in" style="--d:.06s">
-    <span class="thumb"><img src="../media/recent/unplug-thumb.jpg" width="1280" height="720" alt="The first film’s thumbnail, crossed out in red, with Part 2 written across it">
-     <svg viewBox="0 0 1280 720" aria-hidden="true"><path class="x" d="M92 74C420 262 870 468 1192 650"/><path class="x" d="M1188 66C884 246 424 484 90 664"/><g transform="rotate(-5 640 360)"><path class="u" d="M318 470H962"/><text x="640" y="432">Part 2</text></g></svg></span>
-    <span class="wt"><span>Most Asked Questions Part 2</span><span class="g">In progress</span></span>
+    <span class="thumb" id="p2th"><img src="../media/recent/unplug-thumb.jpg" width="1280" height="720" alt="The first film’s thumbnail, blurred, with Part 2 in progress written on it"><canvas width="320" height="180" aria-hidden="true"></canvas><b aria-hidden="true"><span>Part 2</span><small>in progress</small></b></span>
+    <span class="wt"><span>Most Asked Questions Part 2</span></span>
    </div>
   </div>
   <section class="mine" id="mine" aria-label="My role">
@@ -158,7 +169,7 @@ html.in-sheet .back{display:none}
  <p class="foot"><a href="../" id="back2"><span aria-hidden="true">←</span>Portfolio</a></p>
 </main>
 
-<script src="part2.js?v=3"></script>
+<script src="part2.js?v=4"></script>
 <script>
 const $ = (s, r = document) => r.querySelector(s);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -198,21 +209,37 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
     to = RM ? 1 : FROM + (1 - FROM) * p; if(!raf && s !== to){ prev = 0; raf = requestAnimationFrame(step); } };
   const step = t => { const dt = prev ? Math.min(.1, (t - prev) / 1000) : 1 / 60; prev = t; s += (to - s) * (1 - Math.exp(-dt / TAU)); if(Math.abs(to - s) < .0004) s = to; show();
     raf = s !== to ? requestAnimationFrame(step) : 0; };
-  const still = () => RM || Math.abs(to - s) < .004;   /* it has stopped growing, for now or for good */
+  const still = () => RM || Math.abs(to - s) < .03;   /* it is nearly done growing (within 3% of where it is headed), for now or for good. (Dec 19 bug hunt, item 3: it waited for 0.4%, and the last few percent took about a second, the panel empty all that time) */
   addEventListener('scroll', aim, {passive: true}); addEventListener('resize', aim); show(); aim();
   const here = () => { const r = el.getBoundingClientRect(), vh = innerHeight; return still() && r.height > 0 && (Math.min(r.bottom, vh) - Math.max(r.top, 0)) / r.height >= .7; };
   const wait = () => { if(!stop || !stop.held || !stop.held()) return; if(here()) stop.go(); else requestAnimationFrame(wait); };
-  const play = () => { stop = Part2.story(el, {base: 'media/v3/', hold: true}); wait(); addEventListener('scroll', wait, {passive: true}); };   /* v3: the Dec 18, 10:20 pm package; a new folder so no browser serves the earlier clips from its cache */
+  /* (Dec 20, his iPhone: Nate's frame was an empty dark box while the story waited) iPhones paint nothing in a paused
+     video that has not played yet, whatever preload says. So the raw clip gets its own first frame as a poster: it shows
+     until the clip plays, and the clip takes over from the same picture */
+  const poster = () => { const v = el.querySelector('video[src$="raw.mp4"]'); if(v && !v.getAttribute('poster')) v.poster = 'media/v3/raw-first.jpg'; };
+  const play = () => { stop = Part2.story(el, {base: 'media/v3/', hold: true}); poster(); wait(); addEventListener('scroll', wait, {passive: true}); };   /* v3: the Dec 18, 10:20 pm package; a new folder so no browser serves the earlier clips from its cache */
   if(RM){
     /* Reduce Motion: the card's picture and a Watch button. Pressing it starts the story with play: true, part2.js's own
        way (v3) of playing for someone who has asked, whatever the Reduce Motion setting. */
     el.innerHTML = '<button type="button" class="rmc" aria-label="Watch the animation: how the edit gets made"><canvas aria-hidden="true"></canvas><span class="chip"><i></i>Watch</span></button>';
     const b = el.firstElementChild; let stopCard = Part2.card(b.firstElementChild);
-    b.addEventListener('click', () => { try{ stopCard && stopCard(); }catch(e){} el.innerHTML = ''; stop = Part2.story(el, {base: 'media/v3/', play: true}); }); }
+    b.addEventListener('click', () => { try{ stopCard && stopCard(); }catch(e){} el.innerHTML = ''; stop = Part2.story(el, {base: 'media/v3/', play: true}); poster();
+      /* (Dec 19 bug hunt, item 13a) the button has just removed itself, so focus goes to the story's panel, not the top of the page */
+      const pn = el.querySelector('.pn'); let to = pn && pn.tabIndex >= 0 ? pn : null; if(!to){ el.tabIndex = -1; to = el; } to.focus({preventScroll: true}); }); }
   else { const io = new IntersectionObserver(es => { if(!es.some(e => e.isIntersecting) || stop) return; io.disconnect(); play(); }, {rootMargin: '0px 0px 160px 0px'}); io.observe(el); }
   addEventListener('pagehide', () => { try{ stop && stop(); }catch(e){} }); }
 </script>
 <!-- the way down: a chevron and the alligator (a trial, preview only for now; see the file) -->
+<script>
+/* the Part 2 picture (see its styles): it fuzzes once it is half in view; the grain moves 12 times a second while the
+   picture is on screen and the page is showing, and not at all with Reduce Motion */
+{ const th = document.getElementById('p2th'), cv = th.querySelector('canvas'), g = cv.getContext('2d'), RMq = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let on = false, t = 0, id = null;
+  const grain = () => { if(!id) id = g.createImageData(cv.width, cv.height); const d = id.data; for(let i = 0; i < d.length; i += 4){ const n = Math.random() * 255 | 0; d[i] = d[i + 1] = d[i + 2] = n; d[i + 3] = 255; } g.putImageData(id, 0, 0); };
+  grain();
+  new IntersectionObserver(es => es.forEach(e => { on = e.isIntersecting; if(on && e.intersectionRatio >= .5) th.classList.add('go'); }), {threshold: [0, .5]}).observe(th);
+  if(!RMq){ const tick = now => { requestAnimationFrame(tick); if(!on || document.hidden || now - t < 83) return; t = now; grain(); }; requestAnimationFrame(tick); } }
+</script>
 <script src="../gator-cue.js"></script>
 <script src="../sheet-child.js"></script>
 </body>

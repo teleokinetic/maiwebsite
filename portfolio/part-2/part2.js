@@ -1,5 +1,5 @@
 /* Most Asked Questions Part 2: what plays in the portfolio's "Recent" card, and the story it opens into.
-   v3. Made from the review page of Dec 18, 2026 (round 29, approved 10:14 pm). Do not edit by hand: change the review page source and rebuild.
+   v4. Made from the review page of Dec 18, 2026 (round 29, approved 10:14 pm) with the Dec 19 fixes (no drawing off screen, 44 px sound tap area, first picture while held). Do not edit by hand: change the source page and rebuild.
 
    Part2.card(canvas)      the little card. Draws itself on a canvas of any size; no footage, no sound. Returns a function that stops it.
    Part2.story(element, o) the opened story. Fills the element with a 16:9 panel and plays the eight steps in a loop. Needs part2.css.
@@ -453,8 +453,8 @@ function runPanel(root, opts){
     const la = cl((t - .3) / .4) * (t >= K.b6 ? 1 - Math.max(eio(ph(t, K.za.in)) * (1 - eio(ph(t, K.za.out))), eio(ph(t, K.zb.in)) * (1 - eio(ph(t, K.zb.out)))) : 1); if(t >= K.b6){ len = REAL[5]; const L6 = lay6(t); right = L6.x0 + L6.w; } const yR = t >= K.b8 ? Y + 13 * eio(ph(t, K.fin.in)) : Y, laF = la * (t >= K.b8 ? 1 - eio(ph(t, [K.fin.fold[0], K.fin.fold[0] + .4])) : 1); if(laF > 0){ g.globalAlpha = laF; text(mmss(len), t >= K.re.up[0] && t < K.c0 ? X0 + SW : right, yR + BH + 2.4, 1.9, '#8b8b8f', 'right'); g.globalAlpha = 1; }
   };
   const ui = () => { if(!sk) return; sk.value = tc; tl.textContent = (tc - T0).toFixed(1) + ' / ' + (T1 - T0).toFixed(1) + ' s'; pp.textContent = playing ? 'Pause' : 'Play'; };
-  let held = !!opts.hold && playing;   /* {hold: true}: it waits on its first frame until go() */
-  const loop = now => { if(playing && vis && !held){ tc += Math.min(.1, (now - last) / 1000); if(tc >= T1) tc = T0; } last = now; frame(); ui(); raf = requestAnimationFrame(loop); };
+  let held = !!opts.hold && playing; if(held) tc = K.play[0] - .01;   /* {hold: true}: it waits until go() on step 1's first whole picture, just before the line starts to play (Dec 19); go() carries on from there */
+  const loop = now => { if(playing && vis && !held){ tc += Math.min(.1, (now - last) / 1000); if(tc >= T1) tc = T0; } last = now; if(vis) frame(); ui(); raf = requestAnimationFrame(loop); };   /* off screen it neither moves nor draws (Dec 19) */
   let vis = true; const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; if(!vis){ [vid, pv, mn, fv].forEach(v => { if(!v.paused) v.pause(); }); } }); io.observe(el);
   if(sk){ sk.min = T0; sk.max = T1; sk.step = .05; pp.onclick = () => { playing = !playing; }; sk.oninput = () => { playing = false; tc = +sk.value; }; }
   sb.onclick = () => { const on = sb.getAttribute('aria-pressed') !== 'true'; sb.setAttribute('aria-pressed', String(on)); vid.muted = !on; pv.muted = !on; fv.muted = !on; };

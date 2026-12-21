@@ -125,6 +125,11 @@ h1{font-weight:500}
   .role.go .pl .it{animation:none}
   .rcap{display:none}
 }
+/* Reduce Motion: the five lines, as a list under the still stack */
+.rml{list-style:none;margin:2px 0 0;padding:0 2px;display:grid;gap:5px;color:#fff;font-size:16px;line-height:1.35}
+.rml li{padding-left:1.3em;text-indent:-1.3em}
+.rml .rcn{display:inline-block;width:1.3em;text-indent:0;opacity:.55;font-variant-numeric:tabular-nums}
+@media (min-width:1000px){.rml{font-size:17px;padding:0 4px}}
 @media (max-width:760px){:root{--pad:18px}}
 @media (min-width:760px){
   /* the video and "My role" side by side, centred in the first screen; the animation starts below it,
@@ -348,7 +353,11 @@ if(!RM){ const role = $('#role'), spill = $('#spill'), stage = $('.rstage'), pla
     if(!live && s3d.style.filter) s3d.style.filter = '';
     if(was || moving) apply();
     if(live || moving || (phase !== 'idle' && phase !== 'done' && !gone)) requestAnimationFrame(step); else run = false; }
-  if(RM){ x = 1; apply(); addEventListener('resize', apply); }   /* nothing plays: the sheets sit apart and the list below says the lines */
+  if(RM){ x = 1; apply(); addEventListener('resize', apply);   /* nothing plays: the sheets sit apart and the list below says the lines */
+    /* (Dec 19 bug hunt, item 11: the list this speaks of did not exist; with Reduce Motion the stack stood there with no words) */
+    const ol = document.createElement('ol'); ol.className = 'rml'; ol.setAttribute('aria-label', 'My role, layer by layer');
+    ol.innerHTML = LINES.map((l, i) => `<li><span class="rcn" aria-hidden="true">${i + 1}</span>${l[0]}${l[2] ? `<i class="rco">${l[2]}</i>` : ''}</li>`).join('');
+    box.appendChild(ol); }
   else {
     addEventListener('scroll', aim, {passive: true});
     addEventListener('resize', () => { apply(); aim(); }); apply();

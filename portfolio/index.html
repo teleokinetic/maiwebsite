@@ -22,7 +22,7 @@
 @font-face{font-family:Inter;src:url(fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:"Geist Mono";src:url(fonts/geist-mono-500.woff2) format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:Newsreader;src:url(fonts/newsreader-italic-few.woff2) format('woff2');font-style:italic;font-weight:200 800;font-display:swap}
-:root{color-scheme:light;--ink:#1c1c1e;--grey:#8b8b8f;--soft:#b9b9bd;--line:#ececee;--wash:#f5f5f6;--dark:#050505;
+:root{color-scheme:light;--ink:#1c1c1e;--grey:#6e6e73;--soft:#b9b9bd;--line:#ececee;--wash:#f5f5f6;--dark:#050505;
   --q0:#1f47e0;--qb:#6f8cf2;--gfx:#ff7a2f;--mot:#7b6cf6;--snd:#c8407a;--res:#2bb3a3;--mark:#e8c93a;--red:#e5322d;
   --col:640px;--wide:820px;--band:var(--wide);--pad:22px}
 *{box-sizing:border-box}
@@ -38,6 +38,7 @@ h2,h3{font-size:inherit;font-weight:500;margin:0}
 p{margin:0 0 1em}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--q0);outline-offset:3px;border-radius:6px}
+.reels :focus-visible{outline-color:#fff}   /* on the black bands the ring is white, as on the Recent cards: the blue measured 2.95:1 on #050505, white 20:1 (Dec 19 bug hunt, item 9; his pick) */
 
 /* sheets: the page is a white sheet that lifts off the dark Reels band */
 .sheet{position:relative;z-index:2;background:#fff}
@@ -107,7 +108,7 @@ html.js body.in .ar.dr{animation-name:drop;animation-duration:.7s}
 .nums.fan{height:160px}
 .nc{position:absolute;left:0;right:0;top:0;padding:13px 20px;border-radius:28px;background:rgba(255,255,255,.94);box-shadow:0 22px 55px rgba(35,61,56,.14),0 8px 22px rgba(35,61,56,.10),inset 0 1px 0 rgba(255,255,255,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .55s cubic-bezier(.2,.9,.3,1.1)}
 .nc b{display:block;font-weight:500}
-.nc span{font-size:14px;color:#b0b0b4}
+.nc span{font-size:14px;color:var(--grey)}
 .nc.n2{transform:translateY(11px) scale(.94);background:rgba(250,250,250,.94);box-shadow:0 10px 30px rgba(35,61,56,.10)}
 .nums.fan .n2{transform:translateY(74px)}
 
@@ -123,7 +124,8 @@ html.js body.in .ar.dr{animation-name:drop;animation-duration:.7s}
 .recrow:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:12px}
 .rcd{position:relative;display:block;aspect-ratio:6/7;width:100%;min-width:0;margin:0;padding:0;border:0;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer;scroll-snap-align:center;-webkit-tap-highlight-color:transparent}
 .rcd:focus-visible{outline:none}
-.rcd:focus-visible .rcc{outline:2px solid #fff;outline-offset:3px}
+.rcd:focus-visible{outline:none}
+.rcd:focus-visible .rcc::before{box-shadow:inset 0 0 0 2.5px #fff,inset 0 0 0 4.5px rgba(18,18,20,.55)}   /* (Dec 19 bug hunt, item 5) the ring sits inside the card's edge: the card's rounded clip cut an outline away. White with a dark inner edge, so it shows on the light Part 2 card too */
 .rcc{position:absolute;inset:0;display:block;border-radius:18px;clip-path:inset(0 round 18px);overflow:hidden;background:#121214;transform:scale(var(--s,1));transform-origin:50% 50%;will-change:transform;isolation:isolate}
 .recrow:not([data-moving]) .rcc{transition:transform .26s cubic-bezier(.2,0,0,1)}
 .rcc::before{content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
@@ -167,6 +169,7 @@ html.js body.in .ar.dr{animation-name:drop;animation-duration:.7s}
 .rcd[data-thumb=f] .rcs .chp{display:none}
 .rcd[data-thumb=f] .rcs .sl,.rcd[data-thumb=f] .rcs .sm{display:inline}
 .rcd[data-thumb=f] .rcs .sl::before,.rcd[data-thumb=f] .rcs .sm::before{content:" · "}
+@media (max-width:374.98px){.rcd[data-thumb=f] .rcs .sl{display:none}}   /* (Dec 19 bug hunt, item 8; his note: "Drop 'likes' below 375px") the line was cut off at 320px and touched the edge at 360px */
 .rcd[data-thumb=a] .rcc,.rcd[data-thumb=f] .rcc{background:#000}
 .rcd[data-thumb=a] .rcc::after,.rcd[data-thumb=f] .rcc::after{display:none}
 .rcd[data-thumb=a] .th,.rcd[data-thumb=f] .th{left:50%;top:0;width:auto;height:72%;translate:-50% 0;border-radius:0;box-shadow:none;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
@@ -349,6 +352,13 @@ blockquote cite{display:block;margin-top:4px;font-style:normal;color:var(--grey)
 
 /* the hour card gets room before the dark band */
 .sheet.one{padding-bottom:64px}
+.gth{position:absolute;inset:0;z-index:30;pointer-events:none}   /* the white's sides drawing in (see "the white gathers") */
+.gth i{position:absolute;top:0;bottom:0;width:var(--gw,0);background:var(--dark);will-change:transform}
+.gth .gl{left:-2px;transform:translate3d(-100%,0,0)}.gth .gr{right:-2px;transform:translate3d(100%,0,0)}   /* 2px wider than the inset, reaching past the edge, so no hairline shows at the edge */
+.gth b{position:absolute;bottom:0;width:var(--gr,0);height:var(--gr,0);will-change:transform;transform:scale(0)}
+.gth .gl b{left:calc(100% - 1px);width:calc(var(--gr,0px) + 1px);transform-origin:1px 100%;background:radial-gradient(circle at 100% 0,rgba(5,5,5,0) calc(var(--gr) - .75px),var(--dark) calc(var(--gr) + .25px))}
+/* the corner pieces reach 1px back into their strip, so no seam of white shows between the two */
+.gth .gr b{right:calc(100% - 1px);width:calc(var(--gr,0px) + 1px);transform-origin:calc(100% - 1px) 100%;background:radial-gradient(circle at 0 0,rgba(5,5,5,0) calc(var(--gr) - .75px),var(--dark) calc(var(--gr) + .25px))}
 @media (max-width:760px){.sheet.one{padding-bottom:44px}}
 /* the reels line up with their heading on wide screens */
 /* from 780px the three reels fit side by side across the pictures' width, and the row starts on the pictures' left edge */
@@ -574,7 +584,9 @@ if(PREVIEW) document.body.classList.add('preview');
   p.onclick = () => { if(p.dataset.yt) return; p.dataset.yt = 1;
     const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/9U-FdOWTxPw?autoplay=1&rel=0&playsinline=1';
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = 'Unfortunately, We Can\'t Just Unplug It';
-    p.innerHTML = ''; p.appendChild(f); p.style.cursor = 'default'; };
+    /* (Dec 19 bug hunt, item 12) the player takes the button's place rather than going inside it: VoiceOver treats a
+       button's inside as one thing and might not reach YouTube's controls. Focus moves onto the player */
+    const had = document.activeElement === p; v.pause(); f.className = 'player'; f.id = 'player'; p.replaceWith(f); if(had) f.focus(); };
 }
 /* numbers card: hovering it (or a tap) fans the stack, and the card behind plays how the hour became the film (HOUR, below) */
 { const n = $('#nums'), b = $('#numsb'); let tm = 0, hov = false;
@@ -614,10 +626,10 @@ if(PREVIEW) document.body.classList.add('preview');
      through sheet-child.js. */
   const SH = {IN: RM ? 0 : 520, OUT: RM ? 0 : 440, E: 'cubic-bezier(.32,.72,0,1)',   /* his curve: half way in 83 ms, 90% by about 200 ms, never past */
     BEHIND: .91, DOWN: 11, DIM: .33, R: 24,                /* the page behind: 91% size, 11px lower, 24px corners, 33% of #050505 over it */
-    GAP: () => Math.max(22, Math.round(innerHeight * .026)),   /* how much page shows above the sheet: 2.6% of the height (22 to 28px) */
+    GAP: desk => desk ? 40 : Math.max(22, Math.round(innerHeight * .026)),   /* how much page shows above the sheet: 2.6% of the height (22 to 28px); 40px on a laptop, to hold "Back to portfolio" */
     PULL: 110, FLICK: [30, .5],                            /* a finger: lets go past 110px, or past 30px while moving faster than 0.5px a millisecond (Strength Rebuild's rule) */
     WHEEL: .24};                                           /* a wheel or trackpad: scrolled up past this share of the screen's height in one go */
-  let sv = null, sh = null, sdim = null, span = 1, off = 0, htmlBg = '';
+  let sv = null, sh = null, sdim = null, lab = null, span = 1, off = 0, htmlBg = '';
   { const st = document.createElement('style'); st.textContent = `
 .shv{position:fixed;inset:0;z-index:2147483000;overflow:hidden;overscroll-behavior:none;touch-action:none}
 .shd{position:absolute;inset:0;background:#050505;opacity:0;pointer-events:none}
@@ -628,7 +640,17 @@ if(PREVIEW) document.body.classList.add('preview');
 .shh{position:absolute;left:0;right:0;top:0;height:30px;padding:0;border:0;background:none;display:none;place-items:center;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
 .shh i{width:36px;height:4px;border-radius:4px;background:rgba(255,255,255,.3)}
 .shh:focus-visible{outline:none}.shh:focus-visible i{outline:2px solid #fff;outline-offset:3px}
-.shv.touch .shh{display:grid}`; document.head.append(st); }
+.shv.touch .shh{display:grid}
+.shl{display:none}
+.shv.desk .shs{box-shadow:0 -1px 0 rgba(255,255,255,.42),0 -10px 30px rgba(255,255,255,.05),0 -18px 44px rgba(0,0,0,.34)}
+.shv.desk .shx:hover ~ .shs{translate:0 7px;box-shadow:0 -1px 0 rgba(255,255,255,.7),0 -10px 30px rgba(255,255,255,.08),0 -18px 44px rgba(0,0,0,.34)}
+.shv.desk .shl{display:flex;position:absolute;left:0;right:0;top:0;height:var(--gap);align-items:center;justify-content:center;gap:6px;color:#fff;opacity:0;pointer-events:none;
+  font:500 13px/1 Inter,-apple-system,system-ui,sans-serif;letter-spacing:.005em}
+.shl i{display:flex;gap:6px;align-items:center;font-style:normal;transition:translate .28s ${SH.E}}
+.shl svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.shv.desk.hint .shl,.shv.desk .shx:hover ~ .shl{opacity:.86}
+.shv.desk .shx:hover ~ .shl i{translate:0 3.5px}
+.shv.desk.out .shl{opacity:0!important}   /* closing: the words go at once, whatever the pointer is doing */`; document.head.append(st); }
   /* the page behind, q of the way back: 0 is the page as it is, 1 is where it rests behind the sheet */
   function depth(q, ms, dimMs){ const b = document.body, s = b.style, vh = innerHeight, y = scrollY, H = Math.max(document.documentElement.scrollHeight, b.scrollHeight);
     s.transformOrigin = `50% ${y + vh / 2}px`;
@@ -636,30 +658,40 @@ if(PREVIEW) document.body.classList.add('preview');
     s.transform = `translateY(${(SH.DOWN * q).toFixed(2)}px) scale(${(1 - (1 - SH.BEHIND) * q).toFixed(4)})`;
     s.clipPath = `inset(${y}px 0 ${Math.max(0, H - y - vh)}px round ${(SH.R * q).toFixed(1)}px)`;
     if(sdim){ sdim.style.transition = ms ? `opacity ${dimMs || ms}ms ease` : 'none'; sdim.style.opacity = (SH.DIM * q).toFixed(3); } }
-  function place(y, ms){ off = y; sh.style.transition = ms ? `transform ${ms}ms ${SH.E}` : 'none'; sh.style.transform = y ? `translateY(${y.toFixed(1)}px)` : 'none'; }
+  function place(y, ms){ off = y; const t = ms ? `transform ${ms}ms ${SH.E}` : 'transform 0s';
+    sh.style.transition = `${t}, translate .28s ${SH.E}, box-shadow .28s ease`; sh.style.transform = y ? `translateY(${y.toFixed(1)}px)` : 'none';
+    /* "Back to portfolio" rides with the sheet's top edge, so it never stays behind at the top while the sheet goes (his note, Dec 20) */
+    if(lab){ lab.style.transition = `${t}, opacity ${lab.parentNode && lab.parentNode.classList.contains('out') ? .12 : .25}s ease`; lab.style.transform = y ? `translateY(${y.toFixed(1)}px)` : 'none'; } }
   function show(card, fromPop){
     if(cur) return; cur = card; tell(false);
-    const touch = matchMedia('(pointer: coarse)').matches || innerWidth < 760, gap = SH.GAP();
-    sv = document.createElement('div'); sv.className = 'shv' + (touch ? ' touch' : '');
-    sv.innerHTML = `<div class="shd"></div><button type="button" class="shx" aria-label="Close and go back to the portfolio" tabindex="-1"></button><div class="shs" role="dialog" aria-modal="true"><iframe allow="autoplay; fullscreen"></iframe><button type="button" class="shh" aria-label="Close. Pull down or press."><i></i></button></div>`;
-    sdim = sv.firstChild; sh = sv.lastChild; frame = sh.firstChild; const grab = sh.lastChild;
+    const touch = matchMedia('(pointer: coarse)').matches || innerWidth < 760, gap = SH.GAP(!touch);
+    sv = document.createElement('div'); sv.className = 'shv' + (touch ? ' touch' : ' desk'); sv.style.setProperty('--gap', gap + 'px');
+    sv.innerHTML = `<div class="shd"></div><button type="button" class="shx" aria-label="Close and go back to the portfolio" tabindex="-1"></button><div class="shl" aria-hidden="true"><i><svg viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>Back to portfolio</i></div><div class="shs" role="dialog" aria-modal="true"><iframe allow="autoplay; fullscreen"></iframe><button type="button" class="shh" aria-label="Close. Pull down or press."><i></i></button></div>`;
+    sdim = sv.firstChild; sh = sv.lastChild; lab = sv.querySelector('.shl'); frame = sh.firstChild; const grab = sh.lastChild;
     frame.name = 'pf-sheet';   /* (page chat) the opened page reads this as it starts, so its Portfolio button never shows for a frame while the sheet rises */
     sh.setAttribute('aria-label', card.dataset.name || ''); frame.title = card.dataset.name || ''; sh.style.top = gap + 'px'; span = innerHeight - gap;
     htmlBg = document.documentElement.style.background; document.documentElement.style.background = '#050505'; document.documentElement.style.overflow = 'hidden';
     document.documentElement.append(sv);   /* beside the body, not in it: the body is about to be scaled */
+    document.body.inert = true;   /* (Dec 19 bug hunt, item 4) the page behind takes no focus or taps while the sheet is up: Tab stays in the sheet */
     place(span, 0); depth(0, 0); sv.getBoundingClientRect();
     place(0, SH.IN); depth(1, SH.IN, 500);
+    /* on a laptop the strip above the sheet says "Back to portfolio" for its first moments, then whenever it is pointed at (Dec 19 bug hunt, item 16; his pick B, Dec 20) */
+    if(!touch){ sv.classList.add('hint'); const v0 = sv; setTimeout(() => v0.classList.remove('hint'), 2600); }
     frame.addEventListener('load', () => { try{ frame.contentWindow.scrollTo(0, 0); }catch(e){} hello(); });
     const hello = () => { try{ frame.contentWindow.postMessage({sheet: 'on', handle: touch}, '*'); }catch(e){} };
     frame.src = HERE + card.dataset.open + 'index.html';
     setTimeout(() => { if(frame && cur === card) frame.focus(); }, SH.IN * .85);
     sv.querySelector('.shx').addEventListener('click', () => hide());
-    /* the handle: press it to close, or pull it down (it works wherever the page inside has been scrolled to) */
-    { let y0 = null, moved = false, last = [];
-      grab.addEventListener('pointerdown', e => { y0 = e.clientY; moved = false; last = [{y: y0, t: e.timeStamp}]; try{ grab.setPointerCapture(e.pointerId); }catch(x){} });
+    /* the handle: press it to close, or pull it down (it works wherever the page inside has been scrolled to).
+       (Dec 19 bug hunt, item 1: a press closes on the handle's own click, not on pointerup. Closing on pointerup let the
+       click that follows a tap land on the page under the sheet once the sheet stopped catching it, in Safari: it opened
+       the film on YouTube, or fanned the views card. The click also makes Enter and Space work on the handle) */
+    { let y0 = null, moved = false, dragged = false, last = [];
+      grab.addEventListener('pointerdown', e => { y0 = e.clientY; moved = dragged = false; last = [{y: y0, t: e.timeStamp}]; try{ grab.setPointerCapture(e.pointerId); }catch(x){} });
       grab.addEventListener('pointermove', e => { if(y0 == null) return; const d = e.clientY - y0; if(!moved && Math.abs(d) < 6) return; moved = true; place(Math.max(0, d), 0); depth(1 - off / span, 0); last.push({y: e.clientY, t: e.timeStamp}); if(last.length > 5) last.shift(); });
-      const up = e => { if(y0 == null) return; const a = last[0], b = last[last.length - 1], v = b.t > a.t ? (b.y - a.y) / (b.t - a.t) : 0; y0 = null; if(!moved){ if(e.type === 'pointerup') hide(); return; } let_go(off, v, 'touch'); };
-      grab.addEventListener('pointerup', up); grab.addEventListener('pointercancel', up); }
+      const up = e => { if(y0 == null) return; const a = last[0], b = last[last.length - 1], v = b.t > a.t ? (b.y - a.y) / (b.t - a.t) : 0; y0 = null; if(!moved) return; dragged = true; let_go(off, v, 'touch'); };
+      grab.addEventListener('pointerup', up); grab.addEventListener('pointercancel', up);
+      grab.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); if(dragged){ dragged = false; return; } hide(); }); }
     if(fromPop){ pushed = true; return; }
     /* the address bar takes the opened page's own address, so a link copied then is the one to share. This page's address is
        pinned as its base first, so what it loads later still comes from where it always did */
@@ -674,8 +706,8 @@ if(PREVIEW) document.body.classList.add('preview');
     if(far){ const left = Math.max(0, span - d), usual = 200 + 240 * (left / span); hide(false, RM ? 0 : Math.round(v > .3 ? Math.min(usual, Math.max(160, 2.25 * left / v)) : usual)); }
     else { const ms = RM ? 0 : Math.round(Math.min(340, 200 + d * .5)); place(0, ms); depth(1, ms); } }
   function hide(fromPop, ms){
-    if(!cur) return; const card = cur, v = sv, b = document.body; cur = frame = null; sv = null; if(ms == null) ms = SH.OUT;
-    place(span, ms); depth(0, ms); v.style.pointerEvents = 'none';
+    if(!cur) return; const card = cur, v = sv, b = document.body; cur = frame = null; sv = null; if(ms == null) ms = SH.OUT; b.inert = false;
+    v.classList.add('out'); place(span, ms); depth(0, ms); v.style.pointerEvents = 'none'; lab = null;
     setTimeout(() => { v.remove(); ['transform', 'transformOrigin', 'clipPath', 'transition'].forEach(k => b.style[k] = ''); document.documentElement.style.background = htmlBg; document.documentElement.style.overflow = ''; }, ms + 40);
     if(pushed && !fromPop){ pushed = false; try{ history.back(); }catch(e){} }
     if(card.focus) card.focus({preventScroll: true}); tell(true);
@@ -686,11 +718,18 @@ if(PREVIEW) document.body.classList.add('preview');
     else if(m.k === 'pull'){ place(Math.max(0, Math.min(span, m.d)), 0); depth(1 - off / span, 0); }
     else if(m.k === 'end') let_go(Math.max(0, m.d), m.v || 0, m.by); });
   row.addEventListener('click', e => { const c = e.target.closest('.rcd'); if(!c || document.body.classList.contains('cmode')) return;
-    if(c !== lead()){ bring(c); return; }
+    /* (Dec 19 bug hunt, item 15) a card that is wholly on screen opens on the first click or Enter, even when it is not the
+       one in the middle (a wide screen shows both whole); one partly off screen (a phone) slides to the middle first */
+    const r = c.getBoundingClientRect(), rr = row.getBoundingClientRect(), whole = r.left >= Math.max(0, rr.left) - 1 && r.right <= Math.min(innerWidth, rr.right) + 1;
+    if(c !== lead() && !whole){ bring(c); return; }
     if(c.dataset.open) show(c); });
   addEventListener('message', e => { if(cur && frame && e.source === frame.contentWindow && e.data && e.data.story === 'close') hide(); });
   addEventListener('popstate', e => { const id = e.state && e.state.recent, c = id && cards.find(x => x.id === id && x.dataset.open); if(c && !cur) show(c, true); else if(!c && cur){ pushed = false; hide(true); } });
   addEventListener('keydown', e => { if(e.key === 'Escape' && cur) hide(); });
+  /* (Dec 19 bug hunt, item 7) the screen turns, or the window changes size, while a sheet is up: the gap above it, how far it
+     slides to close, and the page's clip behind it are measured again, so closing slides it all the way off the new screen */
+  addEventListener('resize', () => { if(!cur || !sv || !sh) return; const gap = SH.GAP(sv.classList.contains('desk')), was = span;
+    sh.style.top = gap + 'px'; sv.style.setProperty('--gap', gap + 'px'); span = innerHeight - gap; place(Math.min(span, off * span / was), 0); depth(1 - off / span, 0); });
 
   /* the film's numbers on its card: the ones written into the page, then the latest from the stats file if it can be read */
   { const box = $('#rcs'), short = n => n >= 1e6 ? (Math.floor(n / 1e5) / 10) + 'M' : n >= 1e4 ? Math.floor(n / 1e3) + 'K' : n >= 1e3 ? (Math.floor(n / 100) / 10) + 'K' : String(n);
@@ -775,10 +814,36 @@ const HOUR = (() => {
   /* the corners go by where the bottom edge is on the screen, so on a screen taller than the section they are round from the
      start. The sides go by how far that edge has climbed from where it rests: measured from the foot of the screen (as they
      were until Dec 18) they were already drawn in on a tall screen before anyone had scrolled, a dark strip down each edge */
-  const upd = () => { const ph = innerWidth < 700, b = s.getBoundingClientRect().bottom, p0 = clamp(1 - b / (innerHeight - 20)), p = clamp(1 - b / Math.min(innerHeight - 20, b + scrollY)),
-      x = innerWidth * (ph ? .054 : .081) * sm(p), r = (ph ? 24 : 40) * sm(Math.min(1, p0 / .4));
-    s.style.clipPath = p0 > 0 ? `inset(0 ${x.toFixed(1)}px round 0 0 ${r.toFixed(1)}px ${r.toFixed(1)}px)` : ''; };
-  addEventListener('scroll', () => requestAnimationFrame(upd), {passive: true}); upd();
+  /* (Dec 19, his iPhone notes: "laggy and bumpy", then after a first pass "still a little jerky"; bug hunt item 17)
+     The same curve, drawn a different way. It used to clip the white (clip-path), which only the page itself can redraw,
+     a step behind the finger, and which repaints the whole section each time. Now two strips of the dark (the colour that
+     showed through) slide in over the white's sides, each carrying a dark corner piece that grows to round the bottom
+     corners. They only move (transform), so nothing repaints; and where the browser can tie an animation to the scroll
+     (Safari 26 and later, which since 26.4 runs it with the scroll itself; Chrome) the scroll drives them directly, with no
+     script running while you scroll. Elsewhere a script moves them, once a frame.
+     The heights: the small viewport (100svh), which stays put while Safari's bars shrink; innerHeight did not */
+  const vh = mk('', document.body); vh.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
+  const ov = mk('gth', s); ov.setAttribute('aria-hidden', 'true'); ov.innerHTML = '<i class="gl"><b></b></i><i class="gr"><b></b></i>';
+  const [gl, gr] = ov.children, cl = gl.firstChild, cr = gr.firstChild;
+  const css = document.createElement('style'); document.head.append(css);
+  const TL = !RM && window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()');   /* with Reduce Motion the page turns CSS animations off, so the script moves them, as it always has */
+  let H = 0, B = 0, W = 0, ph = false, X = 0, R = 0, raf = 0;
+  const xAt = y => X * sm(clamp(1 - (B - y) / Math.min(H - 20, B))), kAt = y => sm(Math.min(1, clamp(1 - (B - y) / (H - 20)) / .4));
+  const put = y => { const x = xAt(y), k = kAt(y);
+    gl.style.transform = `translate3d(${(x - X).toFixed(2)}px,0,0)`; gr.style.transform = `translate3d(${(X - x).toFixed(2)}px,0,0)`;
+    cl.style.transform = cr.style.transform = `scale(${k.toFixed(4)})`; };
+  /* keyframes that follow the curve, sampled every 5%, over the stretch of scrolling where it changes */
+  const frames = (name, a, b, f) => { let t = `@keyframes ${name}{`; for(let n = 0; n <= 20; n++) t += `${n * 5}%{transform:${f(a + (b - a) * n / 20)}}`; return t + '}'; };
+  const measure = () => { H = vh.offsetHeight || innerHeight; W = innerWidth; ph = W < 700; B = s.offsetTop + s.offsetHeight; X = Math.round(W * (ph ? .054 : .081)); R = ph ? 24 : 40;   /* whole pixels, so at rest and at the end the strips' edges sit on the pixel grid and no grey line shows */
+    ov.style.setProperty('--gw', (X + 2) + 'px'); ov.style.setProperty('--gr', R + 'px');
+    if(!TL){ put(scrollY); return; }
+    const x0 = Math.max(0, B - Math.min(H - 20, B)), x1 = Math.max(x0 + 1, B), k0 = Math.max(0, B - H + 20), k1 = Math.max(k0 + 1, B - H + 20 + .4 * (H - 20));
+    css.textContent = frames('gthl', x0, x1, y => `translate3d(${(xAt(y) - X).toFixed(2)}px,0,0)`) + frames('gthr', x0, x1, y => `translate3d(${(X - xAt(y)).toFixed(2)}px,0,0)`) + frames('gthk', k0, k1, y => `scale(${kAt(y).toFixed(4)})`) +
+      `.gth .gl{animation:gthl linear both;animation-timeline:scroll(root block);animation-range:${x0.toFixed(1)}px ${x1.toFixed(1)}px}` +
+      `.gth .gr{animation:gthr linear both;animation-timeline:scroll(root block);animation-range:${x0.toFixed(1)}px ${x1.toFixed(1)}px}` +
+      `.gth b{animation:gthk linear both;animation-timeline:scroll(root block);animation-range:${k0.toFixed(1)}px ${k1.toFixed(1)}px}`; };
+  if(!TL) addEventListener('scroll', () => { if(!raf) raf = requestAnimationFrame(() => { raf = 0; put(scrollY); }); }, {passive: true});
+  addEventListener('resize', measure); if(window.ResizeObserver) new ResizeObserver(measure).observe(s); measure();
 }
 
 /* ---------- focus view: tap a reel or a wall tile; the page blurs, the piece grows out of its tile, its name sits under it ---------- */
@@ -795,11 +860,13 @@ const Focus = (() => {
     fc.textContent = it.title; const sb = document.createElement('span'); sb.textContent = it.sub || ''; fc.appendChild(sb);
     fct.textContent = (i + 1) + ' / ' + list.length; fit(it.ar);
     if(tile) fly(tile, fm); else if(!RM) fm.animate([{opacity: 0, transform: 'scale(.97)'}, {opacity: 1, transform: 'none'}], {duration: 260, easing: 'ease-out'}); }
+  /* (Dec 19 bug hunt, item 4) while it is open, everything else on the page is inert: Tab stays on its three buttons, and nothing behind the blur ("I'm Tanner", say) can take focus */
+  const behind = on => [...document.body.children].forEach(el => { if(el !== fv && el.tagName !== 'SCRIPT') el.inert = on; });
   function open(items, k, tile){ list = items; last = document.activeElement; from = tile; $$('video').forEach(v => { if(!fm.contains(v)) v.pause(); });
-    fv.classList.add('open'); document.body.classList.add('sheet-open'); show(k, tile); setTimeout(() => $('.fx', fv).focus(), 60);
+    behind(true); fv.classList.add('open'); document.body.classList.add('sheet-open'); show(k, tile); setTimeout(() => $('.fx', fv).focus(), 60);
     $('.fp', fv).hidden = $('.fn', fv).hidden = items.length < 2; }
   function close(){ if(!fv.classList.contains('open')) return; const v = $('video', fm); if(v) v.pause(); fly(from, fm, true);
-    fv.classList.remove('open'); document.body.classList.remove('sheet-open'); setTimeout(() => { if(!fv.classList.contains('open')) fm.innerHTML = ''; }, 340); last && last.focus(); dispatchEvent(new Event('focusclosed')); }
+    behind(false); fv.classList.remove('open'); document.body.classList.remove('sheet-open'); setTimeout(() => { if(!fv.classList.contains('open')) fm.innerHTML = ''; }, 340); last && last.focus(); dispatchEvent(new Event('focusclosed')); }
   const step = d => { from = null; show(i + d); };
   $('.fx', fv).onclick = close; $('.fs', fv).onclick = close; fb.addEventListener('click', e => { if(e.target === fb) close(); });
   $('.fp', fv).onclick = () => step(-1); $('.fn', fv).onclick = () => step(1);
@@ -914,7 +981,10 @@ setInk(INK);
     b.addEventListener('pointerleave', e => { if(e.pointerType !== 'mouse') return; hov = false; set(false); });
     b.addEventListener('click', e => { e.stopPropagation(); if(hov) return; set(!hi.classList.contains('on')); });
     b.addEventListener('focus', () => { if(b.matches(':focus-visible')) set(true); }); b.addEventListener('blur', () => { if(!hov) set(false); });
-    addEventListener('click', () => set(false)); addEventListener('keydown', e => { if(e.key === 'Escape') set(false); }); addEventListener('resize', () => { if(hi.classList.contains('on')) place(); }); } }
+    addEventListener('click', () => set(false)); addEventListener('keydown', e => { if(e.key === 'Escape') set(false); }); addEventListener('resize', () => { if(hi.classList.contains('on')) place(); });
+    /* (Dec 19 bug hunt, item 2: Safari sends no click for a tap on plain text, so, as for Neel Nanda's post below, a finger
+       going down anywhere but the words tucks the photo back) */
+    addEventListener('pointerdown', e => { if(e.pointerType !== 'mouse' && !(e.target.closest && e.target.closest('#meb'))) set(false); }); } }
 
 /* ---------- about: resting the pointer on the "AI safety…" link sends a screenshot of Neel Nanda's post out of the words,
    above the line; leaving tucks it back. Nothing opens the post: the words are not a link. Enter or Space shows and tucks it too. Without a mouse a
