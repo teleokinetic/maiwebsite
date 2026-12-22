@@ -888,7 +888,7 @@ const Focus = (() => {
 /* ---------- graphics wall: short loops from the film and the reels; each plays only while on screen ---------- */
 {
   /* id, shape (wd 16:9, w4 a little taller, sq square, tl a 9:16 reel clip shown 4:5 from its top, p4 made at 4:5), title, where it is from */
-  /* 'ways' and 'news' (Dec 21) are rebuilt versions of the list and the Fortune headline from the reels: made for this wall, silent, each loops
+  /* 'ways', 'news' (Dec 21) and 'odds' (Dec 22) are rebuilt versions of the list, the Fortune headline and the card stack from the reels: made for this wall, silent, each loops
      cleanly over its whole length. They are not in the reels, so their line under the title is empty */
   const G = [
     ['g00', 'wd', 'The ten questions, opening card', 'The film · 0:00'],
@@ -901,15 +901,15 @@ const Focus = (() => {
     ['q1s', 'sq', 'Since then: the next jump', 'Question 1 reel'],
     ['s4c', 'sq', 'Forge to Trinity', 'Question 4 reel · stock footage'],
     ['s4d', 'sq', 'The modern world', 'Question 4 reel · stock footage'],
-    ['oba', 'tl', 'Lab employees’ own odds, stacked', 'Reel · How likely are we to die from AI?'],
+    ['odds', 'sq', 'Lab employees’ own odds, stacked', ''],
     ['ways', 'sq', 'Four ways into the physical world', ''],
     ['r1a', 'tl', 'The forecast against what happened', 'Question 1 reel'],
     ['q3a', 'tl', 'Really thinking? Really choosing?', 'Question 3 reel'],
     ['news', 'p4', 'Fortune, a marker on newsprint', ''],
     ['b1a', 'tl', 'TIME, “Strategically Lying”', 'Three ways reel']
   ];
-  /* a reel tile is 4:5 by default; this one is square */
-  const SQ = {oba: 1};
+  /* a reel tile is 4:5 by default; list one here to make it square */
+  const SQ = {};
   /* each loop plays only the stretch where its graphic is on screen (seconds into the clip). gm1's very last frame is a stray
      frame of Nate on camera, so its loop stops short of it */
   const WIN = {gm1: [0, 2.6], g00: [1.5, 4.5], g06: [.5, 3], g57: [.9, 4.5], g79: [.5, 3.7], g30: [.5, 3], g78: [.5, 4.5], r1a: [1, 4.7], q3a: [.4, 3.8], b1a: [0, 4.2]};
@@ -929,8 +929,8 @@ const Focus = (() => {
      columns end on the same line, and the joins of neighbouring columns do not line up. The arrangement is worked out ahead of time
      (a search over which column, what order and which height; see the pass 4 round 15 notes) and kept here as a table, one per
      number of columns: [tile, height as a share of its width] */
-  const STAG = {2: [[["g00",0.5624],["g57",0.5624],["s4d",0.9998],["b1a",1.2497],["g78",0.9998],["news",1.2497],["g79",0.8998],["r1a",1.1497]],[["gm1",0.7592],["ways",1.0002],["g06",0.5626],["q3a",1.2503],["q1s",1.0002],["g30",0.9002],["s4c",1.2003],["oba",1.0002]]],
-    3: [[["g00",0.5622],["g06",0.5622],["q3a",1.2492],["g78",0.9244],["g57",0.5622],["ways",0.9994]],[["s4d",0.7499],["news",1.1999],["q1s",0.9999],["s4c",0.7499],["r1a",1.1999]],[["g79",0.9001],["b1a",1.2001],["g30",1.0001],["gm1",0.7591],["oba",1.0401]]]};
+  const STAG = {2: [[["g00",0.5624],["g57",0.5624],["s4d",0.9998],["b1a",1.2497],["g78",0.9998],["news",1.2497],["g79",0.8998],["r1a",1.1497]],[["gm1",0.7592],["ways",1.0002],["g06",0.5626],["q3a",1.2503],["q1s",1.0002],["g30",0.9002],["s4c",1.2003],["odds",1.0002]]],
+    3: [[["g00",0.5622],["g06",0.5622],["q3a",1.2492],["g78",0.9244],["g57",0.5622],["ways",0.9994]],[["s4d",0.7499],["news",1.1999],["q1s",0.9999],["s4c",0.7499],["r1a",1.1999]],[["g79",0.9001],["b1a",1.2001],["g30",1.0001],["gm1",0.7591],["odds",1.0401]]]};
   /* the gaps are a fixed size and the tiles are not, so away from the width the table was worked out at the columns end a few
      pixels apart. The last tile of a shorter column takes up the difference */
   const even = () => { const cols = $$('.wc', wall), lastOf = c => $('.wm', c.lastElementChild), T = STAG[nc];
