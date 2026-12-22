@@ -1,9 +1,9 @@
 /* Most Asked Questions Part 2: what plays in the portfolio's "Recent" card, and the story it opens into.
-   v4. Made from the review page of Dec 18, 2026 (round 29, approved 10:14 pm) with the Dec 19 fixes (no drawing off screen, 44 px sound tap area, first picture while held). Do not edit by hand: change the source page and rebuild.
+   v5. Made from the review page of Dec 18, 2026 (round 29, approved 10:14 pm) with the Dec 19 fixes and, of Dec 21, the sound taken off the videos: they are always muted, and raw.wav, punch.wav and final.wav, beside the clips in o.base, play with Web Audio from the story's clock. Do not edit by hand: change the source page and rebuild.
 
    Part2.card(canvas)      the little card. Draws itself on a canvas of any size; no footage, no sound. Returns a function that stops it.
    Part2.story(element, o) the opened story. Fills the element with a 16:9 panel and plays the eight steps in a loop. Needs part2.css.
-       o.base   the folder the four clips are in (default "media/")
+       o.base   the folder the four clips and the three sounds are in (default "media/")
        o.hold   true: it waits on its first frame until go() is called
        o.play   true: it plays even when Reduce Motion is on (for a page that has already asked, with a Watch button say)
        o.nav    false: no step buttons and no taps to step (they are on by default)
@@ -213,7 +213,7 @@ function runPanel(root, opts){
   let hdT = 0, W = 0, U = 1, t = T0, tc = T0, playing = !still, last = 0, raf = 0, beat = -1, hatch = null;
   /* ---- stepping by hand (his picks in the animation-cards chat, Dec 18): each dash is a button that replays its step; a tap on the left third goes back, the rest goes on ---- */
   const STARTS = [0, K.b2, K.b3, K.b4, K.b5, K.b6, K.b7, K.b8], step = () => Math.max(0, beat), into = () => tc - STARTS[step()];
-  const seek = i => { i = Math.max(0, Math.min(7, i)); held = false; tc = still ? (i < 7 ? STARTS[i + 1] : K.dur) - .06 : STARTS[i]; };
+  const seek = i => { i = Math.max(0, Math.min(7, i)); held = false; tc = still ? (i < 7 ? STARTS[i + 1] : K.dur) - .06 : STARTS[i]; snd.sync(); };
   let layNav = () => {}, navOff = () => {};
   if(opts.nav){ const row = el.querySelector('.dash'), box = el.querySelector('.dbt'), btns = [...box.children], fl = el.querySelector('.nvf.l'), fr = el.querySelector('.nvf.r'); let dn = null;
     el.classList.add('nav'); el.tabIndex = 0; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'The animation, in eight steps. Left and right arrows move between them.');
@@ -343,7 +343,7 @@ function runPanel(root, opts){
         const ba = cl((u - .2) / .12) * (1 - cl((u - .6) / .1)); if(ba > 0){ const k = zc / m.zm, bw = mw * k, bh = mh * k, bl = (m.ox * (1 - 1 / m.zm) - m.ox * (1 - 1 / zc)) * mw * zc, bt = (m.oy * (1 - 1 / m.zm) - m.oy * (1 - 1 / zc)) * mh * zc;
           g.globalAlpha = ba; g.strokeStyle = '#fff'; g.lineWidth = Math.max(1.2, .22 * U); g.strokeRect(x0 + bl * U, y0 + bt * U, bw * U, bh * U); g.globalAlpha = 1; }
         g.restore(); }); }
-    else if(!mn.paused) mn.pause();
+    else rest(mn);
     /* the picture close-up. It plays wide; the pointer clicks back to the spot and draws the crop; then it plays again */
     const pin = eout(ph(t, Z.pv)) * (1 - ein(ph(t, Z.pvOut)));
     if(pin > 0){ const fw = 34, fh = fw * 9 / 16, fl = 50 - fw / 2, fy = top - 2.6 - fh, going = (t >= Z.p1 && t < Z.c1) || (t >= Z.p2 && t < Z.end);
@@ -353,7 +353,7 @@ function runPanel(root, opts){
      
       pv.style.transformOrigin = '45.8% 28.3%'; pv.style.transform = `scale(${zz.toFixed(3)})`;
       cb.style.opacity = t >= Z.press && t < Z.c2 ? 1 - ap : 0; cb.style.left = CROP[0] * (1 - ap) * 100 + '%'; cb.style.top = CROP[1] * (1 - ap) * 100 + '%'; cb.style.width = lerp(CROP[2] * dr, 1, ap) * 100 + '%'; cb.style.height = lerp(CROP[2] * dr, 1, ap) * 100 + '%';
-      const want = cl(ct, 0, (pv.duration || 3.5) - .04); if(playing && going){ if(pv.paused) pv.play().catch(() => {}); if(Math.abs(pv.currentTime - want) > .25) pv.currentTime = want; } else { if(!pv.paused) pv.pause(); if(Math.abs(pv.currentTime - want) > .04) pv.currentTime = want; }
+      const want = cl(ct, 0, (pv.duration || 3.5) - .04); if(playing && (going || (t > Z.p1 - early(pv) && t < Z.p1) || (t > Z.p2 - early(pv) && t < Z.p2))) chase(pv, want); else { rest(pv); if(Math.abs(pv.currentTime - want) > .04) pv.currentTime = want; }
       const at6 = c => { const k = PCLIP.findIndex(e => c < e), kk = k < 0 ? 3 : k, s0 = kk ? PCLIP[kk - 1] : 0; return sx(L.xs[PB + kk] + (c - s0) / (PCLIP[kk] - s0) * PCS[PB + kk].w); }, hx = at6(ct);
       g.globalAlpha = cl(pin * 2); g.fillStyle = '#e5322d'; g.fillRect(hx * U - .75, (top - 1.2) * U, 1.5, (H + 2.4) * U); g.beginPath(); g.moveTo((hx - .55) * U, (top - 1.9) * U); g.lineTo((hx + .55) * U, (top - 1.9) * U); g.lineTo(hx * U, (top - 1.1) * U); g.fill(); g.globalAlpha = 1;
       /* the pointer */
@@ -361,16 +361,83 @@ function runPanel(root, opts){
       const pos = t < Z.c1 ? go(A, B, eio(ph(t, [Z.cur0, Z.c1 - .08]))) : t < Z.press ? go(B, C, eio(ph(t, [Z.c1 + .1, Z.press - .06]))) : t < Z.rel ? go(C, D, dr) : go(D, E, eio(ph(t, [Z.rel + .1, Z.c2 - .08])));
       const ca = cl((t - Z.cur0) / .15) * (1 - cl((t - Z.c2 - .08) / .25)), held = t >= Z.press && t < Z.rel, tap = [Z.c1, Z.press, Z.c2].map(c => (t - c) / .32).find(q => q >= 0 && q < 1);
       cur.style.opacity = ca; cur.style.transform = `translate(${(pos[0] - 3.4 * .125) * U}px,${(pos[1] - 3.4 * .083) * U}px) scale(${held ? .88 : 1})`; ring.style.opacity = tap === undefined ? 0 : .7 * (1 - tap); ring.style.transform = `scale(${tap === undefined ? 0 : .25 + .75 * eout(tap)})`; }
-    else { pvw.style.opacity = 0; cur.style.opacity = 0; if(!pv.paused) pv.pause(); }
+    else { pvw.style.opacity = 0; cur.style.opacity = 0; rest(pv); }
     /* beat 8: the finished cut plays for a few seconds over its own timeline, then the frame and the timeline fold into the card */
     const out8 = eio(ph(t, [F8.fold[0], F8.fold[0] + .6])), pin8 = t >= K.b8 ? eout(ph(t, F8.vin)) * (1 - out8) : 0;
     if(pin8 > 0){ const fw = 36, fh = fw * 9 / 16, fl = 50 - fw / 2, fy = lerp(31 + 13 - 2.6 - fh, top - 2.6 - fh, fo), c8 = cl(t - F8.p0, 0, F8.end - F8.p0), going = t >= F8.p0 && t < F8.end;
       fvw.style.width = fw * U + 'px'; fvw.style.height = fh * U + 'px'; fvw.style.transform = `translate(${fl * U}px,${fy * U}px) scale(${(lerp(.9, 1, eout(ph(t, F8.vin))) * (1 - .75 * out8)).toFixed(3)})`; fvw.style.opacity = pin8;
-      const want = cl(c8, 0, (fv.duration || 1.87) - .04); if(playing && going){ if(fv.paused) fv.play().catch(() => {}); if(Math.abs(fv.currentTime - want) > .25) fv.currentTime = want; } else { if(!fv.paused) fv.pause(); if(Math.abs(fv.currentTime - want) > .04) fv.currentTime = want; }
+      const want = cl(c8, 0, (fv.duration || 1.87) - .04); if(playing && (going || (t > F8.p0 - early(fv) && t < F8.p0))) chase(fv, want); else { rest(fv); if(Math.abs(fv.currentTime - want) > .04) fv.currentTime = want; }
       const hx = sx(L.x0 + (F8.rec0 + c8) / REAL[5] * L.w); g.globalAlpha = cl(pin8 * 2); g.fillStyle = '#e5322d'; g.fillRect(hx * U - .75, (top - 1.2) * U, 1.5, (H + 2.4) * U); g.beginPath(); g.moveTo((hx - .55) * U, (top - 1.9) * U); g.lineTo((hx + .55) * U, (top - 1.9) * U); g.lineTo(hx * U, (top - 1.1) * U); g.fill(); g.globalAlpha = 1;
       }
-    else { fvw.style.opacity = 0; if(!fv.paused) fv.pause(); }
+    else { fvw.style.opacity = 0; rest(fv); }
     if(fo > .3){ const ta = cl((fo - .3) / .6); g.globalAlpha = ta; text('Most Asked Questions', 50 - CW / 2 + .4, CY + CH / 2 + 3.6, 2.9, '#1c1c1e', 'left', 600); text('In progress', 50 - CW / 2 + .4, CY + CH / 2 + 7.2, 2.2, '#8b8b8f'); g.globalAlpha = 1; } };
+
+  /* ---- the videos carry no sound (v5, Dec 21): they are muted always, and since a browser can lose the mute (Safari's engine did, on a change of
+     speed), their files have no sound track either. A clip with Nate talking is kept to the story's clock, and so to the sound, with as few touches as
+     possible, because every touch makes a player stumble: each start is measured, and the clip's next start is made that much sooner (early()); a clip
+     found more than 0.1 s off once it has settled jumps, at most every 1.2 s, landing ahead by what the last jump cost. Otherwise it is left alone ---- */
+  const early = v => v._lag || 0, SETTLE = 350;
+  const chase = (v, want) => { const now = performance.now(), end = (v.duration || 99) - .06; if(v.paused){ if(want < end){ v._look = now + SETTLE + 1000 * early(v); v._first = true; v.play().catch(() => {}); } return; }
+    if(v.seeking || v.readyState < 2 || now < v._look || want <= 0 || want >= end) return; const d = want - v.currentTime;
+    if(v._first){ v._first = false; v._lag = cl(early(v) + d, 0, .25); } else if(v._after){ v._after = false; v._cost = cl((v._cost || 0) + d, 0, .4); }
+    if(Math.abs(d) > .1){ v._look = now + 1200; v._after = true; if(v._cost === undefined) v._cost = .08; v.currentTime = cl(want + (d > 0 ? v._cost : 0), 0, end); } };
+  const rest = v => { if(!v.paused) v.pause(); };
+  /* an iPhone loads a clip only once it has been asked to play, so each stalled as it first came on. The three that come later are fetched whole now and handed
+     to their players from memory; if that fails they load the ordinary way */
+  const urls = [], ahead = v => { const u = v.dataset.src; if(!u) return; v.removeAttribute('data-src'); const plain = () => { if(!v.getAttribute('src')) v.src = u; };
+    if(still){ plain(); return; } fetch(u).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { if(gone) return; const x = URL.createObjectURL(b.type.startsWith('video/') ? b : new Blob([b], {type: 'video/mp4'})); urls.push(x); v.src = x; }).catch(() => { if(!gone) plain(); }); };
+  let gone = false;
+
+  /* ================= the sound (v5) =================
+     Three sounds, the clips' own, held in memory and played with Web Audio. Each frame, sync() works out from the story's clock what should be heard
+     and how far into it, and does something only when that is not what is playing: so a step, a tap, the loop, a scroll or a stop are all the same case.
+     A sound is booked up to LEAD s ahead, so it starts on its first sample. Once it plays it is left alone unless it is SLIP s out. */
+  const CUES = [['raw', K.play[0], K.fold[1]], ['punch', K.zb.p1, K.zb.c1], ['punch', K.zb.p2, K.zb.end], ['final', K.fin.p0, K.fin.end]].map(([name, from, to]) => ({name, from, to}));
+  const snd = (() => { const AC = window.AudioContext || window.webkitAudioContext, dir = (vid.getAttribute('src') || '').replace(/raw\.mp4.*$/, ''), LEAD = .35, SLIP = .15, PATIENCE = 2500;
+    const pcm = {}, bufs = {}, busy = {}; let on = false, dead = false, ctx = null, cur = null, okAt = 0, clock = -1, nudged = false, tuned = false, idle = 0, beat0 = performance.now();
+    /* the files are plain 16-bit WAVs, read here rather than by the browser's decoder: no decoder means no added delay to guess at, and no need of a tap first */
+    const wav = ab => { const d = new DataView(ab); let p = 12, rate = 48000; while(p + 8 <= d.byteLength){ const id = d.getUint32(p), n = d.getUint32(p + 4, true); if(id === 0x666d7420) rate = d.getUint32(p + 12, true);
+      if(id === 0x64617461){ const c = Math.min(n, d.byteLength - p - 8) >> 1, f = new Float32Array(c); for(let i = 0; i < c; i++) f[i] = d.getInt16(p + 8 + 2 * i, true) / 32768; return {f, rate}; } p += 8 + n + (n & 1); } throw new Error('wav'); };
+    const load = () => ['raw', 'punch', 'final'].forEach(n => { if(pcm[n] || busy[n]) return; busy[n] = true; let left = 3;
+      const go = () => fetch(dir + n + '.wav').then(r => { if(!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(ab => { pcm[n] = wav(ab); busy[n] = false; })
+        .catch(() => { if(dead) return; if(--left) setTimeout(go, 1500); else { busy[n] = false; if(on) turn(false); } }); go(); });
+    /* The iPhone's silent switch mutes Web Audio but not a video. Sound here is only ever on because someone tapped for it, so it should play either way, as it
+       did from the videos. Safari (16.4 on) lets a page say so: 'playback'. It does not listen inside another site's frame (the preview on claude.ai), and there the
+       switch does silence the story. (Tried and dropped: an audio element looping silence, the usual way round that. In Safari's engine it froze the pictures) */
+    const session = v => { const a = navigator.audioSession; try { if(a) a.type = v ? 'playback' : 'auto'; } catch(e){} };
+    /* cut: gone at once (the page is going away). drop: gone in 12 ms, so it does not click */
+    const cut = () => { if(!cur) return; const c = cur; cur = null; try { c.src.stop(); } catch(e){} c.src.disconnect(); c.g.disconnect(); };
+    const drop = () => { if(!cur) return; if(ctx.state !== 'running'){ cut(); return; } const c = cur, n = ctx.currentTime, a = c.g.gain; cur = null; if(n < c.at){ try { c.src.stop(); } catch(e){} c.src.disconnect(); c.g.disconnect(); return; }
+      const v = a.value; a.cancelScheduledValues(0); a.setValueAtTime(v, n); a.linearRampToValueAtTime(0, n + .012); try { c.src.stop(n + .015); } catch(e){} };
+    const delay = () => cl(+ctx.outputLatency || 0, 0, .3);
+    const start = c => { const S = pcm[c.name]; if(!S) return; const b = bufs[c.name] || (() => { const x = ctx.createBuffer(1, S.f.length, S.rate); x.getChannelData(0).set(S.f); return bufs[c.name] = x; })();
+      const n = ctx.currentTime, lat = delay(), len = c.to - c.from;   /* lat: what the phone says lies between here and the ear; long with wireless earphones, which a video allows for by itself */
+      let into = tc - c.from + lat, at = n; if(into < 0){ at = n - into; into = 0; } else if(into < .045) into = 0;   /* a hair late at the very start: play it whole rather than lose the first sound */
+      at = Math.ceil(at * ctx.sampleRate) / ctx.sampleRate; into = Math.round(into * S.rate) / S.rate;   /* on whole samples, so the sound is the clip's own and not one worked out between samples */
+      if(into >= Math.min(len, b.duration)) return;
+      const src = ctx.createBufferSource(), g = ctx.createGain(), t0 = at - into; src.buffer = b; src.connect(g); g.connect(ctx.destination);
+      if(into > 0){ g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(1, at + .01); } else g.gain.setValueAtTime(1, n);
+      if(len < b.duration - .02){ const e = t0 + len; if(e - .012 > at + .01){ g.gain.setValueAtTime(1, e - .012); g.gain.linearRampToValueAtTime(0, e); } src.start(at, into); src.stop(e + .003); } else src.start(at, into);
+      cur = {c, src, g, at, t0, lat}; };
+    const sync = () => { if(!ctx) return; const live = on && playing && !held && vis && !document.hidden && ctx.state === 'running', c = live ? CUES.find(q => tc >= q.from - LEAD && tc < q.to - .01) : null;
+      if(!cur){ if(c) start(c); return; }
+      if(live && !c && tc >= cur.c.to - .011 && tc < cur.c.to + .1) return;   /* its time is up: it ends by itself, on the sample */
+      const learnt = !tuned && ctx.currentTime - cur.at > .25 && Math.abs(delay() - cur.lat) > .05;   /* a phone may not know its delay until sound has been running a moment: placed again, once */
+      if(cur.c === c && !learnt && Math.abs(ctx.currentTime - cur.t0 - cur.lat - (tc - c.from)) < SLIP) return;
+      if(learnt) tuned = true; drop(); if(c) start(c); };
+    /* on, but the sound's own clock is not moving (a call, or a phone that will not give the sound back): try once more, then show the button as off, so it never says on over silence and one tap brings it back */
+    const check = now => { const gone = now - beat0 > 1000; beat0 = now; if(!on || document.hidden || still) return; if(gone) wake();   /* a second with no frames: the phone was away without saying so */
+      const k = ctx ? ctx.currentTime : -1; if(ctx && ctx.state === 'running' && k !== clock){ clock = k; okAt = now; nudged = false; return; }
+      if(now - okAt > 700 && !nudged && ctx){ nudged = true; const c = ctx; (c.state === 'running' ? c.suspend() : Promise.resolve()).then(() => c.resume()).catch(() => {}); }
+      if(now - okAt > PATIENCE){ turn(false); if(ctx){ const c = ctx; ctx = null; c.close().catch(() => {}); } } };
+    const wake = () => { clearTimeout(idle); okAt = performance.now(); clock = -1; nudged = tuned = false; session(true); if(ctx && ctx.state !== 'running') ctx.resume().catch(() => {}); };
+    const sleep = () => { if(ctx) ctx.suspend().catch(() => {}); };
+    const turn = v => { on = v; sb.setAttribute('aria-pressed', String(on)); if(still) return;
+      if(on){ load(); if(!ctx && AC) ctx = new AC(); wake(); sync(); } else { drop(); clearTimeout(idle); idle = setTimeout(() => { if(!on && !dead){ session(false); sleep(); } }, 400); } };
+    const seen = () => { if(dead) return; if(document.hidden){ cut(); sleep(); } else if(on) wake(); };
+    document.addEventListener('visibilitychange', seen);
+    return {load, sync, check, toggle: () => turn(!on), busy: () => !!cur,
+      stop: () => { dead = true; on = false; clearTimeout(idle); document.removeEventListener('visibilitychange', seen); cut(); session(false); if(ctx){ const c = ctx; ctx = null; c.close().catch(() => {}); } }}; })();
 
   const frame = () => { t = tc;
     g.clearRect(0, 0, W, W * 9 / 16);
@@ -393,8 +460,8 @@ function runPanel(root, opts){
       vid.style.width = FW * U + 'px'; vid.style.height = FH * U + 'px'; vid.style.transformOrigin = `${(px - FL) * U}px ${FH * U}px`;
       vid.style.transform = `translate(${FL * U}px,${(YP - 1.9 - GAP - FH + (GAP + .6) * dn) * U}px) scale(${sc.toFixed(3)})`;
       const bl = dn * .5 * U; vid.style.filter = bl > .15 ? `blur(${bl.toFixed(1)}px)` : 'none'; vid.style.opacity = va;
-      const want = cl(t - K.play[0], 0, (vid.duration || 4.3) - .05); if(playing && t >= K.play[0] && t < K.fold[1]){ if(vid.paused) vid.play().catch(() => {}); if(Math.abs(vid.currentTime - want) > .3) vid.currentTime = want; } else { if(!vid.paused) vid.pause(); if(Math.abs(vid.currentTime - want) > .05) vid.currentTime = want; } }
-    else { vid.style.opacity = 0; if(!vid.paused) vid.pause(); }
+      const want = cl(t - K.play[0], 0, (vid.duration || 4.3) - .05); if(playing && t >= K.play[0] - early(vid) && t < K.fold[1]) chase(vid, want); else { rest(vid); if(Math.abs(vid.currentTime - want) > .05) vid.currentTime = want; } }
+    else { vid.style.opacity = 0; rest(vid); }
 
     /* ---- beat 2: one sentence, then the four parts; the timeline takes their colours ---- */
     const oOut = 1 - prep;
@@ -431,7 +498,7 @@ function runPanel(root, opts){
       g.font = `500 ${(2.3 * U).toFixed(1)}px Inter, -apple-system, system-ui, sans-serif`; g.fillStyle = '#55565c'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(WORDS[k], 0, 0); g.restore(); });
     bin(true, binS, gulp);
     /* ---- beat 5: cut like crazy. Each run of the playhead is a round of cuts: pieces fly off as it reaches them, a few lines drop back in ---- */
-    if(t >= K.b6) step6(); else { pvw.style.opacity = 0; fvw.style.opacity = 0; cur.style.opacity = 0; if(!mn.paused) mn.pause(); if(!fv.paused) fv.pause(); }
+    if(t >= K.b6) step6(); else { pvw.style.opacity = 0; fvw.style.opacity = 0; cur.style.opacity = 0; rest(mn); rest(fv); rest(pv); }
     if(t >= K.c0 && t < K.b6){ const L = lay(t); right = L.x0 + L.w;
       let ki = -1; K.ps.forEach((q, k) => { if(t >= q[0]) ki = k; }); len = ki < 0 ? REAL[0] : lerp(REAL[ki], REAL[ki + 1], cl((L.sum - STILL[ki].sum) / (STILL[ki + 1].sum - STILL[ki].sum)));
       let run = null; const flush = () => { if(run){ block(run, run.x, Y, run.w, BH, 1); run = null; } };
@@ -454,17 +521,17 @@ function runPanel(root, opts){
   };
   const ui = () => { if(!sk) return; sk.value = tc; tl.textContent = (tc - T0).toFixed(1) + ' / ' + (T1 - T0).toFixed(1) + ' s'; pp.textContent = playing ? 'Pause' : 'Play'; };
   let held = !!opts.hold && playing; if(held) tc = K.play[0] - .01;   /* {hold: true}: it waits until go() on step 1's first whole picture, just before the line starts to play (Dec 19); go() carries on from there */
-  const loop = now => { if(playing && vis && !held){ tc += Math.min(.1, (now - last) / 1000); if(tc >= T1) tc = T0; } last = now; if(vis) frame(); ui(); raf = requestAnimationFrame(loop); };   /* off screen it neither moves nor draws (Dec 19) */
-  let vis = true; const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; if(!vis){ [vid, pv, mn, fv].forEach(v => { if(!v.paused) v.pause(); }); } }); io.observe(el);
+  const loop = now => { if(playing && vis && !held){ tc += Math.min(snd.busy() ? 9 : .1, (now - last) / 1000); if(tc >= T1) tc = T0; } last = now; snd.sync(); snd.check(performance.now()); if(vis) frame(); ui(); raf = requestAnimationFrame(loop); };   /* off screen it neither moves nor draws (Dec 19) */
+  let vis = true; const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; if(!vis){ snd.sync(); [vid, pv, mn, fv].forEach(rest); } }); io.observe(el);
   if(sk){ sk.min = T0; sk.max = T1; sk.step = .05; pp.onclick = () => { playing = !playing; }; sk.oninput = () => { playing = false; tc = +sk.value; }; }
-  sb.onclick = () => { const on = sb.getAttribute('aria-pressed') !== 'true'; sb.setAttribute('aria-pressed', String(on)); vid.muted = !on; pv.muted = !on; fv.muted = !on; };
+  sb.onclick = snd.toggle; [vid, pv, mn, fv].forEach(v => { v.muted = true; v.onvolumechange = () => { if(!v.muted) v.muted = true; }; }); [pv, mn, fv].forEach(ahead); if(playing) snd.load();
   fit(); const ro = new ResizeObserver(fit); ro.observe(el); if(!playing) t = T1 - .5; last = performance.now(); raf = requestAnimationFrame(loop);
   /* what comes back stops it, as before, and also says where it is and goes to a step (0 to 7). With Reduce Motion nothing plays: a step shows its last moment */
-  const stop = () => { cancelAnimationFrame(raf); clearTimeout(hdT); ro.disconnect(); io.disconnect(); navOff(); vid.pause(); pv.pause(); mn.pause(); fv.pause(); };
+  const stop = () => { cancelAnimationFrame(raf); clearTimeout(hdT); ro.disconnect(); io.disconnect(); navOff(); snd.stop(); gone = true; [vid, pv, mn, fv].forEach(v => v.pause()); urls.forEach(u => URL.revokeObjectURL(u)); };
   stop.el = el; stop.starts = STARTS; stop.heads = HEAD; stop.moving = !still; stop.step = step; stop.into = into; stop.held = () => held; stop.go = () => { held = false; }; stop.seek = seek;
   return stop;
 }
-const livePanel = (attrs = '', bare = false, base = '') => `<div class="live" ${attrs}><div class="pn"><canvas></canvas><div class="dash"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dbt" role="group" aria-label="Steps">${'<button type="button"></button>'.repeat(8)}</div><span class="hd"></span><video muted playsinline preload="auto" src="${base}raw.mp4"></video><video class="mn" muted playsinline preload="auto" src="${base}minis.mp4"></video><div class="pv"><video muted playsinline preload="auto" src="${base}punch.mp4"></video><i class="cb"></i></div><div class="pv fv"><video muted playsinline preload="auto" src="${base}final.mp4"></video></div><button type="button" class="sb" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path class="on" d="M15 9.2a4 4 0 010 5.6M17.4 6.9a7.3 7.3 0 010 10.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="off" d="M15.2 9.6l5 4.8m0-4.8l-5 4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><i class="cur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v17l4.6-4.2 3 6.6 2.8-1.3-3-6.5 6.2-.2z" fill="#1c1c1e" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><b></b></i><i class="nvf l" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></i><i class="nvf r" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></i></div>
+const livePanel = (attrs = '', bare = false, base = '') => `<div class="live" ${attrs}><div class="pn"><canvas></canvas><div class="dash"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dbt" role="group" aria-label="Steps">${'<button type="button"></button>'.repeat(8)}</div><span class="hd"></span><video muted playsinline preload="auto" src="${base}raw.mp4"></video><video class="mn" muted playsinline preload="auto" data-src="${base}minis.mp4"></video><div class="pv"><video muted playsinline preload="auto" data-src="${base}punch.mp4"></video><i class="cb"></i></div><div class="pv fv"><video muted playsinline preload="auto" data-src="${base}final.mp4"></video></div><button type="button" class="sb" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path class="on" d="M15 9.2a4 4 0 010 5.6M17.4 6.9a7.3 7.3 0 010 10.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="off" d="M15.2 9.6l5 4.8m0-4.8l-5 4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><i class="cur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v17l4.6-4.2 3 6.6 2.8-1.3-3-6.5 6.2-.2z" fill="#1c1c1e" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><b></b></i><i class="nvf l" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></i><i class="nvf r" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></i></div>
   ${bare ? '' : `<div class="ctl"><button type="button" class="pp">Pause</button><input class="sk" type="range" min="0" value="0" aria-label="Move through the animation"><span class="tl"></span></div>`}</div>`;
 
 window.Part2 = {
