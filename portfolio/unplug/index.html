@@ -79,8 +79,10 @@ h1{font-weight:500}
 .rstage{position:relative;border-radius:16px;overflow:hidden;background:#141416;box-shadow:inset 0 0 0 1px rgba(255,255,255,.035)}   /* a quieter raised look (Tanner's pick, Dec 18: "Subtler"; it was #161618 with a .07 edge, and .66 at the foot) */
 .rstage::after{content:"";position:absolute;inset:auto 0 0;height:44%;background:linear-gradient(transparent,rgba(0,0,0,.36));pointer-events:none}
 .stage3d{height:400px;perspective:1000px;display:grid;place-items:center}
-.planes{position:relative;width:min(66%,360px);aspect-ratio:16/9;margin-top:-52px;transform-style:preserve-3d}
-.pl{position:absolute;inset:0;border-radius:5px;outline:1px solid transparent;outline-offset:-1px;transition:outline-color .35s,opacity .35s}
+/* laid out at the size it has lying flat (1.3 x its open size) and scaled down as it opens: the small tilted type is then
+   drawn with more to spare, and reads (compared side by side Dec 23; it was laid out small and enlarged when flat) */
+.planes{position:relative;width:min(85.8%,468px);aspect-ratio:16/9;margin-top:-52px;transform-style:preserve-3d}
+.pl{position:absolute;inset:0;border-radius:6.5px;outline:1.3px solid transparent;outline-offset:-1.3px;transition:outline-color .35s,opacity .35s,filter .35s}
 .pl.base{background:#222}
 .pl img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
 .pl .it{position:absolute;display:block;height:auto;transition:opacity .3s}
@@ -88,15 +90,17 @@ h1{font-weight:500}
 .role.p0 .pl.base img.b0{opacity:1}
 /* --g: how much glass shows, 1 when open, 0 by the time the stack is nearly shut (set with the spring), so no grey panes sit on the landed picture */
 .role.exp .pl:not(.base){background-color:rgba(255,255,255,calc(.05*var(--g,1)));box-shadow:0 0 0 1px rgba(255,255,255,calc(.2*var(--g,1)))}
-.role.lit .pl:not(.hl){opacity:.34}
-.role.lit .pl.base:not(.hl){opacity:.6}
+/* under the lit sheet: dark but solid, so nothing shows through anything; still to come, above it: nearly gone (Dec 23) */
+.role.lit .pl.under{filter:brightness(.36) saturate(.8)}
+.role.lit .pl.base.under{filter:brightness(.5) saturate(.85)}
+.role.lit .pl.over{opacity:.1}
 .pl.hl{outline-color:rgba(255,255,255,.95)}
 .role.exp .pl.hl:not(.base){background-color:rgba(255,255,255,calc(.1*var(--g,1)))}
 /* the finish: as it folds, the title and cards go back into the picture (the name tag stays: it is on screen when the film starts);
    the footage sheet has quietly become the film's first frame (.p0), so the film starts from the very picture that landed */
 .role.shut .pl .it:not(.keep){opacity:0}
 .role.fold .pl.x{opacity:0!important}   /* the cuts and the sources leave as soon as it starts to fold */
-.rvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:5px;opacity:0;pointer-events:none;transform:translateZ(1px);transition:opacity .18s}
+.rvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6.5px;opacity:0;pointer-events:none;transform:translateZ(1px);transition:opacity .18s}
 .role.fin .rvid{opacity:1;transition:opacity .25s}
 .rpill,.rco{font:600 10px/1 -apple-system,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;font-style:normal;color:#fff;background:rgba(255,255,255,.18);border-radius:4px;padding:3px 5px;white-space:nowrap}
 .rpill{position:absolute;left:14px;top:14px;z-index:1;border-radius:999px;padding:5px 9px;font-size:11px;background:rgba(255,255,255,.14)}
@@ -112,12 +116,12 @@ h1{font-weight:500}
 .role.go .pl .it{animation:rland .5s cubic-bezier(.2,1.5,.4,1) both;animation-delay:var(--d,0s)}
 @media (min-width:640px){
   .stage3d{height:420px}
-  .planes{width:min(56%,400px)}
+  .planes{width:min(72.8%,520px)}
 }
 @media (min-width:1000px){
   .role{gap:16px}
   .stage3d{height:500px}
-  .planes{width:min(47%,390px)}
+  .planes{width:min(61.1%,507px)}
   .rcap{left:22px;right:22px;top:20px}
   .rpill{left:20px;top:20px}
 }
@@ -185,14 +189,15 @@ html.in-sheet .back{display:none}
   <div class="role" id="role">
    <div class="rstage">
     <div class="stage3d"><div class="planes" id="planes">
-    <div class="pl base" data-g="0"><img class="bg" src="../media/role/plate.jpg" alt="The opening of the film: Nate Soares at his desk, the title and the ten questions around him"><img class="bg b0" src="../media/role/plate0.jpg" alt=""></div>
-    <div class="pl x" data-g="1"><img class="bg" src="../media/role/cuts.png" alt=""></div>
-    <div class="pl x" data-g="2"><img class="bg" src="../media/role/research.png" alt=""></div>
-    <div class="pl" data-g="3 4"><img class="it keep" src="../media/role/name.png" alt="" style="left:2.917%;top:7.037%;width:11.146%;--d:0.000s"><img class="it" src="../media/role/t_most.png" alt="" style="left:25.312%;top:5.926%;width:11.458%;--d:0.000s"><img class="it" src="../media/role/t_asked.png" alt="" style="left:36.979%;top:5.741%;width:14.479%;--d:0.417s"><img class="it" src="../media/role/t_questions.png" alt="" style="left:51.667%;top:5.741%;width:23.125%;--d:0.709s"><img class="it" src="../media/role/t_about.png" alt="" style="left:52.812%;top:13.519%;width:9.062%;--d:0.709s"><img class="it" src="../media/role/t_ai.png" alt="" style="left:61.771%;top:13.519%;width:3.854%;--d:0.709s"><img class="it" src="../media/role/t_doom.png" alt="" style="left:65.521%;top:13.333%;width:9.375%;--d:0.709s"></div>
-    <div class="pl" data-g="3 4"><img class="it" src="../media/role/q03.png" alt="" style="left:1.979%;top:17.222%;width:20.729%;--d:0.959s"><img class="it" src="../media/role/q01.png" alt="" style="left:81.667%;top:21.296%;width:15.208%;--d:1.084s"><img class="it" src="../media/role/q02.png" alt="" style="left:3.125%;top:32.778%;width:19.896%;--d:1.168s"></div>
-    <div class="pl" data-g="3 4"><img class="it" src="../media/role/q09.png" alt="" style="left:77.604%;top:36.481%;width:20.417%;--d:1.251s"><img class="it" src="../media/role/q07.png" alt="" style="left:1.979%;top:48.148%;width:25.417%;--d:1.376s"><img class="it" src="../media/role/q10.png" alt="" style="left:81.146%;top:51.852%;width:15.729%;--d:1.418s"></div>
-    <div class="pl" data-g="3 4"><img class="it" src="../media/role/q04.png" alt="" style="left:3.125%;top:63.148%;width:30.938%;--d:1.460s"><img class="it" src="../media/role/q08.png" alt="" style="left:71.667%;top:67.222%;width:26.354%;--d:1.543s"><img class="it" src="../media/role/q06.png" alt="" style="left:1.979%;top:78.889%;width:23.229%;--d:1.585s"><img class="it" src="../media/role/q05.png" alt="" style="left:78.646%;top:82.593%;width:18.229%;--d:1.627s"></div>
-    <video class="rvid" src="../media/role/finish.mp4" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>
+    <div class="pl base" data-g="0"><img class="bg" src="../media/role/v2/plate.jpg" alt="The opening of the film: Nate Soares at his desk, the title and the ten questions around him"><img class="bg b0" src="../media/role/v2/plate0.jpg" alt=""></div>
+    <div class="pl x" data-g="1"><img class="bg" src="../media/role/v2/cuts.webp" alt=""></div>
+    <div class="pl x" data-g="2"><img class="bg" src="../media/role/v2/research.webp" alt=""></div>
+    <div class="pl" data-g="3 4"><img class="it keep" src="../media/role/v2/name.webp" alt="" style="left:2.917%;top:7.037%;width:11.146%;--d:0.000s"><img class="it" src="../media/role/v2/t_most.webp" alt="" style="left:25.312%;top:5.926%;width:11.458%;--d:0.000s"><img class="it" src="../media/role/v2/t_asked.webp" alt="" style="left:36.979%;top:5.741%;width:14.479%;--d:0.417s"><img class="it" src="../media/role/v2/t_questions.webp" alt="" style="left:51.667%;top:5.741%;width:23.125%;--d:0.709s"><img class="it" src="../media/role/v2/t_about.webp" alt="" style="left:52.812%;top:13.519%;width:9.062%;--d:0.709s"><img class="it" src="../media/role/v2/t_ai.webp" alt="" style="left:61.771%;top:13.519%;width:3.854%;--d:0.709s"><img class="it" src="../media/role/v2/t_doom.webp" alt="" style="left:65.521%;top:13.333%;width:9.375%;--d:0.709s"></div>
+    <!-- the lowest cards are on the lowest of these three sheets, so they spread out as it opens; the other way round they piled up (Dec 23) -->
+    <div class="pl" data-g="3 4"><img class="it" src="../media/role/v2/q07.webp" alt="" style="left:1.979%;top:48.148%;width:25.417%;--d:1.376s"><img class="it" src="../media/role/v2/q04.webp" alt="" style="left:3.125%;top:63.148%;width:30.938%;--d:1.460s"><img class="it" src="../media/role/v2/q08.webp" alt="" style="left:71.667%;top:67.222%;width:26.354%;--d:1.543s"><img class="it" src="../media/role/v2/q06.webp" alt="" style="left:1.979%;top:78.889%;width:23.229%;--d:1.585s"><img class="it" src="../media/role/v2/q05.webp" alt="" style="left:78.646%;top:82.593%;width:18.229%;--d:1.627s"></div>
+    <div class="pl" data-g="3 4"><img class="it" src="../media/role/v2/q09.webp" alt="" style="left:77.604%;top:36.481%;width:20.417%;--d:1.251s"><img class="it" src="../media/role/v2/q10.webp" alt="" style="left:81.146%;top:51.852%;width:15.729%;--d:1.418s"></div>
+    <div class="pl" data-g="3 4"><img class="it" src="../media/role/v2/q03.webp" alt="" style="left:1.979%;top:17.222%;width:20.729%;--d:0.959s"><img class="it" src="../media/role/v2/q01.webp" alt="" style="left:81.667%;top:21.296%;width:15.208%;--d:1.084s"><img class="it" src="../media/role/v2/q02.webp" alt="" style="left:3.125%;top:32.778%;width:19.896%;--d:1.168s"></div>
+    <video class="rvid" src="../media/role/v2/finish.mp4" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>
     </div></div>
     <p class="rcap" aria-hidden="true"><span class="rcl"></span></p>
    </div>
@@ -297,10 +302,10 @@ if(!RM){ const role = $('#role'), spill = $('#spill'), stage = $('.rstage'), pla
     line.innerHTML = on ? `<span class="rcn">${h + 1}</span>` + LINES[h][0] + (LINES[h][1] ? ` <span class="rch">· ${LINES[h][1]}</span>` : '') + (LINES[h][2] ? `<i class="rco">${LINES[h][2]}</i>` : '') : h >= END ? 'The final video' : '';
     line.classList.toggle('num', on);
     if(!RM && h >= 0){ line.classList.remove('in'); void line.offsetWidth; line.classList.add('in'); } }
-  function light(h, replay = true){ const on = h >= 0 && h < END; box.classList.toggle('lit', on); pls.forEach(p => p.classList.toggle('hl', on && inG(p, h))); say(h);
+  function light(h, replay = true){ const on = h >= 0 && h < END; box.classList.toggle('lit', on); const lo = on ? pls.findIndex(p => inG(p, h)) : -1; pls.forEach((p, i) => { const l = on && inG(p, h); p.classList.toggle('hl', l); p.classList.toggle('under', on && !l && i < lo); p.classList.toggle('over', on && !l && i > lo); }); say(h);
     if(h === 4 && replay && !RM){ box.classList.remove('go'); void box.offsetWidth; box.classList.add('go', 'p0'); } }
-  function apply(){ const e = x, f = Math.max(e, 0), sp = planes.offsetWidth * .56, gap = sp / (n - 1);   /* e may run a little past 0 or 1; the sheets never cross */
-    planes.style.transform = `translateY(${sp * .37 * e}px) scale(${1 + .3 * (1 - e)}) rotateX(${55 * e}deg) rotateZ(${-34 * e}deg)`;
+  function apply(){ const e = x, f = Math.max(e, 0), k = (1 + .3 * (1 - e)) / 1.3, sp = planes.offsetWidth * .56, gap = sp / (n - 1);   /* e may run a little past 0 or 1; the sheets never cross */
+    planes.style.transform = `translateY(${sp / 1.3 * .37 * e}px) scale3d(${k},${k},${k}) rotateX(${55 * e}deg) rotateZ(${-34 * e}deg)`;
     pls.forEach((p, i) => { p.style.transform = `translateZ(${(i * gap + bump[i].x * gap * .45) * f + i * .05}px)`;   /* the 0.05px keeps the sheets in order when they lie flat */
       if(p.classList.contains('x')) p.style.opacity = f < .34 ? clamp(f * 3) : ''; });   /* the cuts and the sources are not part of the picture: they fade as it closes */
     box.style.setProperty('--g', clamp((f - .12) / .4).toFixed(3));
@@ -310,7 +315,7 @@ if(!RM){ const role = $('#role'), spill = $('#spill'), stage = $('.rstage'), pla
     const env = sZ >= 1 ? Math.exp(-sW * t) * (1 + sW * t) : Math.exp(-sZ * sW * t) * (Math.cos(wd * t) + sZ * sW / wd * Math.sin(wd * t));
     x = s1 - (s1 - s0) * env; if(t > 2){ x = s1; live = false; } }
   function hideClip(){ box.classList.remove('fin', 'shut', 'fold', 'p0'); }
-  function dim(){ box.classList.remove('lit'); pls.forEach(p => p.classList.remove('hl')); }
+  function dim(){ box.classList.remove('lit'); pls.forEach(p => p.classList.remove('hl', 'under', 'over')); }
   function rest(){ phase = 'idle'; cur = -1; x = lastX = 0; live = false; s3d.style.filter = ''; bump.forEach(b => b.x = b.v = 0); vid.pause(); hideClip(); box.classList.remove('go'); light(-1); apply(); }
   function open(){ phase = 'open'; ph = 0; cur = -1; rewound = false; go(1, 'open'); if(vid.readyState < 2) vid.load(); }
   function fold(){ phase = 'shut'; ph = 0; box.classList.remove('go'); box.classList.add('shut', 'fold'); go(0, 'shut'); }
