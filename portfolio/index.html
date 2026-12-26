@@ -245,7 +245,7 @@ body.sheet-open{overflow:hidden}
 .wm video{position:absolute;inset:0;opacity:0;transition:opacity .4s}.wm video.on{opacity:1}
 .wt:active .wm{transform:scale(.97)}
 @media (hover:hover){.wt:hover .wm{transform:scale(1.015)}}
-.wt.wd .wm{aspect-ratio:16/9}.wt.w4 .wm{aspect-ratio:540/410}.wt.sq .wm{aspect-ratio:1}.wt.tl .wm,.wt.p4 .wm{aspect-ratio:4/5}
+.wt.wd .wm{aspect-ratio:16/9}.wt.w4 .wm{aspect-ratio:540/410}.wt.sq .wm{aspect-ratio:1}.wt.fl .wm{aspect-ratio:1260/880}.wt.tl .wm,.wt.p4 .wm{aspect-ratio:4/5}
 .wt.rl .wm img,.wt.rl .wm video{object-position:50% 0}
 @media (min-width:900px){.wall,.wc{gap:12px}}
 /* focus view (after his Lab detail): page blurs, the piece grows out of its tile, its name under it */
@@ -887,36 +887,37 @@ const Focus = (() => {
 
 /* ---------- graphics wall: short loops from the film and the reels; each plays only while on screen ---------- */
 {
-  /* id, shape (wd 16:9, w4 a little taller, sq square, tl a 9:16 reel clip shown 4:5 from its top, p4 made at 4:5), title, where it is from */
-  /* 'ways', 'news' (Dec 21), 'odds', 'comment', 'ceos' and 'math' (Dec 22) are rebuilt versions of the list, the Fortune headline, the card stack and the viewer's comment from the reels, and the four lab heads and the math chart from the film: made for this wall, silent, each loops
+  /* id, shape (wd 16:9, w4 a little taller, sq square, tl a 9:16 reel clip shown 4:5 from its top, p4 made at 4:5, fl the floating post, cropped to him and the post), title, where it is from, and what a screen reader says for a tile with no title */
+  /* 'ways', 'news' (Dec 21), 'odds', 'comment', 'ceos' and 'math' (Dec 22; 'agents', also Dec 22, and 'replicate', Dec 25, are from Part 2) are rebuilt versions of the list, the Fortune headline, the card stack and the viewer's comment from the reels, and the four lab heads and the math chart from the film: made for this wall, silent, each loops
      cleanly over its whole length. They are not in the reels, so their line under the title is empty */
   const G = [
-    ['g00', 'wd', 'The ten questions, opening card', 'The film · 0:00'],
-    ['g06', 'wd', 'Hinton on CNN, highlighted', 'The film · Question 1 · 0:46'],
+    ['g00', 'wd', 'Most Asked Questions opening card', 'Unfortunately, We Can’t Just Unplug It'],
+    ['agents', 'wd', 'The Hugging Face incident', 'Most Asked Questions Part 2 (in progress)'],
+    ['replicate', 'wd', 'Self-replicate', 'Most Asked Questions Part 2 (in progress)'],
+    ['trend', 'wd', 'Look at where the trend is going', 'Most Asked Questions Part 2 (in progress)'],
     ['ceos', 'wd', 'Four lab heads', ''],
-    ['comment', 'w4', 'A viewer’s comment, on its own', ''],
-    ['g79', 'sq', '“Stupid”: kinetic type', 'The film · Question 10 · 14:53'],
-    ['g30', 'sq', 'TechCrunch card with highlight', 'The film · Question 4 · 6:33'],
-    ['g78', 'sq', 'Chip stocks on Sep 14', 'The film · Question 10 · 14:49'],
-    ['s4c', 'sq', 'Forge to Trinity', 'Question 4 reel · stock footage'],
-    ['s4d', 'sq', 'The modern world', 'Question 4 reel · stock footage'],
-    ['odds', 'sq', 'Lab employees’ own odds, stacked', ''],
+    ['comment', 'w4', 'A viewer’s comment', ''],
+    ['g79', 'sq', 'It’s a stupid one', 'Unfortunately, We Can’t Just Unplug It'],
+    ['evan', 'fl', 'We do not have a plan', 'Most Asked Questions Part 2 (in progress)'],
+    ['g78', 'sq', 'Chip stocks on Sep 14', 'Unfortunately, We Can’t Just Unplug It'],
+    ['s4c', 'sq', 'Forge to Trinity', ''],
+    ['s4d', 'sq', 'The modern world', ''],
+    ['odds', 'sq', 'Lab employee odds', ''],
     ['ways', 'sq', 'Four ways into the physical world', ''],
     ['math', 'wd', 'AI capability is outpacing forecasts', ''],
-    ['q3a', 'tl', 'Really thinking? Really choosing?', 'Question 3 reel'],
-    ['news', 'p4', 'Fortune, a marker on newsprint', ''],
-    ['b1a', 'tl', 'TIME, “Strategically Lying”', 'Three ways reel']
+    ['q3a', 'tl', 'Really thinking? Really choosing?', ''],
+    ['news', 'p4', '', '', 'Fortune headline']
   ];
   /* a reel tile is 4:5 by default; list one here to make it square */
   const SQ = {};
   /* each loop plays only the stretch where its graphic is on screen (seconds into the clip) */
-  const WIN = {g00: [1.5, 4.5], g06: [.5, 3], g79: [.5, 3.7], g30: [.5, 3], g78: [.5, 4.5], q3a: [.4, 3.8], b1a: [0, 4.2]};
+  const WIN = {g00: [1.5, 4.5], g79: [.5, 3.7], g78: [.5, 4.5], q3a: [.4, 3.8]};
   const shape = (id, k) => k === 'tl' && SQ[id] ? 'sq' : k;
   /* where a reel tile's crop sits, top to bottom in percent (0 is the top of the clip) */
   const POS = {q3a: 36};
   const wall = $('#wall');
-  wall.innerHTML = G.map(([id, k, t], i) => `<button class="wt ${shape(id, k)}${k === 'tl' ? ' rl' : ''}" data-i="${i}" data-k="${shape(id, k)}" data-id="${id}" aria-label="${t}"><span class="wm"><img src="media/gfx/${id}.jpg" alt="" loading="lazy"><video data-src="media/gfx/${id}.mp4" muted loop playsinline preload="none"></video></span></button>`).join('');
-  const AR = {wd: 16 / 9, w4: 540 / 410, sq: 1, tl: 9 / 16, p4: 4 / 5};
+  wall.innerHTML = G.map(([id, k, t, , alt], i) => `<button class="wt ${shape(id, k)}${k === 'tl' ? ' rl' : ''}" data-i="${i}" data-k="${shape(id, k)}" data-id="${id}" aria-label="${t || alt}"><span class="wm"><img src="media/gfx/${id}.jpg" alt="" loading="lazy"><video data-src="media/gfx/${id}.mp4" muted loop playsinline preload="none"></video></span></button>`).join('');
+  const AR = {wd: 16 / 9, w4: 540 / 410, sq: 1, tl: 9 / 16, p4: 4 / 5, fl: 1260 / 880};
   const ITEMS = G.map(([id, k, t, sub]) => ({src: `media/gfx/${id}.mp4`, poster: `media/gfx/${id}.jpg`, ar: AR[k], title: t, sub}));
   const tiles = $$('.wt', wall), vis = new Set();
   const playIn = t => { const v = $('video', t); if(RM || $('#fv').classList.contains('open')) return; if(!v.src) v.src = v.dataset.src; v.play().then(() => v.classList.add('on')).catch(() => {}); };
@@ -927,8 +928,8 @@ const Focus = (() => {
      columns end on the same line, and the joins of neighbouring columns do not line up. The arrangement is worked out ahead of time
      (a search over which column, what order and which height; see the pass 4 round 15 notes) and kept here as a table, one per
      number of columns: [tile, height as a share of its width] */
-  const STAG = {2: [[["g00",0.5617],["ceos",0.5617],["odds",1.0032],["b1a",1.2081],["g78",0.9281],["news",1.2041],["g79",0.9097],["math",0.5617]],[["comment",0.7613],["ways",1.0045],["g06",0.5634],["s4d",1.2348],["g30",1.0139],["s4c",1.1234],["q3a",1.2949]]],
-    3: [[["g00",0.5625],["news",1.225],["ceos",0.5625],["q3a",1.25],["ways",1.0]],[["s4d",1.0735],["g79",0.9494],["s4c",1.0535],["g78",0.9612],["math",0.5623]],[["g06",0.5629],["b1a",1.2681],["g30",0.9817],["comment",0.7601],["odds",1.0272]]]};
+  const STAG = {2: [[["g00",0.5625],["replicate",0.5625],["s4d",1.0076],["q3a",1.2305],["news",1.2136],["g79",0.9808],["ceos",0.5625],["math",0.5625]],[["odds",1.0535],["evan",0.7054],["comment",0.7599],["ways",1.0041],["trend",0.5625],["s4c",1.0133],["agents",0.5625],["g78",1.0213]]],
+    3: [[["g00",0.5625],["ceos",0.5625],["g78",0.9794],["comment",0.7576],["ways",0.9999],["trend",0.5625]],[["odds",0.9952],["agents",0.5625],["s4c",0.9952],["evan",0.6995],["news",1.2106]],[["replicate",0.5625],["q3a",1.271],["math",0.5625],["s4d",1.0187],["g79",1.0484]]]};
   /* the gaps are a fixed size and the tiles are not, so away from the width the table was worked out at the columns end a few
      pixels apart. The last tile of a shorter column takes up the difference */
   const even = () => { const cols = $$('.wc', wall), lastOf = c => $('.wm', c.lastElementChild), T = STAG[nc];
